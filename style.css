@@ -327,3 +327,25 @@ html[data-theme=dark] .work-heading::before { opacity:.4; }
   mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
 }
 .hero.wrap::before { background-size:contain; background-position:50% 46%; filter:saturate(.67); -webkit-mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); }
+
+/* A single vignette pairs the designer with the corridor study. */
+#home .hero.wrap::before { content:none; }
+#home .level-view { position:relative; isolation:isolate; width:min(100%,630px); justify-self:end; padding-top:1.3rem; }
+#home .level-plate {
+  width:88%; margin-left:auto; background:transparent;
+  mask-image:linear-gradient(90deg,transparent 0%,#0009 19%,#000 38%,#000 91%,transparent);
+}
+#home .level-plate img { aspect-ratio:2.05; object-position:55% 52%; }
+#home .level-view::after {
+  content:""; position:absolute; pointer-events:none; z-index:1;
+  left:-2%; bottom:2.7rem; width:38%; aspect-ratio:1;
+  background:url("./assets/gallery/zhehan-mesh.webp") center bottom / contain no-repeat;
+  filter:saturate(.64); mask-image:linear-gradient(to bottom,#000 74%,#000c 88%,transparent);
+}
+#home .level-view figcaption { margin-left:21%; }
+@media(max-width:720px) {
+  #home .level-view { width:min(100%,520px); justify-self:center; padding-top:0; }
+  #home .level-plate img { aspect-ratio:1.8; }
+  #home .level-view::after { left:0; width:37%; bottom:3rem; }
+  #home .level-view figcaption { margin-left:10%; }
+}
