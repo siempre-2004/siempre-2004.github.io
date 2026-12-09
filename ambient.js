@@ -57,7 +57,40 @@
     foxTravel = walker.parentElement.clientWidth - walker.clientWidth;
     foxScale = walker.clientWidth / 106;
   }).observe(walker.parentElement);
+  const rails = document.querySelector('.page-rails');
+  const riders = rails ? [...rails.querySelectorAll('.rail-rider')] : [];
+  let railTop = 0, railHeight = 0, riderWidth = 0, railWidth = 0, railInset = 0;
+  function sizeRails(){
+    if (!riders.length) return;
+    const r = rails.getBoundingClientRect(), track = getComputedStyle(rails,'::before');
+    railTop = r.top + scrollY; railHeight = r.height;
+    riderWidth = riders[0].clientWidth || 36;
+    railWidth = parseFloat(track.width); railInset = parseFloat(track.left);
+  }
+  if(rails){new ResizeObserver(sizeRails).observe(rails);sizeRails();}
+  function drawRiders(){
+    if(!riders.length)return;
+    const top = Math.max(0, scrollY-railTop);
+    const visible = Math.min(railHeight-top,innerHeight-Math.max(0,railTop-scrollY));
+    if(visible<=0)return;
+    riders.forEach((r,i)=>{
+      // A short grip before each slide gives the children different rhythms.
+      const phase=(time/(i?24:20)+(i ? .45 : .14))%1, segment=phase*5;
+      const u=Math.min(1,(segment%1)/.76);
+      const descent=(Math.floor(segment)+u*u*(3-2*u))/5;
+      const y=top+visible*(.09+.78*descent);
+      const gripY=y+riderWidth*.47;
+      const wave=Math.sin(gripY/(railWidth*104/42)*Math.PI*2)*railWidth*.13;
+      const axis=railInset+railWidth*.5;
+      const x=i?rails.clientWidth-axis+wave-riderWidth*.24:axis+wave-riderWidth*.74;
+      r.style.visibility='visible';
+      r.style.opacity=String(Math.min(1,phase*30,(1-phase)*30));
+      r.style.transform='translate('+x+'px,'+y+'px) rotate('+((i?-1:1)*4*Math.sin(u*Math.PI))+'deg)';
+      r.querySelector('.silk').setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+' 24 31)');
+    });
+  }
   function drawAlmanac() {
+    drawRiders();
     for (const {node, rx, ry, period, phase} of orbs) {
       const angle = time * 2 * Math.PI / period + phase;
       node.setAttribute('cx', rx * Math.cos(angle));
