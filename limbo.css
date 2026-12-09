@@ -1,0 +1,49 @@
+/* The exit gate supplies the light and colour for the opening spread. */
+[data-project="limbo"] { --ochre:#956127; }
+[data-theme="dark"] [data-project="limbo"] { --ochre:#d4aa71; }
+.case-top.wrap {
+  isolation:isolate; position:relative; overflow:hidden;
+  width:min(96%,1540px); max-width:none;
+  padding:clamp(2rem,5.6vw,6rem); margin:1.2rem auto 0;
+  color:#fcf4e5; background:#211c19;
+}
+.case-top::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#201c1afa 2%,#201c1ae6 26%,#201c1a6b 55%,transparent 83%),
+             url("assets/projects/limbo-gate-display.webp") 70% 47% / cover;
+}
+.case-top.wrap h1 { font:400 clamp(3rem,6.5vw,7rem)/1.1 var(--serif); letter-spacing:-.045em; margin:.28em 0; }
+.case-top .case-back,.case-top .eyebrow,.case-top .case-summary,.case-top .text-link { color:#f1e4d1; }
+.case-top .tag { border-color:#b99c78; color:#fff3db; background:#30251dd9; }
+.case-top .button.dark { color:#211c19; background:#f1dfc0; border-color:transparent; }
+.case-top .case-summary { max-width:31ch; }
+.case-video-hero { padding-top:clamp(2rem,5vw,5rem); }
+.case-video-group { display:grid; grid-template-columns:minmax(0,3fr) minmax(12rem,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
+.case-video-tabs { grid-template-columns:1fr; margin:0; gap:0; }
+.case-video-tabs .case-video-tab { border:0; border-top:1px solid var(--line); border-radius:0; padding:1.25rem .65rem; }
+.case-video-tab[aria-pressed="true"] { background:transparent; color:var(--ochre); box-shadow:inset 3px 0 currentColor; }
+.case-video-hero .case-figure video { width:100%; max-height:none; background:transparent; border-radius:0; }
+.case-section { margin-top:clamp(3rem,7vw,7rem); }
+.case-section h2 { max-width:22em; }
+.case-content .case-card { background:transparent; border:0; border-radius:0; border-top:1px solid var(--line); padding:1.1rem 0; }
+.case-card p,.case-comparison>p { color:var(--copy); }
+.case-card-index { color:var(--ochre); }
+.case-gallery { align-items:start; gap:clamp(1rem,3vw,3rem); }
+.case-content .case-gallery .zoom-image { height:auto; width:100%; border:0; border-radius:0; background:transparent; }
+.case-gallery .zoom-image img { height:auto; width:100%; display:block; }
+.case-gallery figcaption { border-left:2px solid var(--ochre); padding:0 0 0 .75rem; margin:.8rem 0 0; line-height:1.65; }
+#spaces .case-gallery { grid-template-columns:1.23fr 1fr; }
+#spaces .case-figure:nth-child(even) { margin-top:clamp(2rem,5vw,5rem); }
+@media(prefers-reduced-motion:no-preference) {
+  .case-top::before { animation:limbo-arrival 1.8s ease-out both; }
+  @keyframes limbo-arrival { from { transform:scale(1.035); opacity:.65; } to { transform:none; opacity:1; } }
+}
+@media(max-width:760px) {
+  .case-top.wrap { width:96%; padding:8rem 1.25rem 1.8rem; }
+  .case-top::before { background:linear-gradient(0deg,#201c1a 1%,#201c1ad9 53%,transparent 95%),url("assets/projects/limbo-gate-display.webp") 63% 20% / cover; }
+  .case-top .case-back { margin-bottom:1rem; }
+  .case-video-group { grid-template-columns:minmax(0,1fr); }
+  .case-video-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #spaces .case-gallery,.case-content .case-gallery { grid-template-columns:1fr; }
+  #spaces .case-figure:nth-child(even) { margin-top:0; }
+}
