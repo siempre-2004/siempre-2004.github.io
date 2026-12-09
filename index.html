@@ -9,6 +9,13 @@
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./style.css?v=162be2fb9112">
+  <style>
+    /* Keep the star field continuous across both edges of the biography. */
+    #about {
+      background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--muted) 6%, transparent) 42%, color-mix(in srgb, var(--muted) 6%, transparent) 58%, transparent);
+    }
+    .hero-intro br { display: block; }
+  </style>
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -62,7 +69,7 @@
       <div class="hero-copy">
         <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span><span data-i18n="eyebrow">游戏设计 · 玩法开发 · 技术原型</span></div>
         <h1 id="hero-title" data-i18n="heroTitle">胡哲瀚</h1>
-        <p class="hero-intro" data-i18n="heroIntro">我设计关卡，也写代码把它们做成可玩的游戏。在《Echoes of Silence》里，我用门框、光线和走廊的纵深，把玩家的目光引向尽头的信。</p>
+        <p class="hero-intro" data-i18n="heroIntro">在所有可能失去的东西里，我最怕失去真实的自己。<br>权力也许会流走，艺术却能把人的一部分留下来。</p>
         <div class="hero-actions"><a class="button dark" href="#work"><span data-i18n="explore">探索我的作品</span><span aria-hidden="true">↓</span></a></div>
       </div>
 
@@ -96,7 +103,7 @@
 
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-layout">
       <div class="about-visual"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">你好，我是哲瀚。↗</span><div class="orbit-label" aria-hidden="true" data-i18n="orbit">设计 ↔ 代码 ↔ 游戏</div></div>
-      <div class="about-copy"><div class="eyebrow" data-i18n="aboutEyebrow">02 — 像素背后的人</div><h2 id="about-title" data-i18n="aboutTitle">好奇心，<br>是我的<em>游戏引擎。</em></h2><p data-i18n="aboutOne">我在乌普萨拉大学学习游戏设计，项目涵盖 Unity 关卡与玩法、Unreal 叙事解谜，以及 C++ 游戏 AI 和图形原型。我关心设计选择怎样变成玩家实际能理解、能操作的体验。</p><p data-i18n="aboutTwo">团队项目中，我编写交互逻辑、制作实体控制器输入，并为游戏创作音乐；个人技术项目中，我实现状态机、A* 寻路、地图读取和相机控制。目前希望寻找游戏设计、玩法开发与技术原型相关的机会。</p><p class="music-note" data-i18n="aboutMusic">不写代码的时候，我也为游戏创作音乐。</p><div class="skill-rows"><div><span data-i18n="skillBuild">常用工具</span><p>C++ · C# · Python<br>Unity · Unreal Engine · raylib</p></div><div><span data-i18n="skillExplore">关注方向</span><p data-i18n="skillTopics">关卡设计 · 玩法开发<br>游戏 AI · 图形原型</p></div></div><a class="text-link archive-link" href="https://zhehanhu.creght.site/" target="_blank" rel="noopener noreferrer"><span data-i18n="archiveLink">原作品集网站</span> ↗</a><a class="text-link" href="https://www.linkedin.com/in/zhehan-h-4b0a01293/" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedin">在 LinkedIn 联系我</span> ↗</a></div>
+      <div class="about-copy"><div class="eyebrow" data-i18n="aboutEyebrow">02 — 像素背后的人</div><h2 id="about-title" data-i18n="aboutTitle">关于我</h2><p data-i18n="aboutOne">我在乌普萨拉大学学习游戏设计，项目涵盖 Unity 关卡与玩法、Unreal 叙事解谜，以及 C++ 游戏 AI 和图形原型。我关心设计选择怎样变成玩家实际能理解、能操作的体验。</p><p data-i18n="aboutTwo">团队项目中，我编写交互逻辑、制作实体控制器输入，并为游戏创作音乐；个人技术项目中，我实现状态机、A* 寻路、地图读取和相机控制。目前希望寻找游戏设计、玩法开发与技术原型相关的机会。</p><p class="music-note" data-i18n="aboutMusic">不写代码的时候，我也为游戏创作音乐。</p><div class="skill-rows"><div><span data-i18n="skillBuild">常用工具</span><p>C++ · C# · Python<br>Unity · Unreal Engine · raylib</p></div><div><span data-i18n="skillExplore">关注方向</span><p data-i18n="skillTopics">关卡设计 · 玩法开发<br>游戏 AI · 图形原型</p></div></div><a class="text-link archive-link" href="https://zhehanhu.creght.site/" target="_blank" rel="noopener noreferrer"><span data-i18n="archiveLink">原作品集网站</span> ↗</a><a class="text-link" href="https://www.linkedin.com/in/zhehan-h-4b0a01293/" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedin">在 LinkedIn 联系我</span> ↗</a></div>
     </div></section>
 
     <section class="current-project" id="in-progress" aria-labelledby="current-project-title"><div class="wrap">
@@ -119,7 +126,7 @@
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — 下一个关卡</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">有个有趣的想法？<br>一起把它<em>做出来。</em></h2><a class="contact-orb" href="mailto:huzhehanhuzhehan@gmail.com" aria-label="给胡哲瀚发邮件"><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">游戏、图形，<br>或者一个还没被想出来的新点子。</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
-  <script src="./content.js?v=d48edca124d8" defer></script>
+  <script src="./content.js?v=f0d0ac4aa147" defer></script>
   <script src="./world.js?v=aef8efa0fcbe" defer></script>
   <script src="./ambient.js?v=428482c2f182" defer></script>
   <script src="./covers.js" defer></script>
