@@ -68,6 +68,7 @@
     railWidth = parseFloat(track.width); railInset = parseFloat(track.left);
   }
   if(rails){new ResizeObserver(sizeRails).observe(rails);sizeRails();}
+  const railSlides = [];
   function drawRiders(){
     if(!riders.length)return;
     const top = Math.max(0, scrollY-railTop);
@@ -75,14 +76,21 @@
     if(visible<=0)return;
     riders.forEach((r,i)=>{
       // A short grip before each slide gives the children different rhythms.
-      const phase=(time/(i?24:20)+(i ? .45 : .14))%1, segment=phase*5;
+      const clock=time/(i?14:12)+(i?.45:.14);
+      const cycle=Math.floor(clock), phase=clock-cycle, segment=phase*3;
+      // Anchor the whole slide to the page. Only choose a new grip between fades.
+      if(railSlides[i]?.cycle!==cycle){
+        const distance=Math.min(i?205:235,visible*.50);
+        railSlides[i]={cycle,origin:top+Math.max(0,visible-distance-riderWidth*1.4)*(i?.64:.22),distance};
+      }
+      const slide=railSlides[i];
       const u=Math.min(1,(segment%1)/.76);
-      const descent=(Math.floor(segment)+u*u*(3-2*u))/5;
-      const y=top+visible*(.09+.78*descent);
+      const descent=(Math.floor(segment)+u*u*(3-2*u))/3;
+      const y=slide.origin+slide.distance*descent;
       const gripY=y+riderWidth*.47;
       const wave=Math.sin(gripY/(railWidth*104/42)*Math.PI*2)*railWidth*.13;
       const axis=railInset+railWidth*.5;
-      const x=i?rails.clientWidth-axis+wave-riderWidth*.24:axis+wave-riderWidth*.74;
+      const x=i?rails.clientWidth-railInset-railWidth*(1-32/52)-riderWidth*.24:axis+wave-riderWidth*.74;
       r.style.visibility='visible';
       r.style.opacity=String(Math.min(1,phase*30,(1-phase)*30));
       r.style.transform='translate('+x+'px,'+y+'px) rotate('+((i?-1:1)*4*Math.sin(u*Math.PI))+'deg)';
