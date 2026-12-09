@@ -265,3 +265,32 @@ html[data-theme=dark] .page-rails::before,html[data-theme=dark] .page-rails::aft
  .page-rails::before,.page-rails::after { width:12px; opacity:.43; }
  .page-rails::before { left:1px; } .page-rails::after { right:1px; }
 }
+
+/* Art in the page margins, beneath the game and its caption. */
+.hero.wrap,.work-heading { position:relative; isolation:isolate; }
+.hero.wrap::before,.work-heading::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  background-repeat:no-repeat; background-size:cover;
+  mask-image:radial-gradient(ellipse at center,#000 20%,rgba(0,0,0,.8) 43%,transparent 73%);
+}
+.hero.wrap::before {
+  top:-3%; left:20%; width:34%; height:78%;
+  background-image:url("./assets/gallery/marble-youth.webp"); background-position:36% 13%;
+  opacity:.17; filter:grayscale(1); mix-blend-mode:multiply;
+}
+.work-heading::before {
+  right:0; width:72%; height:clamp(170px,21vw,300px); bottom:-2rem;
+  background-image:url("./assets/gallery/mountain-market.webp"); background-position:center 46%;
+  opacity:.29; mix-blend-mode:multiply; filter:saturate(.65);
+}
+html[data-theme=dark] .hero.wrap::before { mix-blend-mode:screen; opacity:.14; }
+html[data-theme=dark] .work-heading::before { mix-blend-mode:screen; opacity:.28; }
+.level-plate { box-shadow: 0 13px 25px -18px #18170f88; }
+@media(min-width:721px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero.wrap::before { transform:translate(var(--stone-x,0px),var(--stone-y,0px)); transition:transform .32s ease-out; }
+  .level-plate { transform:perspective(1100px) rotateY(var(--plate-y,-1.8deg)) rotateX(var(--plate-x,.6deg)); transition:transform .32s ease-out; }
+}
+@media(max-width:720px) {
+  .hero.wrap::before { left:auto; right:-3%; width:56%; height:clamp(175px,45vw,235px); top:.5rem; opacity:.12; }
+  .work-heading::before { width:82%; height:150px; bottom:-.5rem; }
+}

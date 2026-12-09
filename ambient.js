@@ -98,7 +98,28 @@
     raf=requestAnimationFrame(frame);
   }
   function run() {if(!raf&&!paused&&!document.hidden&&!reduced.matches){last=performance.now();raf=requestAnimationFrame(frame);}}
+  const hero = document.querySelector('.hero.wrap');
+  const depthPointer = matchMedia('(min-width:721px) and (hover:hover) and (pointer:fine)');
+  function resetDepth() {
+    if (!hero) return;
+    for (const property of ['--stone-x','--stone-y','--plate-x','--plate-y']) {
+      hero.style.removeProperty(property);
+    }
+  }
+  hero?.addEventListener('pointermove', event => {
+    if (paused || reduced.matches || !depthPointer.matches) return;
+    const box = hero.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    hero.style.setProperty('--stone-x', (-x * 14) + 'px');
+    hero.style.setProperty('--stone-y', (-y * 9) + 'px');
+    hero.style.setProperty('--plate-y', (-1.8 + x * 3.4) + 'deg');
+    hero.style.setProperty('--plate-x', (0.6 - y * 2.4) + 'deg');
+  }, {passive:true});
+  hero?.addEventListener('pointerleave', resetDepth);
+  depthPointer.addEventListener('change', resetDepth);
   function motion(value) {
+    if (value) resetDepth();
     paused=value;measured=false;canvas.dataset.motion=paused?'paused':'running';
     if(paused&&raf){cancelAnimationFrame(raf);raf=0;}
     paint();run();
