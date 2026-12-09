@@ -14,7 +14,7 @@
   const blocked = (x, y) => zones.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
   function measure() {
     // Leave the artwork and reading areas clear; particles occupy the spaces between them.
-    zones = [...document.querySelectorAll('.header,.footer,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
+    zones = [...document.querySelectorAll('.header,.footer,.level-view,.rabbit-rule svg,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
       .filter(el => el.getClientRects().length)
       .map(el => { const r = el.getBoundingClientRect(); return {left:r.left-7, top:r.top-5, right:r.right+7, bottom:r.bottom+5}; });
     measured = true;
@@ -25,13 +25,13 @@
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     motes.length = 0;
-    const count = Math.min(width < 600 ? 60 : 145, Math.round(width * height / 7800));
-    for (let i = 0; i < count; i++) motes.push({ x:rand(0,width), y:rand(0,height), phase:rand(0,Math.PI*2), speed:rand(3,11), radius:rand(.6,1.6), accent:i%5===0 });
+    const count = Math.min(width < 600 ? 72 : 180, Math.round(width * height / 6000));
+    for (let i = 0; i < count; i++) motes.push({ x:rand(0,width), y:rand(0,height), phase:rand(0,Math.PI*2), speed:rand(6,16), radius:i%5===0 ? rand(2.1,3.1) : rand(.9,1.8), accent:i%5===0 });
     measured = false; paint();
   }
   function dot(x, y, radius, alpha, accent = false) {
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = dark ? (accent ? '#c1f66b' : '#b4c3ac') : (accent ? '#789c43' : '#788675');
+    ctx.fillStyle = dark ? (accent ? '#ffda86' : '#9bcfb9') : (accent ? '#95652d' : '#527764');
     ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
   }
   function emit(x, y, count = 12, power = 1) {
@@ -49,13 +49,24 @@
     for (const p of motes) {
       if (blocked(p.x,p.y)) continue;
       const near = Math.max(0,1-Math.hypot(p.x-pointer.x,p.y-pointer.y)/170);
-      const alpha = (dark?.26:.22)+(.18+.16*near)*(.5+.5*Math.sin(time*.65+p.phase));
+      const alpha = (dark?.54:.44)+(.19+.12*near)*(.5+.5*Math.sin(time*.65+p.phase));
       if (dark && p.accent) {
         const glow = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,7);
-        glow.addColorStop(0,'#c1f66b16'); glow.addColorStop(1,'#c1f66b00');
+        glow.addColorStop(0,'#ffda862e'); glow.addColorStop(1,'#ffda8600');
         ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.fillRect(p.x-7,p.y-7,14,14);
       }
-      dot(p.x,p.y,p.radius,alpha,p.accent);
+      if (p.accent) {
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = dark ? '#ffdb90' : '#a16f32';
+        ctx.beginPath();
+        const r = p.radius * 1.55;
+        ctx.moveTo(p.x, p.y-r);
+        ctx.quadraticCurveTo(p.x+r*.18,p.y-r*.18,p.x+r,p.y);
+        ctx.quadraticCurveTo(p.x+r*.18,p.y+r*.18,p.x,p.y+r);
+        ctx.quadraticCurveTo(p.x-r*.18,p.y+r*.18,p.x-r,p.y);
+        ctx.quadraticCurveTo(p.x-r*.18,p.y-r*.18,p.x,p.y-r);
+        ctx.fill();
+      } else dot(p.x,p.y,p.radius,alpha);
       if (near > .2 && Math.hypot(p.x-pointer.x,p.y-pointer.y) < 100 && !blocked(pointer.x,pointer.y)) {
         ctx.globalAlpha = near * (dark?.12:.09); ctx.strokeStyle = dark ? '#c1f66b' : '#6c8654'; ctx.lineWidth = .65;
         ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(pointer.x,pointer.y); ctx.stroke();
