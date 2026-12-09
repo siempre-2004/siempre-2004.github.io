@@ -41,6 +41,16 @@
     </svg>`;
   }
   function coverSignal(id){
+    if(id==='prairie')return `<svg class="sheet-motion" viewBox="0 0 784 470" aria-hidden="true">
+      <g fill="none" stroke-linecap="round"><path class="hunt-pulse" d="M613 281 Q571 281 528 275" pathLength="100" stroke="#943f30" stroke-width="3"/>
+      <path class="graze-pulse" d="M309 347 Q345 347 370 387" pathLength="100" stroke="#617238" stroke-width="2.6"/>
+      <ellipse class="alert-pulse" cx="434" cy="280" rx="38" ry="23" stroke="#a04c38"/></g></svg>`;
+    if(id==='skytiles')return `<svg class="sheet-motion" viewBox="0 0 705 470" aria-hidden="true">
+      <g class="camera-pass" transform="translate(275 167)"><rect width="101" height="72" fill="#fff4c9" fill-opacity=".15"/>
+      <path d="M0 16V0h16m69 0h16v16m0 40v16H85m-69 0H0V56" fill="none" stroke="#273749" stroke-width="4"/>
+      <path d="M0 16V0h16m69 0h16v16m0 40v16H85m-69 0H0V56" fill="none" stroke="#ffe6a7" stroke-width="2"/>
+      <path d="M46 36h9m-4.5-4.5v9" stroke="#fff3ce" stroke-width="1.5"/></g></svg>`;
+
     if(id==='limbo')return '<svg class="cover-signal landing" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(370 375) scale(1 .30)"><circle class="landing-echo" r="35"/><circle r="17" opacity=".6"/></g></svg>';
     if(id==='arcade')return '<svg class="cover-signal circuit" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="arcade-cover-trace" d="M195 323h29l20-20h44l28-29v-23" /><use href="#arcade-cover-trace" pathLength="100"/><circle cx="195" cy="323" r="3"/><circle cx="316" cy="251" r="3"/></svg>';
     return '';
