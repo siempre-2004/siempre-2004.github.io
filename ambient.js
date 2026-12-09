@@ -309,6 +309,8 @@
       ? '<path fill="#73b6ad" stroke="#f4e4b1" d="M0 -14 10 -3 6 7 0 14 -8 5 -10 -3Z"/><path fill="#d9f4d7" d="M0 -14 2 -3 -10 -3Z"/><path fill="#426e80" d="M2 -3 10 -3 0 14Z"/>'
       : '<path fill="#805d50" stroke="#e8b077" d="M-12 -3 -6 -11 4 -10 12 -4 9 6 2 11 -8 7Z"/><path fill="#c5906e" d="M-6 -11 4 -10 0 -3 -12 -3Z"/><path fill="#56454a" d="M0 -3 9 6 2 11 -4 5Z"/>';
     const el=skySvg('<g><path fill="none" stroke="'+(gem?'#8bbcb5':'#d4a074')+'" opacity=".5" d="M-11 -1 Q-35 -5 -67 -1 M-15 3 Q-31 1 -46 4"/></g><g>'+body+'</g>');
+    const core=el.lastElementChild;
+    core.style.filter=gem?'drop-shadow(0 0 4px #bafbe6) drop-shadow(0 0 9px #58a99e)':'drop-shadow(0 0 3px #df9e65)';
     visitor={el,gem,dir,start:time,duration:rand(6,8),y0:rand(.14,.42),drop:rand(.13,.27),x:0,y:0};
   }
   function paintSky(){
@@ -321,7 +323,7 @@
       v.el.style.transform='translate('+v.x+'px,'+v.y+'px)';
       const angle=Math.atan2(height*2*v.drop*t,v.dir*(width+60))*180/Math.PI;
       v.el.firstElementChild.setAttribute('transform','rotate('+angle+')');
-      v.el.lastElementChild.setAttribute('transform','rotate('+(Math.sin(t*6)*18+v.dir*t*76)+')');
+      v.el.lastElementChild.setAttribute('transform','rotate('+(Math.sin(t*6)*18+v.dir*t*76)+') scale('+(v.gem?1.75:1)+')');
       if(t>=1){v.el.remove();visitor=null;nextVisit=time+rand(22,44);}
     }
     if(!burst)return;
@@ -340,7 +342,7 @@
     const dx=x-a.x,dy=y-a.y,length=dx*dx+dy*dy;
     if(length<4)return;
     const along=Math.max(0,Math.min(1,((v.x-a.x)*dx+(v.y-a.y)*dy)/length));
-    if(Math.hypot(v.x-a.x-along*dx,v.y-a.y-along*dy)>20)return;
+    if(Math.hypot(v.x-a.x-along*dx,v.y-a.y-along*dy)>(v.gem?32:20))return;
     v.el.remove();visitor=null;nextVisit=time+rand(22,44);
     const parts=[],colors=v.gem?['#95e8ce','#ecd4a2','#c0b0e5']:['#e8b06e','#f5ddac','#c88969'];
     const count=v.gem?32:18, el=skySvg('');
