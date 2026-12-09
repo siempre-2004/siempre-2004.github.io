@@ -165,3 +165,35 @@ html[lang=zh-CN] .current-project h3{font-family:var(--sans);font-size:clamp(25p
 .dj-journal time,.dj-media-slot { color: var(--muted); font-size: .9rem; }
 .dj-media-slot { display: grid; min-height: 80px; place-items: center; border: 1px dashed var(--line); }
 @media (max-width: 600px) { .dj-journal article { grid-template-columns: 1fr; gap: .6rem; } }
+
+/* Selected work: one lead case, paired features and shorter supporting studies. */
+#work .project-grid { gap: clamp(2.25rem,5vw,5rem) clamp(1.25rem,3.2vw,3rem); }
+#work .project { --spark: #d7f7a6; animation: none; border-top: 1px solid var(--line); padding-top: 1rem; }
+#work [data-project=echoes] { --spark: #ffdf98; }
+#work [data-project=limbo] { --spark: #e0d4ff; }
+#work [data-project=arcade], #work [data-project=skytiles] { --spark: #a7edff; }
+#work .project-description { color: var(--copy); font-size: 1rem; line-height: 1.65; max-width: 52ch; }
+#work .project-meta, #work .project-links, #work .filters button { font-size: .875rem; }
+#work .project-meta { line-height: 1.5; }
+#work .project-image { isolation: isolate; }
+#work .project-image:focus-visible { outline-offset: 4px; }
+#work .work-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; z-index: 3; background: var(--spark); box-shadow: 0 0 7px var(--spark); }
+@media(min-width: 850px) {
+  #work .project-grid { grid-template-columns: repeat(12,minmax(0,1fr)); align-items: start; }
+  #work .main-work { grid-column: span 6; }
+  #work .featured { grid-column: 1/-1; grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+  #work .featured h3 { font-size: clamp(3rem,5.7vw,5.75rem); max-width: 11ch; line-height: 1; }
+  #work .supporting { grid-column: span 4; }
+  #work .supporting h3 { font-size: clamp(1.55rem,2.5vw,2.5rem); }
+}
+@media(max-width: 640px) { #work .project-grid { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion: no-preference) {
+  #work .work-arrived:not(:focus-within) { animation: work-arrival .55s cubic-bezier(.16,.8,.3,1) both; }
+  #work .work-spark { animation: work-spark .62s ease-out forwards; }
+  #work .project h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .12em; text-decoration-thickness: 1px; transition: text-decoration-color .25s; }
+  #work .project:is(:hover,:focus-within) h3 a { text-decoration-color: currentColor; }
+  @keyframes work-arrival { from { opacity: .55; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes work-spark { to { opacity: 0; transform: translate(var(--drift),-23px) scale(.25); } }
+}
+#work .motion-paused .work-arrived { animation: none; }
+#work .motion-paused .work-spark { display: none; }
