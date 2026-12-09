@@ -429,3 +429,44 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 #playground[data-weather="sun"] { --scan-light:#f4d79cc7; }
 #playground[data-weather="rain"] { --scan-light:#9dd3edd6; }
 #playground[data-weather="acid"] { --scan-light:#bbe898d9; }
+
+/* The crescent and its glint scale together with the wordmark. */
+.header .brand-symbol > span {
+  --moon-ink: #916928;
+  position: relative;
+  width: .68em;
+  height: .68em;
+  font-size: inherit;
+  line-height: 0;
+  color: transparent;
+  vertical-align: top;
+  transform: translateY(.06em);
+}
+.header .brand-symbol > span::before,
+.header .brand-symbol > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--moon-ink);
+  pointer-events: none;
+}
+.header .brand-symbol > span::before {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M22 4C11 5 5 14 7 24c2 10 14 16 24 10 3-2 5-5 6-8-6 6-15 6-21 0C9 19 12 9 22 4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.header .brand-symbol > span::after {
+  inset: 6% 0 auto auto;
+  width: 35%; height: 35%;
+  clip-path: polygon(50% 0,60% 38%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 38%);
+  animation: lunar-glint 3.8s ease-in-out infinite;
+}
+[data-theme=dark] .header .brand-symbol > span {
+  --moon-ink: #f1d494;
+  filter: drop-shadow(0 0 3px #eabd633e);
+}
+@keyframes lunar-glint {
+  0%,100% {opacity: .48; transform: scale(.72)}
+  55% {opacity: 1; transform: scale(1)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .brand-symbol > span::after {animation: none}
+}
