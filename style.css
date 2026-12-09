@@ -328,24 +328,30 @@ html[data-theme=dark] .work-heading::before { opacity:.4; }
 }
 .hero.wrap::before { background-size:contain; background-position:50% 46%; filter:saturate(.67); -webkit-mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); }
 
-/* A single vignette pairs the designer with the corridor study. */
+
+/* The perspective overlay follows the geometry of the featured level. */
 #home .hero.wrap::before { content:none; }
-#home .level-view { position:relative; isolation:isolate; width:min(100%,630px); justify-self:end; padding-top:1.3rem; }
-#home .level-plate {
-  width:88%; margin-left:auto; background:transparent;
-  mask-image:linear-gradient(90deg,transparent 0%,#0009 19%,#000 38%,#000 91%,transparent);
+#home .hero.wrap { --signal:#247569; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(1.8rem,5vw,5.5rem); }
+html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
+#home .hero .eyebrow { display:flex; align-items:center; gap:.65rem; }
+#home .hero .eyebrow::before { content:""; width:1.65rem; height:2px; background:var(--signal); }
+#home .hero-intro { max-width:35ch; }
+#home .level-view { position:relative; width:min(100%,640px); justify-self:end; gap:.62rem; }
+#home .level-view::before { content:""; height:5px; width:24%; margin-left:auto; background:repeating-linear-gradient(90deg,var(--signal) 0 1px,transparent 1px 9px); opacity:.58; }
+#home .level-plate { display:block; position:relative; background:transparent; mask-image:none; }
+#home .level-plate img { aspect-ratio:2.25; object-position:50% 52%; mask-image:linear-gradient(90deg,transparent,#000b 10%,#000 24%); }
+#home .level-plate svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke:#e4ffee; stroke-width:.85; }
+#home .sight-rays { opacity:.18; }
+#home .sight-focus { opacity:.85; }
+#home .level-plate:is(:hover,:focus-visible) .sight-rays { opacity:.65; }
+#home .level-view figcaption { margin-left:10%; border-color:var(--line); }
+#home .level-view figcaption a span:last-child { color:var(--signal); }
+@media(prefers-reduced-motion:no-preference) {
+ #home .sight-rays { transition:opacity .45s ease; }
 }
-#home .level-plate img { aspect-ratio:2.05; object-position:55% 52%; }
-#home .level-view::after {
-  content:""; position:absolute; pointer-events:none; z-index:1;
-  left:-2%; bottom:2.7rem; width:38%; aspect-ratio:1;
-  background:url("./assets/gallery/zhehan-mesh.webp") center bottom / contain no-repeat;
-  filter:saturate(.64); mask-image:linear-gradient(to bottom,#000 74%,#000c 88%,transparent);
-}
-#home .level-view figcaption { margin-left:21%; }
 @media(max-width:720px) {
-  #home .level-view { width:min(100%,520px); justify-self:center; padding-top:0; }
-  #home .level-plate img { aspect-ratio:1.8; }
-  #home .level-view::after { left:0; width:37%; bottom:3rem; }
-  #home .level-view figcaption { margin-left:10%; }
+ #home .hero.wrap { grid-template-columns:1fr; }
+ #home .level-view { width:100%; }
+ #home .level-plate img { aspect-ratio:2; }
+ #home .level-view figcaption { margin-left:0; }
 }
