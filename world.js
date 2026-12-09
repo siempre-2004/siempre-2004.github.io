@@ -29,6 +29,7 @@
   const boost=()=>1+.38*(1-1/level);
   function showConditions(){
     const zh=document.documentElement.lang.startsWith('zh');
+    $('playground').dataset.weather=['sun','rain','acid'][climateIndex];
     $('conditions').textContent=climates[climateIndex][zh?'zh':'en'];
     $('world-level').textContent=(zh?'等级 ':'Level ')+level;
   }
@@ -158,10 +159,11 @@
     $('motion-toggle').setAttribute('aria-pressed',String(paused));$('motion-toggle').textContent=paused?'▶':'Ⅱ';
     window.dispatchEvent(new CustomEvent('portfolio-motion',{detail:{paused,playing}}));
   }
-  function burst(x,z){
+  function burst(x,z,notify=true){
     const y=elevation(x,z)+.45;
     for(let i=0;i<24;i++){const a=i*Math.PI*2/24;particles.push({x,y,z,vx:Math.cos(a)*(.6+Math.random()),vz:Math.sin(a)*(.6+Math.random()),vy:1+Math.random()*2,life:.8+Math.random()*.5,color:i%3?'#9ec958':'#d0efa4',size:1.5+Math.random()*2});}
     ripples.push({x,z,age:0,power:.14});
+    if(!notify)return;
     const p=project(x,y,z),box=canvas.getBoundingClientRect();
     window.dispatchEvent(new CustomEvent('world-collect',{detail:{x:box.left+p[0],y:box.top+p[1]}}));
   }
@@ -194,7 +196,7 @@
       for(const c of crystals)if(!c.collected&&Math.hypot(player.x-c.x,player.z-c.z)<.4*boost()){c.collected=true;score++;$('score').textContent=score+' / 5';burst(c.x,c.z);if(score<5)message(strings.collected+' · '+score+'/5',1000);}
       if(score===5&&!finished){finished=true;nextRoundIn=1.8;level++;showConditions();
         const zh=document.documentElement.lang.startsWith('zh');
-        message(zh?'升级！移速和拾取范围提升':'Level up! Faster movement and wider pickup.',2400);for(const pos of crystalPositions)burst(...pos);}
+        message(zh?'升级！移速和拾取范围提升':'Level up! Faster movement and wider pickup.',2400);for(const c of crystals)burst(c.x,c.z,false);}
     }
     for(let i=ripples.length-1;i>=0;i--){ripples[i].age+=dt;if(ripples[i].age>3)ripples.splice(i,1);}
     for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.vy-=4*dt;if(p.life<=0)particles.splice(i,1);}

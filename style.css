@@ -383,7 +383,7 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 .study-scan::after {
   content:""; position:absolute; inset:0; opacity:0;
   mask:url("./assets/gallery/zhehan-scan.webp") center / contain no-repeat;
-  background:linear-gradient(90deg,transparent 45%,#91ceb91a 48%,#b5e3cf96 49.8%,#a2d0be52 50.3%,transparent 54%) left center / 220% 100% no-repeat;
+  background:linear-gradient(90deg,transparent 45%,#91ceb91a 48%,var(--scan-light,#b5e3cf96) 49.8%,#a2d0be52 50.3%,transparent 54%) left center / 220% 100% no-repeat;
 }
 @media(prefers-reduced-motion:no-preference) {
   .study-scan::after { animation:scan-bust 8s linear infinite; }
@@ -425,3 +425,7 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 
 #conditions { pointer-events:auto; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:1rem; padding:.25em .75em; cursor:pointer; font:inherit; }
 #world-level { white-space:nowrap; }
+
+#playground[data-weather="sun"] { --scan-light:#f4d79cc7; }
+#playground[data-weather="rain"] { --scan-light:#9dd3edd6; }
+#playground[data-weather="acid"] { --scan-light:#bbe898d9; }
