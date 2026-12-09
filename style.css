@@ -355,3 +355,32 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
  #home .level-plate img { aspect-ratio:2; }
  #home .level-view figcaption { margin-left:0; }
 }
+
+/* The two technical studies are full sheets mounted on the page. */
+#work .project:is([data-project="prairie"],[data-project="skytiles"]) .project-image {
+  aspect-ratio:1.62; padding:clamp(10px,1.4vw,20px); background:transparent;
+  --mount:color-mix(in srgb,var(--ink) 42%,transparent);
+  background-image:linear-gradient(var(--mount),var(--mount)),linear-gradient(var(--mount),var(--mount)),
+                   linear-gradient(var(--mount),var(--mount)),linear-gradient(var(--mount),var(--mount));
+  background-size:22px 1px,1px 22px,22px 1px,1px 22px;
+  background-position:left top,left top,right bottom,right bottom; background-repeat:no-repeat;
+}
+#work .project:is([data-project="prairie"],[data-project="skytiles"]) .project-image img {
+  display:block; object-fit:contain; transform:none;
+}
+#work .project:is([data-project="prairie"],[data-project="skytiles"]) :is(.image-action,.image-number) { display:none; }
+#work .project:is([data-project="prairie"],[data-project="skytiles"]) .project-copy { border:0; margin-top:.45rem; padding-top:.5rem; }
+#work .project:is([data-project="prairie"],[data-project="skytiles"]) h3 a::after { content:" ↗"; font:.6em var(--sans); color:var(--muted); }
+
+#work .study-room { max-width:1080px; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,2fr); align-items:center; gap:clamp(.6rem,3vw,3rem); }
+.study-scan { position:relative; width:100%; pointer-events:none; }
+.study-scan img { display:block; width:100%; height:auto; }
+.study-scan::after { content:""; position:absolute; inset:0; opacity:0; background:linear-gradient(0deg,transparent 46%,#bdffed88 49%,#f1fff9 50%,transparent 51%) 0 110% / 100% 200% no-repeat; mask:url("./assets/gallery/zhehan-scan.webp") center / contain no-repeat; }
+@media(prefers-reduced-motion:no-preference) {
+ .study-room:is(:hover,:focus-within) .study-scan::after { animation:scan-bust 2s linear 1; }
+ @keyframes scan-bust { 0% {opacity:0;background-position:0 100%} 12%,85% {opacity:.8} 100% {opacity:0;background-position:0 0} }
+}
+@media(max-width:640px) {
+ #work .study-room { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+ .study-scan { width:clamp(95px,28vw,145px); margin-left:3%; }
+}
