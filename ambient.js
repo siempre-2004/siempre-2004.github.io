@@ -42,7 +42,53 @@
     }
     if (sparks.length > 100) sparks.splice(0,sparks.length-100);
   }
+  const orbs = [...document.querySelectorAll('[data-orbit]')].map(node => {
+    const [rx, ry, period, phase] = node.dataset.orbit.split(' ').map(Number);
+    return {node, rx, ry, period, phase};
+  });
+  const walker = document.querySelector('.fox-walker');
+  const legs = walker ? [...walker.querySelectorAll('[data-leg]')] : [];
+  const foxBody = walker?.querySelector('.fox-form');
+  const foxHead = walker?.querySelector('.fox-head');
+  const foxTail = walker?.querySelector('.fox-tail');
+  const foxDrawing = walker?.querySelector('svg');
+  let foxTravel = 0, foxScale = 1;
+  if (walker) new ResizeObserver(() => {
+    foxTravel = walker.parentElement.clientWidth - walker.clientWidth;
+    foxScale = walker.clientWidth / 106;
+  }).observe(walker.parentElement);
+  function drawAlmanac() {
+    for (const {node, rx, ry, period, phase} of orbs) {
+      const angle = time * 2 * Math.PI / period + phase;
+      node.setAttribute('cx', rx * Math.cos(angle));
+      node.setAttribute('cy', ry * Math.sin(angle));
+    }
+    if (!walker || !foxTravel || !foxScale) return;
+    const halfTrip = 15;
+    const legTime = time % halfTrip;
+    const returning = Math.floor(time / halfTrip) % 2 === 1;
+    const u = Math.min(legTime / 13.5, 1);
+    const fraction = u*u*(3-2*u);
+    const distance = foxTravel * fraction;
+    walker.style.transform = 'translateX(' + (returning ? foxTravel-distance : distance) + 'px)';
+    const turn = Math.max(0,(legTime-13.5)/1.5);
+    foxDrawing.style.transform = 'scaleX(' + ((returning ? -1 : 1)*Math.cos(Math.PI*turn)) + ')';
+    const stride = distance / (32*foxScale);
+    const weight = Math.min(1, 8*u*(1-u));
+    for (const leg of legs) {
+      const beat = (stride + Number(leg.dataset.leg)) % 1;
+      const planted = beat < 0.6;
+      const sweep = planted ? 14-28*beat/0.6 : -14+28*(beat-0.6)/0.4;
+      const lift = planted ? 0 : 3*Math.sin(Math.PI*(beat-0.6)/0.4);
+      leg.style.transform = 'translateY('+(-lift*weight)+'px) rotate('+(-sweep*weight)+'deg)';
+    }
+    const beat = stride * 2 * Math.PI;
+    foxBody.setAttribute('transform','translate(0 '+(-0.8*weight*Math.cos(2*beat))+')');
+    foxHead.style.transform = 'rotate('+(1.8*weight*Math.sin(2*beat-.4)-4*Math.sin(Math.PI*turn))+'deg)';
+    foxTail.style.transform = 'rotate('+(4.5*weight*Math.sin(beat-.85)+3*Math.sin(time*1.8))+'deg)';
+  }
   function paint() {
+    drawAlmanac();
     ctx.clearRect(0,0,width,height);
     if (reduced.matches) return;
     if (!measured) measure();

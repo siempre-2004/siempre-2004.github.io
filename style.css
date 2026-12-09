@@ -258,19 +258,9 @@ html[data-theme=dark] .page-rails::before,html[data-theme=dark] .page-rails::aft
 .fox-walker { position:absolute; bottom:4px; left:0; width:clamp(62px,8vw,98px); }
 .fox-walker svg { width:100%; display:block; }
 .fox-rule + .hero.wrap { margin-top:0; border-top:0; }
-@media(prefers-reduced-motion:no-preference) {
- .fox-walker { animation:fox-cross 28s linear infinite; }
- .fox-walker svg { animation:fox-face 28s steps(1,end) infinite; }
- .fox-form { animation:fox-bob .5s ease-in-out infinite alternate; }
- .fox-step-a,.fox-step-b,.fox-tail { transform-box:fill-box; transform-origin:50% 0; animation:fox-stride .5s ease-in-out infinite alternate; }
- .fox-step-b { animation-direction:alternate-reverse; }
- .fox-tail { transform-origin:90% 70%; animation-duration:.75s; }
- @keyframes fox-cross { 0%,100% { left:0; transform:translateX(0); } 48%,52% { left:100%; transform:translateX(-100%); } }
- @keyframes fox-face { 0%,100% { transform:scaleX(1); } 50% { transform:scaleX(-1); } }
- @keyframes fox-bob { to {transform:translateY(-1.6px)} }
- @keyframes fox-stride { from {transform:rotate(-9deg)} to {transform:rotate(9deg)} }
- body:has(#ambient[data-motion="paused"]) .fox-rule * { animation-play-state:paused; }
-}
+ .fox-walker [data-leg] { transform-box:fill-box; transform-origin:50% 6%; }
+ .fox-tail { transform-box:fill-box; transform-origin:90% 75%; }
+ .fox-head { transform-box:fill-box; transform-origin:34% 85%; }
 @media(max-width:650px) {
  .page-rails::before,.page-rails::after { width:12px; opacity:.43; }
  .page-rails::before { left:1px; } .page-rails::after { right:1px; }
@@ -313,11 +303,17 @@ html[data-theme=dark] .hero.wrap::before { opacity:.24; }
 html[data-theme=dark] .work-heading::before { opacity:.4; }
 #home { isolation:isolate; }
 #home::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
- background:radial-gradient(ellipse at 4% 29%,#a08c6630,transparent 42%),radial-gradient(ellipse at 92% 73%,#73928529,transparent 45%),
- repeating-radial-gradient(ellipse at 102% 25%,transparent 0 46px,#9b866316 47px 48px,transparent 49px 88px); }
+ background:radial-gradient(ellipse at 4% 29%,#a08c6630,transparent 42%),radial-gradient(ellipse at 92% 73%,#73928529,transparent 45%); }
 #in-progress { position:relative; isolation:isolate; }
 #in-progress::before { content:""; position:absolute; inset:0 0 auto auto; width:min(720px,82%); height:370px; z-index:-1; pointer-events:none; background:url("./assets/gallery/mountain-market.webp") center 60%/cover no-repeat; opacity:.24; mask-image:radial-gradient(ellipse,#000 20%,transparent 73%); }
 @media(max-width:720px) {
  .hero.wrap::before { left:auto; right:0; width:63%; height:240px; top:0; opacity:.18; }
  .level-plate { mask-image:linear-gradient(90deg,transparent,#000 23%); }
 }
+
+.song-chart { position:fixed; top:clamp(50px,8vh,95px); right:-2%; width:clamp(420px,55vw,840px); height:auto; z-index:-1; pointer-events:none; color:#957242; opacity:.85; }
+.sky-lines { stroke:currentColor; stroke-opacity:.46; stroke-width:.95; }
+.dipper { fill:currentColor; stroke:currentColor; stroke-width:.85; }
+.chart-script { fill:currentColor; font:10px var(--serif); letter-spacing:2px; }
+[data-theme=dark] .song-chart { color:#c9a971; }
+@media(max-width:720px) { .song-chart { width:91vw; right:-6%; top:65px; } }
