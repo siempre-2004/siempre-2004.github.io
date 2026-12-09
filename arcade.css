@@ -1,0 +1,81 @@
+/* The painted rod and its electronics introduce the installation. */
+.case-top.wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: clamp(425px,38vw,570px);
+  padding-block: clamp(32px,4vw,64px);
+  background: #1d1917;
+  color: #fff5de;
+}
+.case-top::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0 0 0 35%;
+  background: linear-gradient(90deg,#1d1917 1%,rgba(29,25,23,.65) 19%,transparent 52%),
+    url("assets/projects/arcade-controller-closeup.webp") center 54% / cover;
+}
+.case-top.wrap h1 {
+  width: 52%;
+  font: 500 clamp(2.45rem,4.8vw,4.7rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  margin: .32em 0;
+}
+.case-top .case-back, .case-top .eyebrow { color: #f0ceb0; }
+.case-top .case-summary { max-width: 47%; color: #f4e4ce; font-size: clamp(1rem,1.45vw,1.35rem); }
+.case-top .tag { border-color: #817364; color: #f7e6d0; background: #292320; }
+.case-top .button.dark { color: #211b16; background: #f3d9ab; border-color: transparent; }
+.case-hero.case-video-hero { padding-block: clamp(28px,4vw,62px); }
+#demo .case-video-player { max-width: 54rem; margin-inline: auto; }
+#demo video { width: 100%; height: auto; max-height: none; border-radius: 0; }
+.case-section h2 { font-family: var(--serif); letter-spacing: -.035em; }
+.case-content .case-cards { gap: 0 22px; }
+.case-content .case-card {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+}
+.case-content .case-gallery { align-items: start; gap: clamp(15px,2vw,35px); }
+.case-gallery .case-figure .zoom-image {
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.case-gallery .case-figure .zoom-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.case-figure figcaption { border-left: 2px solid #a97d58; padding-left: .8em; }
+#input .case-gallery { grid-template-columns: .85fr 1.15fr; }
+#input .case-figure:nth-child(2) { margin-top: 12%; }
+#gameplay .case-gallery { grid-template-columns: 1.2fr 1fr; }
+#gameplay .case-figure:first-child { grid-column: 1/-1; }
+#gameplay .case-gallery .case-figure:last-child { grid-column: auto; }
+@media (max-width: 700px) {
+  .case-top.wrap { min-height: auto; padding-top: clamp(190px,52vw,340px); padding-bottom: 32px; }
+  .case-top::before {
+    inset: 0 0 auto; height: clamp(205px,58vw,375px);
+    background-image: linear-gradient(0deg,#1d1917,transparent 40%),url("assets/projects/arcade-controller-closeup.webp");
+  }
+  .case-top.wrap h1, .case-top .case-summary { width: 100%; max-width: none; }
+  .case-top .case-back { margin-bottom: 16px; }
+  #input .case-gallery, #gameplay .case-gallery { grid-template-columns: 1fr; }
+  #input .case-figure:nth-child(2) { margin-top: 0; }
+}
