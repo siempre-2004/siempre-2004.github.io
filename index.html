@@ -65,7 +65,7 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #playground .music-portrait figcaption{margin:.45rem 0 0;color:var(--muted);font:italic clamp(.9rem,1.2vw,1.12rem)/1.4 var(--serif);letter-spacing:.035em}
 @media(max-width:720px){#playground .music-portrait{width:clamp(120px,34vw,185px);margin-left:3%}}
 </style><style>
-#sport-break{width:var(--folio-width,87%);max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem);padding-block:1.2rem}
+#sport-panel{display:grid}#sport-panel[hidden]{display:none}#sport-break .sport-invite{display:flex;align-items:baseline;gap:1.25rem}#sport-question{font:normal clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif);margin:0}#sport-break #sport-yes{color:var(--ink);border-bottom-color:var(--line)}#sport-panel:not([hidden]){margin-top:1rem}#sport-break{width:var(--folio-width,87%);max-width:1020px;margin:0 auto;padding-block:1.2rem}#sport-panel{grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
 #sport-break h3{font:normal clamp(1.25rem,2vw,1.8rem)/1.5 var(--serif);margin:0 0 1rem}
 #sport-break button{font:inherit;color:var(--muted);background:transparent;border:0;border-bottom:1px solid transparent;padding:.45rem .25rem;cursor:pointer}
 #sport-break button:focus-visible,#sport-break canvas:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -74,7 +74,7 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 .sport-help{font-size:.83rem;color:var(--muted);margin:.65rem 0}
 .sport-field{min-width:0}.sport-field canvas{display:block;width:100%;height:auto;aspect-ratio:480/185;cursor:pointer;touch-action:manipulation}
 .sport-bar output{margin-left:auto;font: .79rem var(--mono);color:var(--muted)}
-@media(max-width:700px){#sport-break{grid-template-columns:1fr;gap:.3rem;max-width:34rem}.sport-bar button{min-height:44px}}
+@media(max-width:700px){#sport-break{max-width:34rem}#sport-panel{grid-template-columns:1fr;gap:.3rem}.sport-bar button{min-height:44px}}
 </style><style>
 /* Keep the marginal ornaments just above the page background. */
 html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;filter:none;mask-image:linear-gradient(175deg,#0008,#000 32%,#0007 61%,#000b)}
@@ -185,11 +185,11 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
       <details class="music-band music-keys"><summary><svg aria-hidden="true" focusable="false" class="score-rule score-piano" height="34" width="100%"><g class="score-lines"><line x1="0" x2="100%" y1="10" y2="10"/><line x1="0" x2="100%" y1="13.5" y2="13.5"/><line x1="0" x2="100%" y1="17" y2="17"/><line x1="0" x2="100%" y1="20.5" y2="20.5"/><line x1="0" x2="100%" y1="24" y2="24"/></g><svg class="score-phrase" x="4%" y="0" width="40" height="34" style="--beat:-8s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 5 22.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 22.25v-12l17 -3.5v12" fill="none"/><path d="M8 10.25l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="16%" y="0" width="40" height="34" style="--beat:-7.08s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="28%" y="0" width="40" height="34" style="--beat:-6.16s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 22 15.25)"/><path d="M7.8 18.75v-12l17 -3.5v12" fill="none"/><path d="M8 6.75l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="40%" y="0" width="40" height="34" style="--beat:-5.24s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 5 15.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 15.25v-12l17 3.5v12" fill="none"/><path d="M8 3.25l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="52%" y="0" width="40" height="34" style="--beat:-4.32s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 5 20.5)"/><ellipse cx="22" cy="17" rx="3.2" ry="2" transform="rotate(-19 22 17)"/><path d="M7.8 20.5v-12l17 -3.5v12" fill="none"/><path d="M8 8.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="64%" y="0" width="40" height="34" style="--beat:-3.3999999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="76%" y="0" width="40" height="34" style="--beat:-2.4799999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="13.5" rx="3.2" ry="2" transform="rotate(-19 5 13.5)"/><ellipse cx="22" cy="10" rx="3.2" ry="2" transform="rotate(-19 22 10)"/><path d="M7.8 13.5v-12l17 -3.5v12" fill="none"/><path d="M8 1.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="88%" y="0" width="40" height="34" style="--beat:-1.5599999999999996s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 22 22.25)"/><path d="M7.8 18.75v-12l17 3.5v12" fill="none"/><path d="M8 6.75l17 3.5" stroke-width="2.6"/></g></svg></svg><span class="track-name"><span aria-hidden="true">♪</span> 晴天 · Jay Chou</span></summary><div class="music-performance" data-player="https://www.youtube-nocookie.com/embed/kEyKwTciQ-8"><a href="https://www.youtube.com/watch?v=kEyKwTciQ-8" target="_blank" rel="noopener">Yudan730 · Piano cover ↗</a></div></details><div class="work-bottom"><span data-i18n="moreExperiments">更多小实验、新想法，以及正在进行的探索。</span><a href="https://github.com/siempre-2004" target="_blank" rel="noopener noreferrer"><span data-i18n="allCode">在 GitHub 看代码</span> ↗</a></div>
     </section>
 
-<section id="sport-break" aria-labelledby="sport-intro">
+<section id="sport-break" aria-labelledby="sport-question"><div class="sport-invite"><p id="sport-question">想和我一起运动吗？</p><button type="button" id="sport-yes" aria-controls="sport-panel" aria-expanded="false">是</button></div><div id="sport-panel" hidden>
       <div class="sport-copy"><h3 id="sport-intro">我打羽毛球，也练跆拳道、滑冰。</h3>
       <div class="sport-picks"><button data-sport="badminton" aria-pressed="true">羽毛球</button><button data-sport="taekwondo" aria-pressed="false">跆拳道</button><button data-sport="skating" aria-pressed="false">滑冰</button></div><p class="sport-help" id="sport-help"></p></div>
       <div class="sport-field"><canvas tabindex="0" width="480" height="185" aria-labelledby="sport-intro" aria-describedby="sport-help"></canvas>
-      <div class="sport-bar"><button class="sport-action">开始</button><span class="sport-steer" hidden><button data-lane="-1" aria-label="向左换道">←</button><button data-lane="1" aria-label="向右换道">→</button></span><output aria-live="polite"></output></div></div>
+      <div class="sport-bar"><button class="sport-action">开始</button><span class="sport-steer" hidden><button data-lane="-1" aria-label="向左换道">←</button><button data-lane="1" aria-label="向右换道">→</button></span><output aria-live="polite"></output></div></div></div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-layout">
       <div class="about-visual"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">你好，我是哲瀚。↗</span><div class="orbit-label" aria-hidden="true" data-i18n="orbit">设计 ↔ 代码 ↔ 游戏</div></div>
@@ -218,7 +218,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <script src="./content.js?v=f0d0ac4aa147" defer></script>
   <script src="./world.js?v=aef8efa0fcbe" defer></script>
-  <script src="./ambient.js?v=lit-gems-3" defer></script>
+  <script src="./ambient.js?v=moon-hop-1" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js?v=live-scenes-3" defer></script>
   <script src="./dongjing.js?v=226a2a3b7513" defer></script>
@@ -235,5 +235,5 @@ for(const band of document.querySelectorAll('.music-band')){
     panel.prepend(frame);
   });
 }
-</script><script src="./sport-break.js?v=rally-bag-2" defer></script></body>
+</script><script src="./sport-break.js?v=invitation-1" defer></script></body>
 </html>
