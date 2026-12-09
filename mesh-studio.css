@@ -1,0 +1,30 @@
+.case-top.wrap {padding-block:clamp(22px,3vw,46px) 18px}
+.case-top .case-back {margin:0 1rem 1rem 0}
+.mesh-context {display:inline-block;font:.78rem var(--mono);color:var(--muted)}
+.case-top .eyebrow {margin-top:12px}
+.case-top.wrap h1 {font:500 clamp(2.6rem,5.5vw,5.5rem)/1.06 var(--serif);letter-spacing:-.045em;margin:.2em 0}
+.case-top .case-summary {margin:.7em 0;font-size:clamp(1rem,1.5vw,1.35rem)}
+.case-top .tags {display:none}
+.mesh-studio {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(225px,.85fr);background:#122729;color:#d7e6db}
+.mesh-scene {display:grid;align-content:center;position:relative;min-width:0;background:radial-gradient(ellipse at 50% 60%,#203f41,transparent 70%)}
+.mesh-scene canvas {width:100%;display:block}
+.mesh-key {position:absolute;bottom:4%;left:5%;display:flex;gap:1rem;font:.8rem var(--mono)}
+.mesh-key span:first-child {color:#ffc08b}.mesh-key span:last-child {color:#a3ffef}
+.mesh-key span::before {content:'━ ';font-size:1.1em}
+.mesh-console {padding:clamp(16px,2.5vw,40px);background:#193032}
+.mesh-console h2 {font:normal clamp(1.6rem,2.4vw,2.55rem)/1.2 var(--serif);color:#fff2d9;margin:0}
+.mesh-console p {color:#c6d8cf;font-size:.92rem;line-height:1.65}
+.mesh-console label {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86rem;margin:10px 0}
+.mesh-console input {width:48%;accent-color:#eca676}
+.mesh-actions {display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1rem}
+.mesh-actions button {cursor:pointer;font:inherit;color:#ffe2bf;background:transparent;border:0;border-bottom:1px solid #926f55;padding:6px 0}
+.mesh-console output,.mesh-signal {display:block;margin-top:1em;font:.87rem var(--mono);color:#b0e5d8}
+.mesh-signal {min-height:1.5em;color:#b0c6c5}.mesh-signal.training {color:#ffc08b;animation:mesh-breathe .9s alternate infinite}
+@keyframes mesh-breathe{to{opacity:.58}}
+.mesh-notes {padding:2.4rem 0}.mesh-notes h2 {font:normal clamp(1.9rem,3.1vw,3rem)/1.2 var(--serif)}
+.mesh-notes>div {padding:12px 0;border-top:1px solid var(--line)}
+.mesh-notes pre {font:normal clamp(.92rem,1.45vw,1.17rem)/1.9 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;color:#e5efdc;background:#193032}
+.mesh-notes p {color:var(--copy);line-height:1.8}.mesh-notes>a {text-decoration:underline}
+.case-content .case-card,.case-content .case-flow li {border:0;background:transparent;padding-inline:0}
+@media(max-width:760px){.mesh-studio {grid-template-columns:1fr}.mesh-scene canvas {min-height:0}.mesh-console {padding:20px}.mesh-key{bottom:2%}}
+@media(prefers-reduced-motion:reduce){.mesh-signal.training{animation:none}}
