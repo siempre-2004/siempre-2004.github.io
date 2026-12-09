@@ -197,3 +197,52 @@ html[lang=zh-CN] .current-project h3{font-family:var(--sans);font-size:clamp(25p
 }
 #work .motion-paused .work-arrived { animation: none; }
 #work .motion-paused .work-spark { display: none; }
+
+/* Museum plates and catalogue typography across the portfolio. */
+:root { --serif: "Baskerville","Iowan Old Style","Songti SC","STSong","Noto Serif CJK SC",Georgia,serif; }
+html:not([data-theme=dark]) { --paper:#f6f2e9; --ink:#2b2422; --line:#d6cab8; --copy:#544c43; --muted:#6b6055; --panel:#ede5d6; --green:#cfad74; }
+html[data-theme=dark] { --paper:#191617; --panel:#242020; --ink:#f2e8d6; --line:#49413c; --copy:#d3c6b7; --muted:#b9ab99; --green:#d1af79; }
+.header .brand-symbol { background: #5b262d; color:#fff2d7; }
+.hero.wrap { display:grid; grid-template-columns: 1.05fr 1fr; align-items:stretch; padding:0; width:min(92%,1380px); max-width:none; margin:1.4rem auto 0; background:#321e23; color:#fff4df; }
+.hero .hero-copy { min-width:0; padding:clamp(2rem,5vw,6.3rem); margin:0; align-self:center; }
+.hero .eyebrow { color:#e3c18e; line-height:1.6; }
+.hero .tiny-cross { display:none; }
+.hero .hero-copy h1,html[lang=zh-CN] .hero .hero-copy h1 { font:400 clamp(2.9rem,5.4vw,5.75rem)/1.08 var(--serif); letter-spacing:-.045em; margin:1.8rem 0; }
+.hero .hero-copy h1 em { color:#ebcda2; }
+.hero .hero-copy h1 em:after { display:none; }
+.hero .hero-intro { font-size:1rem; line-height:1.8; color:#e0d0bc; max-width:36ch; }
+.hero .button.dark { border:1px solid #b69a7a; border-radius:0; color:#fff1d9; background:transparent; padding:.9rem 1.3rem; }
+.hero .button.dark:hover { background:#f1dfc3; color:#38272a; }
+.marble-study { position:relative; margin:0; overflow:hidden; min-height:clamp(420px,43vw,660px); background:#817e77; }
+.marble-study img { display:block; position:absolute; width:100%; height:100%; object-fit:cover; object-position:49% 42%; filter:saturate(.65) contrast(1.045); }
+.marble-study figcaption,.landscape-heading figcaption { position:absolute; right:1rem; bottom:1rem; color:#fff6e5; background:#251c18de; padding:.55rem .8rem; font: .8rem/1.55 var(--serif); }
+.marble-study figcaption a { display:grid; }
+.marble-study small { color:#dec8a5; letter-spacing:.08em; }
+.hero .hero-footer { margin:0; padding:1rem 2rem; border-color:#6c5052; color:#e0cbb2; }
+.hero .hero-footer .asterisk { color:#dfc89d; }
+.landscape-heading { display:grid; grid-template-columns: 1fr minmax(0,1.28fr); background:#e8ddc9; color:#362c24; }
+.landscape-heading .section-heading { align-self:center; padding:clamp(1.3rem,4vw,4rem); }
+.landscape-heading .eyebrow { color:#6e5847; }
+.landscape-heading .section-heading h2,html[lang=zh-CN] .landscape-heading h2 { font:400 clamp(2.8rem,5.8vw,6.2rem)/1.05 var(--serif); letter-spacing:-.045em; color:#382a25; }
+.landscape-heading figure { position:relative; margin:0; overflow:hidden; height:clamp(180px,20vw,290px); }
+.landscape-heading figure img { width:100%; height:100%; object-fit:cover; object-position:50% 57%; }
+#work .project-image { border-radius:1px; background:#dcd1bb; }
+#work .project-copy h3,html[lang=zh-CN] #work .project-copy h3 { font-family:var(--serif); }
+#work .project-copy { padding-inline:.35rem; }
+.study-room { margin:clamp(3rem,7vw,6rem) auto 0; max-width:720px; }
+.study-room .playground { margin:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .marble-study img { animation: marble-settle 2.8s cubic-bezier(.2,.65,.32,1) both; }
+  @keyframes marble-settle { from { transform:scale(1.045); } to { transform:scale(1); } }
+}
+@media(max-width:720px) {
+  .hero.wrap { grid-template-columns:1fr; width:92%; }
+  .hero .hero-copy { padding:2rem 1.55rem; }
+  .hero .hero-copy h1,html[lang=zh-CN] .hero .hero-copy h1 { margin:.8rem 0; }
+  .marble-study { min-height:0; height:clamp(295px,81vw,470px); }
+  .hero .hero-footer { padding:.85rem 1rem; }
+  .landscape-heading { grid-template-columns:1fr; }
+  .landscape-heading .section-heading { padding:1.6rem; }
+  .landscape-heading figure { height:155px; }
+  .landscape-heading figcaption { bottom:.45rem; right:.45rem; }
+}
