@@ -44,11 +44,17 @@
           <div class="echo-plates">${picture(placement.before)}${picture(placement.after)}</div></fieldset></section>
           <section id="puzzles"><h2>${local('从柜子走到留声机','From the cabinet to the gramophone')}</h2>
           <p>${local('游戏从一把滑块锁开始。到了故事柜，信里写的位置有了用处：你得回到柜子前，拉开对应的抽屉。再往后，留声机会给你一段需要听出来的摩斯码。','The game opens with a sliding lock. At the cabinet, a location in a letter becomes useful: you have to go back and open the matching drawer. Later, a gramophone plays a signal you can decipher by ear.')}</p>
-          <div class="echo-pair">${picture(puzzles.images[0])}${picture(puzzles.images[2])}</div>
+          <div class="echo-pair echo-objects">${picture(puzzles.images[0])}${picture(puzzles.images[2])}</div>
           <details><summary>${local('翻看柜子与留声机的原始笔记','Read the original cabinet and gramophone notes')}</summary>
           ${comparisons.slice(1).map(c => `<h3>${text(c.title)}</h3><div class="echo-pair">${picture(c.before)}${picture(c.after)}</div>`).join('')}${picture(puzzles.images[1])}</details></section>
-          <section class="echo-spread" id="work"><div><h2>${local('我在团队里做了什么','My part in the game')}</h2>
-          <p>${local('我写了叙事文本，用 Blueprint 做了部分物件交互和谜题逻辑，也为游戏写了以钢琴为主的配乐。房间和谜题是团队一起完成的。','I wrote narrative text, built some of the object interactions and puzzle logic in Blueprint, and composed the piano-led score. The rooms and puzzles were a team effort.')}</p></div><div>${picture(work.images[0])}<details><summary>${local('读一页游戏里的笔记','Read a note from the game')}</summary>${picture(work.images[1])}</details></div></section>
+          <section class="echo-folio-work" id="work"><h2>${local('一张纸条怎样指向一个抽屉？','How does a note lead to a drawer?')}</h2>
+          <p>${local('我在团队里写叙事文本，用 Blueprint 做了部分交互和谜题逻辑，也创作了钢琴配乐。下面是作品集里的一次改稿：读完一段回忆，玩家接下来会去哪里？','I wrote narrative text, built some of the Blueprint interactions and puzzle logic, and composed the piano score. This sequence from my portfolio shows a revision I worked on: after reading a memory, where would the player go next?')}</p>
+          <div class="echo-sequence">${[
+            ['first-note','原稿','First draft','旧笔记交代了往事，抽屉的位置还不清楚。','The original note tells a family story. Which drawer to open is still unclear.'],
+            ['revised-note','改稿','Revision','改稿把留声机的回忆连到柜子上的坐标（4,1）。','The revision ties the gramophone memory to a location in the cabinet, (4,1).'],
+            ['drawer','回到房间','Back in the room','回到柜子前，找到对应的抽屉。','Back at the cabinet, the player can identify the drawer.']
+          ].map(([key,zh,en,cz,ce])=>`<div><h3>${local(zh,en)}</h3>${picture({src:'assets/projects/echoes-folio/'+key+'.jpg',caption:{zh:cz,en:ce}})}</div>`).join('')}</div>
+          <details><summary>${local('查看交互画面和游戏笔记','View the interaction and in-game note')}</summary><div class="echo-pair">${work.images.map(im=>picture(im)).join('')}</div></details></section>
           <section id="demo"><h2>${local('走一遍这三个房间','A walk through the three rooms')}</h2>
           ${videoGroup(featuredVideos,'featured',videoIndex)}
           <div class="project-links"><a href="${esc(p.download.url)}" target="_blank" rel="noopener noreferrer">${text(p.download.label)} ↗</a>${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${text(l.label)} ↗</a>`).join('')}</div></section>

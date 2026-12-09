@@ -68,3 +68,28 @@
  .echo-cover h1 { font-size:clamp(3.7rem,15vw,6rem); margin-top:1.25em; }
  .echo-spread,.echo-pair { grid-template-columns:1fr; }
 }
+
+/* Image plates follow the proportions of the printed portfolio. */
+.echo-cover::before { inset:0; background:linear-gradient(90deg,#141211f5 2%,#171412de 28%,#17141262 58%,transparent 85%),url("assets/projects/echoes-folio/room.jpg") center / cover; }
+.echo-journal .case-figure .zoom-image { display:block; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:auto; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.echo-journal .case-figure .zoom-image img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; }
+.echo-journal .zoom-image>span { display:none; }
+.echo-journal .zoom-image:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.echo-journal .case-figure figcaption { margin:.75rem 0 0; color:var(--copy); line-height:1.55; font-size:.9rem; }
+.echo-journal .echo-pair { align-items:start; gap:clamp(1rem,2.3vw,2rem); }
+.echo-journal .echo-objects { grid-template-columns:minmax(0,1.77fr) minmax(0,.974fr); }
+.echo-journal .echo-sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.3vw,2rem); margin:2rem 0; }
+.echo-sequence h3 { margin:0 0 .65rem; padding-top:.6rem; border-top:1px solid var(--line); font:500 1.1rem/1.4 var(--serif); }
+.echo-journal .echo-plates { max-width:32rem; }
+.echo-journal .echo-plates .case-figure { margin:auto; }
+.echo-journal .echo-plates .zoom-image img { width:auto; max-width:100%; max-height:min(66vh,34rem); margin:auto; }
+.echo-journal .case-figure video { display:block; height:auto; max-height:none; border-radius:0; }
+@media(max-width:650px) {
+ .echo-journal .echo-sequence,.echo-journal .echo-objects { grid-template-columns:1fr; gap:1.75rem; }
+ .echo-journal .echo-objects figure:last-child { width:min(100%,24rem); }
+ .echo-cover::before { background:linear-gradient(0deg,#171411 1%,#171411e6 46%,#17141138),url("assets/projects/echoes-folio/room.jpg") 62% center / cover; }
+}
+.echo-journal .case-figure .zoom-image img[src$="echoes-bookcase-clue.webp"] { aspect-ratio:960/505; object-fit:cover; }
+.echo-journal .case-figure .zoom-image img[src$="echoes-interactive-drawer.webp"] { aspect-ratio:960/484; object-fit:cover; }
+.echo-journal .echo-objects { grid-template-columns:minmax(0,1.90fr) minmax(0,.974fr); }
+@media(max-width:650px) { .echo-journal .echo-objects { grid-template-columns:minmax(0,1fr); } }
