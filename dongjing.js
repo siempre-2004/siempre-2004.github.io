@@ -7,27 +7,27 @@
   let frame = 0, last = 0, time = 0, visible = false;
   let paused = document.querySelector('#ambient')?.dataset.motion === 'paused';
   let width = 1, height = 1, pointer = null;
+  const dragon = new Image();
+  dragon.onload = draw;
+  dragon.src = './assets/gallery/song-dragon.webp';
   function draw() {
     context.clearRect(0, 0, width, height);
-    for (let row = 0; row < 15; row++) {
-      const count = Math.max(28, Math.round(width / 7));
-      for (let i = 0; i < count; i++) {
-        const u = ((i + row * 0.31) / count + time * 0.013) % 1;
-        const x = width * u;
-        let y = height * (0.53 + 0.17 * Math.sin(7 * u - time * 0.25) +
-          0.14 * Math.sin(12 * u + row * 0.09 + time * 0.3) +
-          (row - 7) * (0.014 + 0.012 * Math.cos(9 * u)));
-        if (pointer) {
-          const distance = Math.hypot(x - pointer.x, y - pointer.y);
-          y += Math.sign(y - pointer.y) * Math.max(0, 1 - distance / 90) ** 2 * 23;
-        }
-        context.globalAlpha = 0.32 + 0.57 * (0.5 + 0.5 * Math.sin(8 * u + row * 0.4));
-        context.fillStyle = row % 4 === 0 ? '#f3c686' : '#88c4b4';
-        context.beginPath();
-        context.arc(x, y, row % 4 === 0 ? 1.35 : 0.95, 0, Math.PI * 2);
-        context.fill();
-      }
+    if (!dragon.naturalWidth) return;
+    const size = Math.min(width * .97 / dragon.naturalWidth, height * .81 / dragon.naturalHeight);
+    const span = dragon.naturalWidth * size, tall = dragon.naturalHeight * size;
+    const left = (width-span)/2, top = (height-tall)/2;
+    const slices = Math.max(32,Math.ceil(span/5));
+    for (let i=0; i<slices; i++) {
+      const u=i/slices, x=left+span*u;
+      const sway = Math.sin(u*9-time*.9)*height*.035*(1-u*.62);
+      const lift = pointer ? -height*.032*Math.exp(-Math.pow((x-pointer.x)/(width*.14),2)) : 0;
+      const sourceX = Math.round(u*dragon.naturalWidth);
+      const sourceEnd = Math.round((i+1)/slices*dragon.naturalWidth);
+      context.globalAlpha = .34+.66*Math.min(1,u*7);
+      context.drawImage(dragon,sourceX,0,sourceEnd-sourceX,dragon.naturalHeight,
+        x,top+sway+lift,span/slices+.3,tall);
     }
+    context.globalAlpha = 1;
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
