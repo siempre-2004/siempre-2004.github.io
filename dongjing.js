@@ -2,6 +2,24 @@
 // Development captures come from the user's Nov 16–18 project screenshots.
 // Only the image/viewport regions are extracted; no scene content is repainted.
 (() => {
+  const opening = document.querySelector('.dj-opening');
+  if (opening && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const replay = opening.querySelector('[data-replay]');
+    function playOpening() {
+      opening.classList.remove('is-playing');
+      void opening.offsetWidth;
+      opening.classList.add('is-playing');
+      replay.hidden = false;
+    }
+    replay.addEventListener('click', playOpening);
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        playOpening();
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(opening);
+  }
   const allPhotos = [...document.querySelectorAll('[data-dj-zoom]')];
   const dialog = document.querySelector('#dj-gallery-dialog');
   if (!dialog || !allPhotos.length) return;

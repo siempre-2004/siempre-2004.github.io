@@ -2,6 +2,10 @@
 window.PORTFOLIO = {
   translations: {
     en: {
+      "djOpeningDate":"Bianjing · 1119",
+      "djOpeningLabel":"The vermilion gates · Portfolio title sequence",
+      "djOpeningReplay":"Replay opening",
+
       "djArchive":"Early prototype gallery (5 images)",
       "djCrossCaption":"A courtyard opens onto the bridge approach. Across the water, the rooftops frame a view of the timber pagoda.",
       "djCrossTitle":"Across the canal",
@@ -73,6 +77,10 @@ window.PORTFOLIO = {
       archiveLink:'Earlier portfolio',name:'ZHEHAN HU',skip:'Skip to selected work',orbit:'DESIGN ↔ CODE ↔ PLAY',portfolio:'PORTFOLIO / 2026',sticker:'a place<br>to <em>play</em>',brand:'DESIGNER & DEVELOPER',navWork:'Selected work',navAbout:'About',navContact:"Let's talk",eyebrow:'GAME DESIGN · GRAPHICS · INTERACTION',heroTitle:'I make worlds<br>you can <em>play.</em>',heroIntro:"I'm Zhehan. I turn curious ideas into games, living systems, and little moments of interaction.",explore:'Explore my work',heroNote:'A bit of logic.<br>A lot of imagination.',liveWorld:'A SMALL WORLD, LIVE',surfaceMode:'01 / SURFACE STUDY',playMode:'02 / FRAGMENT HUNT',play:'Play this world',exit:'Back to the surface',wireframe:'Wireframe',sceneHint:'Move your cursor. The landscape responds.',playHint:'WASD / arrows to move · Space to dash · or tap a destination',fragments:'FRAGMENTS',restart:'Restart ↻',heroFoot:'LEVELS / GAMEPLAY / TECHNICAL EXPERIMENTS',workEyebrow:'01 — IDEAS MADE TANGIBLE',workTitle:'Selected <em>work.</em>',workIntro:'The game, my work,<br>and what changed along the way.',filterAll:'All projects <sup>08</sup>',filterSystems:'Graphics & systems',filterGames:'Games & interaction',moreExperiments:'More experiments, small ideas, and works in progress.',allCode:'All the code on GitHub',aboutEyebrow:'02 — THE PERSON BEHIND THE PIXELS',aboutTitle:'Curiosity is<br>my <em>game engine.</em>',aboutOne:'My background is in game design. I like understanding both sides of an experience: the systems that make it work, and the decisions that make it feel right.',aboutTwo:"In team projects I build interactions, connect physical inputs, and compose music. My individual technical work covers state machines, A* navigation, map loading, and camera controls. I am looking for opportunities in game design, gameplay development, and technical prototyping.",aboutMusic:'Away from the code, I also compose original game music.',portraitNote:"Hi, I'm Zhehan. ↗",skillBuild:'BUILD WITH',skillExplore:'THINK ABOUT',skillTopics:'Game design · Level design<br>Game AI · Graphics prototypes',linkedin:'Connect on LinkedIn',contactEyebrow:'03 — THE NEXT LEVEL',contactTitle:"Have a curious idea?<br>Let's <em>make it real.</em>",contactNote:"Games, graphics, or something<br>we haven't imagined yet.",footerNote:'Built with curiosity. Best explored by playing.',backTop:'Back to top',details:'Project notes',projectWebsite:'Project website',caseStudy:'Case study',code:'Source code',focus:'PROJECT FOCUS',startMessage:'Find the five fragments.<br>WASD / arrows · Space to dash<br>or click a destination',finishMessage:'World complete. Curiosity rewarded. ✳<br>Keep exploring, or find your next world below.',collected:'Fragment collected',viewProject:'View project',pause:'Pause animation',resume:'Resume animation',playAria:'Interactive geometric world. Press Play, then use arrow keys or W A S D to collect five green crystals. You can also click or tap a destination.'
     },
     zh: {
+      "djOpeningDate":"宣和元年 · 汴京",
+      "djOpeningLabel":"朱门初启 · 作品集片头",
+      "djOpeningReplay":"重播片头",
+
       "djArchive":"展开早期原型截图（5 张）",
       "djCrossCaption":"桥头挨着一处院落。沿桥面望过去，对岸的楼阁和木塔就在一条视线上。",
       "djCrossTitle":"过桥看两岸",

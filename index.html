@@ -8,7 +8,7 @@
   <title>胡哲瀚 · 游戏设计与开发作品集</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./style.css?v=a7e91cbd23c3">
+  <link rel="stylesheet" href="./style.css?v=4ab6b3e02853">
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -64,7 +64,13 @@
         <div><p class="dj-english-name">THE DREAM OF DONGJING</p><h2 id="current-project-title" data-i18n="currentTitle">东京梦华录</h2><p class="dj-hook" data-i18n="djHook">在盛世中生活，在变局中选择。</p></div>
         <div class="dj-introduction"><p  data-i18n="djIntro">一款从普通人视角展开的历史生活 RPG。以 1119 年汴京为起点，正在从场景与交互原型，走向可连续游玩的 Demo。</p><p class="dj-tools" data-i18n="currentType">UE5.8 · C++ / Blueprint · Blender</p><nav class="dj-nav" aria-label="东京梦华录项目内容"><a href="#dj-vision"><span  data-i18n="djVisionLink">游戏构想</span></a><a href="#dj-progress"><span  data-i18n="djProgressLink">已有进展</span></a><a href="#dj-next"><span  data-i18n="djNextLink">接下来</span></a></nav></div>
       </div>
-      <figure class="dj-hero"><button class="dj-photo" type="button" data-dj-zoom data-dj-src="./assets/projects/dongjing-gate.webp" aria-label="放大图片：汴京城楼"><img src="./assets/projects/dongjing-gate.webp" alt="汴京城楼 · 从瓦顶望向城内水道" data-dj-alt="djHeroCaption" width="1008" height="668" loading="lazy" decoding="async"><span class="dj-hero-stamp" aria-hidden="true"><b>1119</b><span>BIANJING · NORTHERN SONG</span></span><span class="dj-zoom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button><figcaption><span  data-i18n="djHeroCaption">汴京城楼 · 从瓦顶望向城内水道</span><span  data-i18n="djPhotoNote">来自实际开发工程</span></figcaption></figure>
+      <figure class="dj-opening">
+        <div class="dj-opening-stage">
+          <div class="dj-opening-title"><span data-i18n="djOpeningDate">宣和元年 · 汴京</span><strong lang="zh-CN">东京梦华录</strong><small lang="en">The Dream of Dongjing</small></div>
+          <div class="dj-leaf dj-left" aria-hidden="true"></div><div class="dj-leaf dj-right" aria-hidden="true"></div>
+        </div>
+        <figcaption><span data-i18n="djOpeningLabel">朱门初启 · 作品集片头</span><button type="button" hidden data-replay data-i18n="djOpeningReplay">重播片头</button></figcaption>
+      </figure>
       <div class="dj-vision" id="dj-vision"><div><div class="eyebrow" data-i18n="djVisionEyebrow">01 / 我想做的游戏</div><h3  data-i18n="djVisionTitle">最好的时代，<br>也是最坏的时代。</h3></div><div class="dj-vision-copy"><p  data-i18n="djVisionBody">玩家从普通人的生活开始：做买卖、逛酒肆、骑马、认识街坊。随着年份与局势变化，赋税、治安和战事也会进入日常生活。有人抓住机会，也有人被卷入困境。</p><p  data-i18n="djVisionBodyTwo">我希望这个世界不预设简单的善恶。援助、妥协、告发或反抗，都有各自的处境和代价；玩家做过的选择，也会留在人物关系和这座城里。</p></div></div>
       <div class="dj-pillars"><div><span class="dj-number">01</span><h4  data-i18n="djPillarOne">生活在汴京</h4><p  data-i18n="djPillarOneBody">从谋生、买卖和探索中，慢慢找到自己的位置。</p></div><div><span class="dj-number">02</span><h4  data-i18n="djPillarTwo">让关系留下痕迹</h4><p  data-i18n="djPillarTwoBody">交情、欠债和过往选择，影响熟人之后的回应。</p></div><div><span class="dj-number">03</span><h4  data-i18n="djPillarThree">和时代一起变化</h4><p  data-i18n="djPillarThreeBody">繁华不会永远停在原地，个人生活与历史事件相遇。</p></div></div>
       <div class="dj-progress" id="dj-progress"><div class="dj-section-heading"><div><div class="eyebrow" data-i18n="djProgressEyebrow">02 / 已有场景与功能原型</div><h3  data-i18n="djProgressTitle">沿着街巷走进汴京</h3></div><p  data-i18n="djProgressNote">从北门走到州桥，再沿街走向学舍和后苑。下方两张实图记录了 12 月 6 日沿河街区的搭建。</p></div>
@@ -95,11 +101,11 @@
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <dialog id="dj-gallery-dialog" class="dj-lightbox" aria-labelledby="dj-lightbox-caption"><div class="dj-lightbox-toolbar"><span id="dj-lightbox-count"></span><button id="dj-lightbox-close" type="button" aria-label="关闭图片">×</button></div><img id="dj-lightbox-image" alt=""><p id="dj-lightbox-caption"></p><div class="dj-lightbox-nav"><button id="dj-lightbox-prev" type="button" aria-label="上一张图片">←</button><button id="dj-lightbox-next" type="button" aria-label="下一张图片">→</button></div></dialog>
-  <script src="./content.js?v=42b615ba07ed" defer></script>
+  <script src="./content.js?v=42ad5787cb9f" defer></script>
   <script src="./world.js" defer></script>
   <script src="./ambient.js" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js" defer></script>
-  <script src="./dongjing.js?v=163bea9c77a6" defer></script>
+  <script src="./dongjing.js?v=146ff555af5b" defer></script>
 </body>
 </html>
