@@ -20,6 +20,45 @@
     if((ix+iz)%2){faces.push([a,b,c],[b,d,c]);}else{faces.push([a,b,d],[a,d,c]);}
   }
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const climates = [
+    {zh:'晴天 · 顺风', en:'Sun · tailwind', speed:1.15},
+    {zh:'阵雨', en:'Rain', speed:1},
+    {zh:'酸雨 · 减速', en:'Acid rain · slow', speed:.73}
+  ];
+  let climateIndex=0, climateAge=0, level=1, nextRoundIn=0;
+  const boost=()=>1+.38*(1-1/level);
+  function showConditions(){
+    const zh=document.documentElement.lang.startsWith('zh');
+    $('conditions').textContent=climates[climateIndex][zh?'zh':'en'];
+    $('world-level').textContent=(zh?'等级 ':'Level ')+level;
+  }
+  function advanceWeather(){
+    climateIndex=(climateIndex+1)%climates.length;
+    climateAge=0;
+    showConditions();
+  }
+  function atmosphere(){
+    if(climateIndex===0){
+      const x=width*.76, y=height*.15, r=Math.max(9,scale*.29);
+      const halo=ctx.createRadialGradient(x,y,0,x,y,r*3.8);
+      halo.addColorStop(0,'#ffe7a699');halo.addColorStop(1,'#ffce5700');
+      ellipse(x,y,r*3.8,r*3.8,halo);ellipse(x,y,r,r,'#efc770');
+      return;
+    }
+    const acid=climateIndex===2, ink=acid?(dark?'#c4fa7299':'#699528aa'):(dark?'#a0d6ed99':'#507f9e99');
+    for(let i=0;i<52;i++){
+      const x=((i*139%263)/263-.5)*7,z=((i*173%257)/257-.5)*7;
+      const impact=project(x,elevation(x,z),z);
+      const phase=(time*(acid?.92:1.2)+i*.618)%1;
+      if(phase<.84){
+        const lift=(.84-phase)*scale*2.6;
+        line([[impact[0]+lift*.2+2,impact[1]-lift-8],[impact[0]+lift*.2,impact[1]-lift]],ink,1);
+      }else{
+        const radius=1+(phase-.84)*scale*.7;
+        ctx.beginPath();ctx.ellipse(...impact,radius,radius*.38,0,0,Math.PI*2);ctx.strokeStyle=ink;ctx.lineWidth=.8;ctx.stroke();
+      }
+    }
+  }
   function elevation(x,z){
     let y=.08+.78*Math.exp(-.52*((x+1.5)**2+(z+.8)**2))+.56*Math.exp(-.9*((x-1.8)**2+(z-1.2)**2));
     y+=.14*Math.sin(x*.85+z*.4)+.10*Math.cos(z*.95-x*.35);
@@ -104,12 +143,14 @@
     for(const p of particles){const q=project(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size);}ctx.globalAlpha=1;
     const pole=project(-3.8,elevation(-3.8,3.8),3.8),poleTop=project(-3.8,elevation(-3.8,3.8)+.7,3.8);
     line([pole,poleTop],'#71815f',1);path([poleTop,[poleTop[0]+scale*.35,poleTop[1]+3],[poleTop[0],poleTop[1]+scale*.19]],'#b3d67b');
+    atmosphere();
   }
   function message(text,duration=3300){
     clearTimeout(messageTimer);$('scene-message').innerHTML=text;$('scene-message').classList.add('visible');
     messageTimer=setTimeout(()=>$('scene-message').classList.remove('visible'),duration);
   }
   function updateText(){
+    showConditions();
     $('play').querySelector('[data-i18n]').textContent=playing?strings.exit:strings.play;
     $('world-mode').textContent=playing?strings.playMode:strings.surfaceMode;
     $('scene-hint').textContent=playing?strings.playHint:strings.sceneHint;
@@ -124,24 +165,36 @@
     const p=project(x,y,z),box=canvas.getBoundingClientRect();
     window.dispatchEvent(new CustomEvent('world-collect',{detail:{x:box.left+p[0],y:box.top+p[1]}}));
   }
-  function restart(){
-    crystals=crystalPositions.map(([x,z],i)=>({x,z,i,collected:false}));score=0;finished=false;goal=null;player.x=0;player.z=.9;player.dash=0;player.cooldown=0;keys.clear();particles.length=0;trail.length=0;$('score').textContent='0 / 5';
-    message(strings.startMessage);draw();
+  function restart(advance=false){
+    if(!advance)level=1;
+    nextRoundIn=0;
+    showConditions();
+    const angle=(level-1)*1.19;
+    crystals=crystalPositions.map(([x,z],i)=>({x:x*Math.cos(angle)-z*Math.sin(angle),z:x*Math.sin(angle)+z*Math.cos(angle),i,collected:false}));score=0;finished=false;goal=null;player.x=0;player.z=.9;player.dash=0;player.cooldown=0;keys.clear();particles.length=0;trail.length=0;$('score').textContent='0 / 5';
+    if(!advance)message(strings.startMessage);draw();
   }
   function update(dt){
     time+=dt;
+    climateAge+=dt;
+    if(climateAge>=14)advanceWeather();
+    if(playing&&finished){
+      nextRoundIn-=dt;
+      if(nextRoundIn<=0)restart(true);
+    }
     if(playing){
       let sx=(keys.has('ArrowRight')||keys.has('d')?1:0)-(keys.has('ArrowLeft')||keys.has('a')?1:0),sz=(keys.has('ArrowDown')||keys.has('s')?1:0)-(keys.has('ArrowUp')||keys.has('w')?1:0);
       let dx=0,dz=0;
       if(sx||sz){const mag=Math.hypot(sx,sz);sx/=mag;sz/=mag;dx=sx*Math.cos(yaw)+sz*Math.sin(yaw);dz=-sx*Math.sin(yaw)+sz*Math.cos(yaw);goal=null;}
       else if(goal){const dist=Math.hypot(goal.x-player.x,goal.z-player.z);if(dist<.07)goal=null;else{dx=(goal.x-player.x)/dist;dz=(goal.z-player.z)/dist;}}
       player.moving=!!(dx||dz);player.cooldown=Math.max(0,player.cooldown-dt);player.dash=Math.max(0,player.dash-dt);
-      const speed=player.dash>0?6.2:2.2,step=speed*dt;
+      const speed=(player.dash>0?6.2:2.2)*boost()*climates[climateIndex].speed,step=speed*dt;
       if(goal){const dist=Math.hypot(goal.x-player.x,goal.z-player.z);if(dist<step){player.x=goal.x;player.z=goal.z;goal=null;dx=0;dz=0;}}
       player.x=clamp(player.x+dx*step,-limit,limit);player.z=clamp(player.z+dz*step,-limit,limit);
       if(player.moving&&Math.random()<.5)trail.push({x:player.x,z:player.z,life:.7});
-      for(const c of crystals)if(!c.collected&&Math.hypot(player.x-c.x,player.z-c.z)<.4){c.collected=true;score++;$('score').textContent=score+' / 5';burst(c.x,c.z);if(score<5)message(strings.collected+' · '+score+'/5',1000);}
-      if(score===5&&!finished){finished=true;message(strings.finishMessage,6500);for(const pos of crystalPositions)burst(...pos);}
+      for(const c of crystals)if(!c.collected&&Math.hypot(player.x-c.x,player.z-c.z)<.4*boost()){c.collected=true;score++;$('score').textContent=score+' / 5';burst(c.x,c.z);if(score<5)message(strings.collected+' · '+score+'/5',1000);}
+      if(score===5&&!finished){finished=true;nextRoundIn=1.8;level++;showConditions();
+        const zh=document.documentElement.lang.startsWith('zh');
+        message(zh?'升级！移速和拾取范围提升':'Level up! Faster movement and wider pickup.',2400);for(const pos of crystalPositions)burst(...pos);}
     }
     for(let i=ripples.length-1;i>=0;i--){ripples[i].age+=dt;if(ripples[i].age>3)ripples.splice(i,1);}
     for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.y+=p.vy*dt;p.vy-=4*dt;if(p.life<=0)particles.splice(i,1);}
@@ -192,6 +245,7 @@
     if(playing){paused=false;restart();canvas.focus({preventScroll:true});}else{$('scene-message').classList.remove('visible');paused=reduced.matches;}
     updateText();draw();run();
   }
+  $('conditions').addEventListener('click',()=>{advanceWeather();draw();});
   $('play').addEventListener('click',()=>setPlaying(!playing));
   $('restart').addEventListener('click',()=>{restart();canvas.focus({preventScroll:true});if(paused){paused=false;updateText();run();}});
   $('mesh-toggle').addEventListener('click',()=>{wireframe=!wireframe;$('mesh-toggle').setAttribute('aria-pressed',String(wireframe));draw();});

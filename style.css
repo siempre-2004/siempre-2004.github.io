@@ -384,3 +384,29 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
  #work .study-room { grid-template-columns:minmax(0,1fr); gap:.4rem; }
  .study-scan { width:clamp(95px,28vw,145px); margin-left:3%; }
 }
+
+/* Each experiment pairs one illustration with its own catalogue entry. */
+#work .supporting {
+  grid-column:1/-1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  align-items:center; gap:clamp(1.4rem,5vw,4.5rem); max-width:1020px; width:100%; margin-inline:auto;
+}
+#work .supporting .project-copy { border:0; padding:0; margin:0; }
+#work .supporting .project-image { background-color:transparent; border:0; box-shadow:none; }
+#work .supporting :is(.image-number,.image-action) { display:none; }
+#work .supporting h3 { font:400 clamp(1.6rem,3.3vw,3rem)/1.2 var(--serif); margin:.45em 0 .25em; }
+#work .supporting[data-project="mini"] .project-image {
+  mask-image:radial-gradient(ellipse 68% 70%,#000 53%,transparent 95%);
+}
+#work .supporting[data-project="mesh"] .project-image {
+  border-radius:50% / 12%; background:transparent;
+}
+#playground { scroll-margin-block-start:1.5rem; }
+#playground.is-playing canvas { touch-action:none; }
+#playground .study-scan { z-index:1; align-self:center; }
+@media(max-width:640px) {
+  #work .supporting { grid-template-columns:1fr; gap:1.15rem; }
+  #playground .study-scan { width:clamp(120px,34vw,185px); }
+}
+
+#conditions { pointer-events:auto; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:1rem; padding:.25em .75em; cursor:pointer; font:inherit; }
+#world-level { white-space:nowrap; }
