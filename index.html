@@ -102,6 +102,36 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 #portrait-talk[aria-pressed=true] .talk-label,#portrait-talk:hover .talk-label{color:var(--ink)}
 #portrait-subtitle{margin:.55rem auto 0;max-width:24em;color:var(--ink);font:.86rem/1.65 var(--sans);text-wrap:pretty}
 #portrait-subtitle:empty{display:none}
+</style><style>
+@media (hover:hover) and (pointer:fine) {
+  #work .kingdoms-cover-card {
+    background-image:none;
+    box-shadow:none;
+  }
+  #work .kingdoms-cover-card::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    border-radius:inherit;
+    background-image:url("./assets/projects/kingdoms-cards-original.png");
+    background-position:inherit;
+    background-size:300% 200%;
+    box-shadow:0 2px 3px #1c1a1640;
+    transform-origin:50% 75%;
+    transition:transform .22s ease-out,box-shadow .22s ease-out;
+  }
+  #work .kingdoms-cover-card:hover {z-index:4}
+  #work .kingdoms-cover-card:hover::before {
+    transform:translate(var(--card-inset,0%),-5%) rotate(var(--card-turn,0deg)) scale(1.23);
+    box-shadow:0 9px 16px #241b1555;
+  }
+  #work .card-attack {--card-turn:12deg}
+  #work .card-defense {--card-turn:-12deg;--card-inset:-14%}
+}
+@media (prefers-reduced-motion:reduce) {
+  #work .kingdoms-cover-card::before {transition:none}
+}
 </style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
