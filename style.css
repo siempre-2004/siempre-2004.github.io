@@ -275,7 +275,7 @@ html[data-theme=dark] .page-rails::before,html[data-theme=dark] .page-rails::aft
 }
 .hero.wrap::before {
   top:-3%; left:20%; width:34%; height:78%;
-  background-image:url("./assets/gallery/zhehan-stone.webp"); background-position:50% 34%;
+  background-image:url("./assets/gallery/zhehan-candid.webp"); background-position:50% 34%;
   opacity:.17; filter:grayscale(1); mix-blend-mode:multiply;
 }
 .work-heading::before {
@@ -326,4 +326,4 @@ html[data-theme=dark] .work-heading::before { opacity:.4; }
   -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
   mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
 }
-.hero.wrap::before { background-size:contain; background-position:50% 46%; }
+.hero.wrap::before { background-size:contain; background-position:50% 46%; filter:saturate(.67); -webkit-mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); mask-image:radial-gradient(ellipse 41% 49% at 53% 49%,#000 24%,transparent 100%); }
