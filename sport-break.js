@@ -22,7 +22,11 @@
     return {x:367+(landing-367)*t,y:80+64*t-98*Math.sin(Math.PI*t)};
   }
   function tell(zh,en){ feedback=copy(zh,en); labels(); }
+  const panel=section.querySelector('#sport-panel'), invite=section.querySelector('#sport-yes');
   function labels(){
+    section.querySelector('#sport-question').textContent=copy('想和我一起运动吗？','Want to play a sport with me?');
+    invite.textContent=panel.hidden?copy('是','Yes'):copy('收起','Close');
+    invite.setAttribute('aria-expanded',String(!panel.hidden));
     section.querySelector('h3').textContent=copy('我打羽毛球，也练跆拳道、滑冰。','I play badminton, practise taekwondo and skate.');
     pickers.forEach((b,i)=>{b.textContent=copy(['羽毛球','跆拳道','滑冰'][i],['Badminton','Taekwondo','Skating'][i]);b.setAttribute('aria-pressed',String(i===mode));});
     section.querySelector('.sport-help').textContent=[
@@ -135,6 +139,11 @@
     if(last)update(Math.min(.05,(now-last)/1000));last=now;draw();wake();
   }
   function wake(){if(playing&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(tick);}
+  invite.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    select(0);
+    if(!panel.hidden)pickers[0].focus({preventScroll:true});
+  };
   pickers.forEach((b,i)=>b.onclick=()=>select(i));hit.onclick=()=>{action();canvas.focus({preventScroll:true});};
   steer.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=Number(b.dataset.lane);if(mode===0&&playing)movePlayer(18*d);else changeLane(d);canvas.focus({preventScroll:true});});
   canvas.onclick=e=>{canvas.focus({preventScroll:true});if(!playing||mode===1)action();else{const box=canvas.getBoundingClientRect();if(mode===0)movePlayer((e.clientX-box.left)*480/box.width-42-playerX);else changeLane(e.clientX<box.left+box.width/2?-1:1);}};
