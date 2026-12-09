@@ -13,11 +13,11 @@ window.PROJECT_DETAILS = [
       "en": "NARRATIVE PUZZLES / UNREAL ENGINE"
     },
     "summary": {
-      "zh": "把记忆碎片，变成解开房间的线索。",
+      "zh": "读一封信，找一个抽屉，拼出一段往事。",
       "en": "Turn fragments of memory into clues that unlock a room."
     },
     "intro": {
-      "zh": "一款以潜意识和记忆重建为主题的第一人称团队解谜游戏。三个房间分别通过滑块、故事柜与摩斯电码，让玩家从观察空间走向理解主角的经历。",
+      "zh": "我们用 Unreal Engine 做了一款第一人称解谜游戏。玩家走过三个房间，从信件、抽屉和留声机里，一点点拼出主角的往事。",
       "en": "A team-built first-person puzzle game about the subconscious and reconstructing memory. Three rooms use a sliding lock, a story cabinet, and Morse code to connect spatial exploration with the protagonist’s past."
     },
     "hero": "assets/projects/echoes-floating-letters.jpg",
@@ -109,21 +109,21 @@ window.PROJECT_DETAILS = [
           {
             "src": "assets/projects/echoes-bookcase-clue.webp",
             "caption": {
-              "zh": "书柜旁的叙事文字，让场景中的物件与人物记忆发生联系。",
+              "zh": "书柜旁的留言讲起了一段往事。",
               "en": "Narrative text beside the bookcase connects an object to a personal memory."
             }
           },
           {
             "src": "assets/projects/echoes-final-password.webp",
             "caption": {
-              "zh": "输入密码后的正确提示，明确告诉玩家这一步已经完成。",
+              "zh": "密码输对后，屏幕上会出现确认提示。",
               "en": "A correct-password response confirms that this step is complete."
             }
           },
           {
             "src": "assets/projects/echoes-gramophone-original.webp",
             "caption": {
-              "zh": "最终交互中的留声机与 E 键提示，原始游戏画面。",
+              "zh": "靠近留声机，按 E 键就能听到线索。",
               "en": "The gramophone and E-key prompt in the final interaction, original gameplay image."
             }
           }
@@ -191,14 +191,14 @@ window.PROJECT_DETAILS = [
           {
             "src": "assets/projects/echoes-interactive-drawer.webp",
             "caption": {
-              "zh": "抽屉的高亮边框与 E 键提示，帮助玩家找到可操作的物件。",
+              "zh": "对准抽屉，边框就会亮起，提示玩家按 E 键打开。",
               "en": "An outlined drawer and E-key prompt mark an interactive object."
             }
           },
           {
             "src": "assets/projects/echoes-narrative-note.webp",
             "caption": {
-              "zh": "把人物记忆放进可阅读的便条，让故事跟随探索逐步出现。",
+              "zh": "翻开便条，可以读到主角对往事的回忆。",
               "en": "Readable notes reveal personal memories through exploration."
             }
           }
@@ -227,21 +227,21 @@ window.PROJECT_DETAILS = [
             "before": {
               "src": "assets/projects/echoes-pilot-placement.webp",
               "caption": {
-                "zh": "Pilot · 散落在地面的笔记，原始画面。",
+                "zh": "初版：纸条散在地上。",
                 "en": "Pilot · notes scattered on the floor, original image."
               }
             },
             "after": {
               "src": "assets/projects/echoes-iteration1-placement.webp",
               "caption": {
-                "zh": "Iteration 1 · 光线集中区域中的笔记，原始画面。",
+                "zh": "第一次修改：一张纸条移到了灯下。",
                 "en": "Iteration 1 · a note in a concentrated pool of light, original image."
               }
             }
           },
           {
             "title": {
-              "zh": "档案柜：把文字线索与抽屉位置连起来",
+              "zh": "档案柜：信里说的是哪个抽屉？",
               "en": "Cabinet: connect the text to a drawer"
             },
             "text": {
@@ -251,21 +251,21 @@ window.PROJECT_DETAILS = [
             "before": {
               "src": "assets/projects/echoes-iteration1-note.webp",
               "caption": {
-                "zh": "Iteration 1 · 原版英文笔记，保留 4,1 位置文字。",
+                "zh": "第一版线索：纸条上写着位置（4,1）。",
                 "en": "Iteration 1 · original English note, preserving the 4,1 location text."
               }
             },
             "after": {
               "src": "assets/projects/echoes-iteration2-note.webp",
               "caption": {
-                "zh": "Iteration 2 · 原版英文档案柜线索，未重写或翻译画面文字。",
+                "zh": "第二版线索：玩家在档案柜旁能读到的信。",
                 "en": "Iteration 2 · original English cabinet clue, with the on-screen wording preserved."
               }
             }
           },
           {
             "title": {
-              "zh": "留声机：从编码表到人物经历",
+              "zh": "留声机：藏在密码里的生日",
               "en": "Gramophone: from a code table to a personal memory"
             },
             "text": {
@@ -275,14 +275,14 @@ window.PROJECT_DETAILS = [
             "before": {
               "src": "assets/projects/echoes-pilot-morse.webp",
               "caption": {
-                "zh": "Pilot · 原始摩斯码对照笔记。",
+                "zh": "初版：玩家用这张表查摩斯电码。",
                 "en": "Pilot · original Morse-code reference note."
               }
             },
             "after": {
               "src": "assets/projects/echoes-iteration2-birthday.webp",
               "caption": {
-                "zh": "Iteration 2 · 原版英文生日线索 08/11。",
+                "zh": "第二版：纸条上多了一条生日线索，08/11。",
                 "en": "Iteration 2 · original English birthday clue, 08/11."
               }
             }
