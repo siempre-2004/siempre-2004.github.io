@@ -64,17 +64,26 @@
       node.setAttribute('cy', ry * Math.sin(angle));
     }
     if (!walker || !foxTravel || !foxScale) return;
-    const halfTrip = 15;
+    // Distances are measured at the centre of the fox; the stone is at track centre.
+    const halfTrip = 16;
     const legTime = time % halfTrip;
     const returning = Math.floor(time / halfTrip) % 2 === 1;
-    const u = Math.min(legTime / 13.5, 1);
-    const fraction = u*u*(3-2*u);
-    const distance = foxTravel * fraction;
-    walker.style.transform = 'translateX(' + (returning ? foxTravel-distance : distance) + 'px)';
-    const turn = Math.max(0,(legTime-13.5)/1.5);
+    const middle = foxTravel / 2;
+    const clearance = Math.min(middle * .75, 66 * foxScale);
+    const ease = u => u*u*(3-2*u);
+    const clamp01 = u => Math.max(0, Math.min(1, u));
+    const approach = clamp01(legTime / 6);
+    const cross = clamp01((legTime - 7) / 1.45);
+    const depart = clamp01((legTime - 8.45) / 6.05);
+    const distance = (middle-clearance)*(ease(approach)+ease(depart)) + 2*clearance*ease(cross);
+    const arc = Math.sin(Math.PI*cross);
+    const look = legTime>=6 && legTime<7 ? Math.sin(Math.PI*(legTime-6)) : 0;
+    const lift = 22*foxScale*arc;
+    walker.style.transform = 'translate('+(returning ? foxTravel-distance : distance)+'px,'+(-lift)+'px)';
+    const turn = clamp01((legTime-14.5)/1.5);
     foxDrawing.style.transform = 'scaleX(' + ((returning ? -1 : 1)*Math.cos(Math.PI*turn)) + ')';
     const stride = distance / (32*foxScale);
-    const weight = Math.min(1, 8*u*(1-u));
+    const weight = Math.min(1,8*(approach*(1-approach)+depart*(1-depart))) + .35*arc;
     for (const leg of legs) {
       const beat = (stride + Number(leg.dataset.leg)) % 1;
       const planted = beat < 0.6;
@@ -84,7 +93,7 @@
     }
     const beat = stride * 2 * Math.PI;
     foxBody.setAttribute('transform','translate(0 '+(-0.8*weight*Math.cos(2*beat))+')');
-    foxHead.style.transform = 'rotate('+(1.8*weight*Math.sin(2*beat-.4)-4*Math.sin(Math.PI*turn))+'deg)';
+    foxHead.style.transform = 'rotate('+(1.8*weight*Math.sin(2*beat-.4)-4*Math.sin(Math.PI*turn)+5*look-5*arc)+'deg)';
     foxTail.style.transform = 'rotate('+(4.5*weight*Math.sin(beat-.85)+3*Math.sin(time*1.8))+'deg)';
   }
   const portrait = document.querySelector('.study-scan');
