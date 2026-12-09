@@ -97,6 +97,35 @@
       r.querySelector('.silk').setAttribute('transform','rotate('+(-7*Math.sin(Math.PI*u))+' 24 31)');
     });
   }
+  const moon=document.querySelector('.header .brand-symbol > span');
+  let moonQueued=false, hop=null, skipped=0, cooldown=0;
+  function inviteFox(){if(!paused&&!reduced.matches&&!hop&&time>=cooldown)moonQueued=true;}
+  moon?.addEventListener('pointerenter',inviteFox);
+  moon?.addEventListener('pointerdown',inviteFox);
+  moon?.closest('a')?.addEventListener('focus',inviteFox);
+  function moonVisit(){
+    if(!moon||!walker)return false;
+    if(hop){
+      const t=time-hop.start;
+      if(t>=1.9||paused||reduced.matches){
+        skipped+=t;hop.sprite.remove();hop=null;walker.style.visibility='';cooldown=time+5;return false;
+      }
+      const u=Math.min(1,t/.76,(1.9-t)/.76);
+      const v=u*u*(3-2*u);
+      hop.sprite.style.transform='translate('+((hop.tx-hop.x)*v)+'px,'+((hop.ty-hop.y)*v-35*Math.sin(Math.PI*u))+'px) scale('+(1-.5*v)+')';
+      return true;
+    }
+    if(!moonQueued||paused||reduced.matches)return false;
+    const r=walker.getBoundingClientRect(), m=moon.getBoundingClientRect(), track=walker.parentElement.getBoundingClientRect();
+    if(m.bottom<0||m.top>=innerHeight){moonQueued=false;return false;}
+    if(r.left-track.left>Math.max(38,foxTravel*.22))return false;
+    moonQueued=false;
+    const sprite=walker.cloneNode(true);
+    sprite.style.cssText='position:absolute;pointer-events:none;z-index:50;transform-origin:center bottom;left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;bottom:auto';
+    document.body.append(sprite);walker.style.visibility='hidden';
+    hop={start:time,sprite,x:r.left,y:r.top,tx:m.left+m.width*.55-r.width/2,ty:m.bottom-r.height};
+    return true;
+  }
   function drawAlmanac() {
     drawRiders();
     for (const {node, rx, ry, period, phase} of orbs) {
@@ -107,8 +136,10 @@
     if (!walker || !foxTravel || !foxScale) return;
     // Distances are measured at the centre of the fox; the stone is at track centre.
     const halfTrip = 16;
-    const legTime = time % halfTrip;
-    const returning = Math.floor(time / halfTrip) % 2 === 1;
+    if(moonVisit())return;
+    const foxTime=time-skipped;
+    const legTime = foxTime % halfTrip;
+    const returning = Math.floor(foxTime / halfTrip) % 2 === 1;
     const middle = foxTravel / 2;
     const clearance = Math.min(middle * .75, 66 * foxScale);
     const ease = u => u*u*(3-2*u);
