@@ -8,7 +8,7 @@
   const pointer = { x: -1000, y: -1000 };
   const motes = [], sparks = [], rings = [];
   let width = 1, height = 1, time = 0, last = 0, raf = 0;
-  let paused = reduced.matches, measured = false, zones = [], lastTrail = 0;
+  let paused = reduced.matches, measured = false, zones = [];
   let dark = document.documentElement.dataset.theme === 'dark';
   const rand = (a, b) => a + Math.random() * (b - a);
   const blocked = (x, y) => zones.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
@@ -201,19 +201,69 @@
   }, {passive:true});
   hero?.addEventListener('pointerleave', resetDepth);
   depthPointer.addEventListener('change', resetDepth);
+  // A short ribbon follows the sampled cursor path. Its canvas-free overlay stays
+  // above the artwork without participating in hit testing.
+  const ns = 'http://www.w3.org/2000/svg';
+  const comet = document.createElementNS(ns,'svg');
+  comet.setAttribute('aria-hidden','true');
+  comet.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;overflow:hidden;display:none';
+  comet.innerHTML='<path data-halo opacity=".17"/><path data-ribbon/><circle data-head r="1.8"/>';
+  document.body.append(comet);
+  const [halo,ribbon,head]=comet.children;
+  let samples=[], cometFrame=0;
+  const trailLife=225;
+  function clearComet(){
+    samples=[];cancelAnimationFrame(cometFrame);cometFrame=0;comet.style.display='none';
+  }
+  function cometOutline(points,widthScale,now){
+    const left=[],right=[];
+    for(let i=0;i<points.length;i++){
+      const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
+      const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+      const life=Math.max(0,1-(now-p.t)/trailLife);
+      const radius=widthScale*Math.min(i/3,1)*life*(.7+Math.min(p.speed,2.5)*.5);
+      const nx=-dy/len*radius,ny=dx/len*radius;
+      left.push((p.x+nx).toFixed(1)+','+(p.y+ny).toFixed(1));
+      right.push((p.x-nx).toFixed(1)+','+(p.y-ny).toFixed(1));
+    }
+    return 'M'+left.concat(right.reverse()).join('L')+'Z';
+  }
+  function drawComet(now){
+    samples=samples.filter(p=>now-p.t<trailLife);
+    if(samples.length<2||paused||reduced.matches){clearComet();return;}
+    const end=samples[samples.length-1],fade=Math.max(0,1-(now-end.t)/trailLife);
+    comet.style.display='block';comet.style.opacity=String(fade);
+    halo.setAttribute('fill',dark?'#92f7e5':'#25877d');
+    ribbon.setAttribute('fill',dark?'#d1f6df':'#417a72');
+    head.setAttribute('fill',dark?'#fff1bf':'#ae732d');
+    halo.setAttribute('d',cometOutline(samples,3.2,now));
+    ribbon.setAttribute('d',cometOutline(samples,1,now));
+    head.setAttribute('cx',end.x);head.setAttribute('cy',end.y);
+    cometFrame=requestAnimationFrame(drawComet);
+  }
+  function trackComet(e){
+    if(paused||reduced.matches||document.hidden||e.pointerType!=='mouse'){clearComet();return;}
+    const now=performance.now(),p=samples[samples.length-1],x=e.clientX,y=e.clientY;
+    const distance=p?Math.hypot(x-p.x,y-p.y):0;
+    if(p&&distance<1)return;
+    if(p&&(now-p.t>130||distance>Math.max(240,innerWidth*.32)))samples=[];
+    samples.push({x,y,t:now,speed:p?distance/Math.max(4,now-p.t):0});
+    if(samples.length>48)samples.shift();
+    if(samples.length>1&&!cometFrame)cometFrame=requestAnimationFrame(drawComet);
+  }
   function motion(value) {
-    if (value) resetDepth();
+    if (value) {resetDepth();clearComet();}
     paused=value;measured=false;canvas.dataset.motion=paused?'paused':'running';
     if(paused&&raf){cancelAnimationFrame(raf);raf=0;}
     paint();run();
   }
   window.addEventListener('pointermove',e=>{
+    trackComet(e);
     if(e.pointerType==='touch')return;
     pointer.x=e.clientX;pointer.y=e.clientY;
-    const now=performance.now();
-    if(now-lastTrail>55&&!blocked(pointer.x,pointer.y)){emit(pointer.x,pointer.y,1,.2);lastTrail=now;}
+
   },{passive:true});
-  document.addEventListener('pointerleave',()=>{pointer.x=-1000;pointer.y=-1000;});
+  document.addEventListener('pointerleave',()=>{clearComet();pointer.x=-1000;pointer.y=-1000;});
   window.addEventListener('pointerdown',e=>{
     if(e.button!==0||!(e.target instanceof Element)||e.target.closest('#world'))return;
     emit(e.clientX,e.clientY,10,.8);
@@ -229,8 +279,8 @@
   window.addEventListener('portfolio-language',()=>{measured=false;if(paused)paint();});
   window.addEventListener('scroll',()=>{measured=false;if(paused)paint();},{passive:true});
   window.addEventListener('resize',resize);
-  window.addEventListener('blur',()=>{pointer.x=-1000;pointer.y=-1000;});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
+  window.addEventListener('blur',()=>{clearComet();pointer.x=-1000;pointer.y=-1000;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearComet();if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
   reduced.addEventListener('change',()=>motion(reduced.matches));
   const content=document.getElementById('project-grid')||document.getElementById('case-app');
   if(content){new MutationObserver(()=>{measured=false;}).observe(content,{childList:true});new ResizeObserver(()=>{measured=false;}).observe(content);}

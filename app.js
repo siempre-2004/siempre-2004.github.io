@@ -49,7 +49,6 @@
   const grid = $('#project-grid');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let motionPaused = false;
-  let lastSpark = 0;
   const mayAnimate = () => !motionPaused && !reducedMotion.matches;
   const appearance = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -61,21 +60,6 @@
   window.addEventListener('portfolio-motion', event => {
     motionPaused = event.detail.paused;
     grid.classList.toggle('motion-paused', motionPaused);
-  });
-  grid.addEventListener('pointermove', event => {
-    const cover = event.target.closest('.project-image');
-    const now = performance.now();
-    if (!cover || event.pointerType === 'touch' || !mayAnimate() || now - lastSpark < 65) return;
-    lastSpark = now;
-    const bounds = cover.getBoundingClientRect();
-    const spark = document.createElement('span');
-    spark.className = 'work-spark';
-    spark.setAttribute('aria-hidden', 'true');
-    spark.style.left = (event.clientX - bounds.left) + 'px';
-    spark.style.top = (event.clientY - bounds.top) + 'px';
-    spark.style.setProperty('--drift', (Math.random() * 22 - 11) + 'px');
-    cover.append(spark);
-    setTimeout(() => spark.remove(), 650);
   });
   function renderProjects(){
     appearance?.disconnect();
