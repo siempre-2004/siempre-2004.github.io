@@ -14,7 +14,7 @@
   const blocked = (x, y) => zones.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
   function measure() {
     // Leave the artwork and reading areas clear; particles occupy the spaces between them.
-    zones = [...document.querySelectorAll('.header,.footer,.level-view,.rabbit-rule svg,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
+    zones = [...document.querySelectorAll('.header,.footer,.level-view,.fox-walker,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
       .filter(el => el.getClientRects().length)
       .map(el => { const r = el.getBoundingClientRect(); return {left:r.left-7, top:r.top-5, right:r.right+7, bottom:r.bottom+5}; });
     measured = true;

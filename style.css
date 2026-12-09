@@ -252,14 +252,24 @@ html[lang=zh-CN] .hero .hero-copy h1 { letter-spacing:.035em; }
 .page-rails::before { left:.6vw; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%20104%22%20width%3D%2242%22%20height%3D%22104%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2386774e%22%20stroke-width%3D%221.15%22%3E%3Cpath%20d%3D%22M20%200Q7%2027%2022%2052T20%20104%22%2F%3E%3Cpath%20transform%3D%22translate%2815%2013%29%20scale%281%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpath%20transform%3D%22translate%2815%2029%29%20scale%28-1%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpath%20transform%3D%22translate%2819%2044%29%20scale%281%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpath%20transform%3D%22translate%2825%2062%29%20scale%28-1%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpath%20transform%3D%22translate%2826%2076%29%20scale%281%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3Cpath%20transform%3D%22translate%2823%2092%29%20scale%28-1%201%29%22%20d%3D%22M0%200Q-14-3-12-15Q-1-12%200%200Z%22%20fill%3D%22%23ad9e73%22%20fill-opacity%3D%22.46%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 .page-rails::after { right:.6vw; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%20104%22%20width%3D%2252%22%20height%3D%22104%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23917951%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M32%200v15q0%2010-9%2010h-9q-7%200-7%206t7%206h8q4%200%204-3t-4-3h-6m5%206q-2%2010%207%2010h5q9%200%209%207t-8%207H19q-9%200-9%208t9%208h5q8%200%208%208v19%22%2F%3E%3Cpath%20d%3D%22M36%200v15q0%2014-13%2014m5%2014h5q13%200%2013%2011T34%2065H20q-5%200-5%204t5%204m16%2031V85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 html[data-theme=dark] .page-rails::before,html[data-theme=dark] .page-rails::after { filter:brightness(1.65); opacity:.58; }
-.rabbit-rule { width:var(--folio-width); margin:.35rem auto 0; display:flex; align-items:flex-end; justify-content:center; gap:clamp(.3rem,1.4vw,1.1rem); pointer-events:none; }
-.rabbit-rule::before,.rabbit-rule::after { content:""; flex:1; height:3px; margin-bottom:7px; border-block:1px solid var(--line); }
-.rabbit-rule svg { display:block; width:clamp(132px,13vw,184px); height:auto; }
-.rabbit-rule + .hero.wrap { margin-top:0; border-top:none; }
+.fox-rule { width:var(--folio-width); margin:.4rem auto 0; position:relative; pointer-events:none; }
+.fox-rule::before { content:""; position:absolute; bottom:2px; left:0; right:0; height:3px; border-block:1px solid var(--line); }
+.fox-track { width:min(70%,760px); margin:auto; position:relative; height:clamp(40px,5vw,62px); }
+.fox-walker { position:absolute; bottom:4px; left:0; width:clamp(62px,8vw,98px); }
+.fox-walker svg { width:100%; display:block; }
+.fox-rule + .hero.wrap { margin-top:0; border-top:0; }
 @media(prefers-reduced-motion:no-preference) {
- .folio-kit { transform-box:fill-box; transform-origin:50% 100%; animation:kit-hop 7s ease-in-out infinite; }
- @keyframes kit-hop { 0%,73%,91%,100% {transform:none} 78% {transform:translateY(1px) scale(1.035,.96)} 83% {transform:translateY(-5px) rotate(-3deg)} 88% {transform:translateY(1px) scale(1.04,.96)} }
- body:has(#ambient[data-motion="paused"]) .folio-kit { animation-play-state:paused; }
+ .fox-walker { animation:fox-cross 28s linear infinite; }
+ .fox-walker svg { animation:fox-face 28s steps(1,end) infinite; }
+ .fox-form { animation:fox-bob .5s ease-in-out infinite alternate; }
+ .fox-step-a,.fox-step-b,.fox-tail { transform-box:fill-box; transform-origin:50% 0; animation:fox-stride .5s ease-in-out infinite alternate; }
+ .fox-step-b { animation-direction:alternate-reverse; }
+ .fox-tail { transform-origin:90% 70%; animation-duration:.75s; }
+ @keyframes fox-cross { 0%,100% { left:0; transform:translateX(0); } 48%,52% { left:100%; transform:translateX(-100%); } }
+ @keyframes fox-face { 0%,100% { transform:scaleX(1); } 50% { transform:scaleX(-1); } }
+ @keyframes fox-bob { to {transform:translateY(-1.6px)} }
+ @keyframes fox-stride { from {transform:rotate(-9deg)} to {transform:rotate(9deg)} }
+ body:has(#ambient[data-motion="paused"]) .fox-rule * { animation-play-state:paused; }
 }
 @media(max-width:650px) {
  .page-rails::before,.page-rails::after { width:12px; opacity:.43; }
@@ -293,4 +303,21 @@ html[data-theme=dark] .work-heading::before { mix-blend-mode:screen; opacity:.28
 @media(max-width:720px) {
   .hero.wrap::before { left:auto; right:-3%; width:56%; height:clamp(175px,45vw,235px); top:.5rem; opacity:.12; }
   .work-heading::before { width:82%; height:150px; bottom:-.5rem; }
+}
+
+/* Let the photograph dissolve through its own layer into the scenery underneath. */
+.level-plate { box-shadow:none; -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.13) 7%,rgba(0,0,0,.65) 20%,#000 36%); mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.13) 7%,rgba(0,0,0,.65) 20%,#000 36%); }
+.hero.wrap::before { width:52%; height:99%; top:-5%; left:12%; opacity:.28; background-position:50% 30%; }
+html[data-theme=dark] .hero.wrap::before { opacity:.24; }
+.work-heading::before { width:95%; height:clamp(220px,28vw,400px); opacity:.37; }
+html[data-theme=dark] .work-heading::before { opacity:.4; }
+#home { isolation:isolate; }
+#home::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background:radial-gradient(ellipse at 4% 29%,#a08c6630,transparent 42%),radial-gradient(ellipse at 92% 73%,#73928529,transparent 45%),
+ repeating-radial-gradient(ellipse at 102% 25%,transparent 0 46px,#9b866316 47px 48px,transparent 49px 88px); }
+#in-progress { position:relative; isolation:isolate; }
+#in-progress::before { content:""; position:absolute; inset:0 0 auto auto; width:min(720px,82%); height:370px; z-index:-1; pointer-events:none; background:url("./assets/gallery/mountain-market.webp") center 60%/cover no-repeat; opacity:.24; mask-image:radial-gradient(ellipse,#000 20%,transparent 73%); }
+@media(max-width:720px) {
+ .hero.wrap::before { left:auto; right:0; width:63%; height:240px; top:0; opacity:.18; }
+ .level-plate { mask-image:linear-gradient(90deg,transparent,#000 23%); }
 }
