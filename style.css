@@ -376,23 +376,23 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 /* Feather the shoulders into the scene; keep the eyes and mesh crisp. */
 .study-scan {
   position:relative; width:100%; pointer-events:none;
-  mask-image:radial-gradient(ellipse 57% 68% at 50% 40%,#000 50%,#000d 70%,transparent 98%);
+  mask-image:radial-gradient(ellipse 57% 68% at 50% 40%,#000 35%,#000e 48%,#0008 72%,transparent 94%);
 }
-.study-scan img { display:block; width:100%; height:auto; opacity:.9; }
-[data-theme=dark] .study-scan img { opacity:.8; filter:brightness(.90) saturate(.82); }
+.study-scan img { display:block; width:100%; height:auto; opacity:.83; }
+[data-theme=dark] .study-scan img { opacity:.69; filter:brightness(.90) saturate(.82); }
 .study-scan::after {
   content:""; position:absolute; inset:0; opacity:0;
   mask:url("./assets/gallery/zhehan-scan.webp") center / contain no-repeat;
-  background:linear-gradient(to bottom,transparent 45%,#8cebdc40 48.8%,#bfffe9df 49.8%,#f5fff3 50%,#94dfcc70 50.4%,transparent 52%) center top / 100% 220% no-repeat;
+  background:linear-gradient(90deg,transparent 45%,#91ceb91a 48%,#b5e3cf96 49.8%,#a2d0be52 50.3%,transparent 54%) left center / 220% 100% no-repeat;
 }
 @media(prefers-reduced-motion:no-preference) {
-  .study-scan::after { animation:scan-bust 6s linear infinite; }
+  .study-scan::after { animation:scan-bust 8s linear infinite; }
   .study-room:has(#motion-toggle[aria-pressed="true"]) .study-scan::after { animation-play-state:paused; opacity:0; visibility:hidden; }
   @keyframes scan-bust {
-    0% { opacity:0; background-position:center bottom; }
-    5% { opacity:.9; }
-    58% { opacity:.9; }
-    65%,100% { opacity:0; background-position:center top; }
+    0% { opacity:0; background-position:left center; }
+    5% { opacity:.52; }
+    58% { opacity:.52; }
+    65%,100% { opacity:0; background-position:right center; }
   }
 }
 @media(max-width:640px) {
