@@ -31,3 +31,40 @@
 .case-section-footage.is-portrait .case-video-tab{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:7px 12px;padding:18px}
 .case-video-summary{grid-column:2/-1;font-size:11px;line-height:1.8;opacity:.8}
 @media(max-width:760px){.case-section-footage.is-portrait{grid-template-columns:1fr;gap:20px}.case-section-footage.is-portrait .case-video-player{width:min(100%,320px);justify-self:center}.case-section-footage.is-portrait .case-video-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.case-section-footage.is-portrait .case-video-tab{display:flex;gap:9px;padding:14px 12px}.case-section-footage.is-portrait .case-video-index,.case-section-footage.is-portrait .case-video-summary{display:none}}
+
+/* Echoes of Silence: notes from the room. */
+.echo-journal { --folio: min(88%, 1160px); }
+.echo-cover { position:relative; isolation:isolate; overflow:hidden; width:min(96%,1500px); margin:0 auto; background:#1f1c17; color:#fff5de; }
+.echo-cover::before { content:""; position:absolute; z-index:-1; inset:0 0 0 32%; background:linear-gradient(90deg,#1f1c17 0%,#1f1c1726 48%,transparent 85%), url("assets/projects/echoes-floating-letters.jpg") center 52%/cover; animation:echo-light 3s ease-out both; }
+.echo-cover-copy { width:min(50%,660px); padding:clamp(2rem,5vw,5rem); }
+.echo-cover h1 { font:400 clamp(4rem,8.7vw,9rem)/.88 var(--serif); letter-spacing:-.06em; margin:.55em 0 .35em; }
+.echo-cover h1 i { display:block; color:#e5c992; }
+.echo-cover-copy p { font-size:1rem; max-width:35ch; line-height:1.85; }
+.echo-cover-copy .echo-byline { font-size:.85rem; color:#e7d7ba; }
+.echo-cover nav,.echo-end { display:flex; flex-wrap:wrap; gap:1.4rem; margin-top:1.8rem; }
+.echo-cover nav a,.echo-end a { border-bottom:1px solid currentColor; font-size:.95rem; }
+.echo-pages { width:var(--folio); margin:auto; }
+.echo-pages section { border-bottom:1px solid var(--line); padding:clamp(3rem,6vw,6rem) 0; scroll-margin-top:2rem; }
+.echo-pages h2 { font:400 clamp(2rem,3.8vw,4rem)/1.15 var(--serif); margin:0 0 1rem; letter-spacing:-.035em; }
+.echo-pages p { max-width:56ch; line-height:1.85; font-size:1.05rem; color:var(--copy); }
+.echo-spread { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.3fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
+.echo-journal .case-figure { margin:0; }
+.echo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem; margin:1.6rem 0; }
+.echo-pages .zoom-image { border-radius:2px; }
+.echo-switch { border:0; padding:0; margin:0; min-width:0; }
+.echo-switch legend { font-size:.85rem; margin-bottom:.5rem; color:var(--muted); }
+.echo-switch input { accent-color:#986c38; }
+.echo-switch label { padding:.45rem .7rem .45rem .2rem; cursor:pointer; font-size:1rem; }
+.echo-plates { margin-top:1rem; }
+.echo-plates .case-figure { display:none; }
+#echo-pilot:checked~.echo-plates .case-figure:first-child,#echo-revision:checked~.echo-plates .case-figure:last-child { display:block; }
+.echo-pages details { margin-top:1.5rem; padding:1rem 0; border-top:1px solid var(--line); }
+.echo-pages summary { cursor:pointer; }
+.echo-end { justify-content:space-between; padding-bottom:3rem; }
+@keyframes echo-light { from {opacity:.4;transform:scale(1.025)} to {opacity:1;transform:none} }
+@media(max-width:720px) {
+ .echo-cover-copy { width:100%; padding:2rem 1.4rem 1.6rem; }
+ .echo-cover::before { inset:0; background:linear-gradient(0deg,#1f1c17 12%,#1f1c17c9 55%,#1f1c1740), url("assets/projects/echoes-floating-letters.jpg") center 28%/cover; }
+ .echo-cover h1 { font-size:clamp(3.7rem,15vw,6rem); margin-top:1.25em; }
+ .echo-spread,.echo-pair { grid-template-columns:1fr; }
+}
