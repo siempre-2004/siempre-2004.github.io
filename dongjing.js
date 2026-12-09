@@ -2,15 +2,16 @@
 // Development captures come from the user's Nov 16–18 project screenshots.
 // Only the image/viewport regions are extracted; no scene content is repainted.
 (() => {
-  const photos = [...document.querySelectorAll('[data-dj-zoom]')];
+  const allPhotos = [...document.querySelectorAll('[data-dj-zoom]')];
   const dialog = document.querySelector('#dj-gallery-dialog');
-  if (!dialog || !photos.length) return;
+  if (!dialog || !allPhotos.length) return;
   const image = dialog.querySelector('#dj-lightbox-image');
   const caption = dialog.querySelector('#dj-lightbox-caption');
   const count = dialog.querySelector('#dj-lightbox-count');
   const close = dialog.querySelector('#dj-lightbox-close');
   const previous = dialog.querySelector('#dj-lightbox-prev');
   const next = dialog.querySelector('#dj-lightbox-next');
+  let photos = allPhotos;
   let selected = 0;
   let wasLocked = false;
 
@@ -30,7 +31,7 @@
     document.querySelectorAll('[data-dj-alt]').forEach(img => {
       img.alt = strings[img.dataset.djAlt];
     });
-    photos.forEach(photo => {
+    allPhotos.forEach(photo => {
       const title = photo.closest('figure').querySelector('h4')?.textContent || strings.djHeroCaption;
       photo.setAttribute('aria-label', `${lang === 'zh' ? '放大图片：' : 'Enlarge image: '}${title}`);
     });
@@ -40,8 +41,10 @@
     document.querySelector('.dj-nav').setAttribute('aria-label', lang === 'zh' ? '东京梦华录项目内容' : 'Dongjing project contents');
     if (dialog.open) show(selected);
   }
-  photos.forEach((photo, index) => photo.addEventListener('click', () => {
-    show(index);
+  allPhotos.forEach(photo => photo.addEventListener('click', () => {
+    const archive = photo.closest('.dj-archive');
+    photos = allPhotos.filter(item => item.closest('.dj-archive') === archive);
+    show(photos.indexOf(photo));
     wasLocked = document.body.classList.contains('dialog-open');
     dialog.showModal();
     document.body.classList.add('dialog-open');
