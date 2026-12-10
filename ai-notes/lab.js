@@ -207,9 +207,9 @@ function selectLab(moveFocus=false){
  if(moveFocus){$('chapter-title').tabIndex=-1;$('chapter-title').focus();}
 }
 document.title=t('当代 AI 知识整理 · 把微积分画出来','AI Math Lab · Calculus, drawn out');
-$('title').innerHTML=t('看得见的<br>数学与 AI','Math & AI, <br>made visible.');
-$('intro').textContent=t('把偏导切开看，把相机绕着物点转一圈，再把散点变成曲面。一条路补数学，另外三条路把它用到视觉、模型训练和三维几何里。','Slice a partial derivative, orbit two cameras, then turn samples into a surface. Start with calculus and follow it into vision, machine learning or 3D geometry.');
-$('start-partial').textContent=t('先看偏导 ↘','Start with partials ↘');
+$('title').textContent=t('看得见的数学与 AI','Math & AI, Made Visible');
+$('intro').textContent=t('从一刀切开的偏导，到相机、学习网络和三维曲面。','From a slice through a derivative to cameras, learning networks, and 3D surfaces.');
+$('start-partial').textContent=t('进入偏导实验 ↘','Enter partial derivatives ↘');
 $('start-basic').textContent=t('从导数开始 ↓','Start from derivatives ↓');
 $('back').textContent=t('← 返回作品集','← Back to portfolio');
 $('language').textContent=t('English','中文');$('language').lang=t('en','zh-CN');
@@ -217,7 +217,7 @@ function languageLink(){$('language').href=t('?lang=en','?lang=zh')+location.has
 $('formula-label').textContent=t('展开公式与符号解释','Expand formula and notation');
 $('foot').textContent=t('胡哲瀚 · 自学笔记与原创互动示意。应用实验按课程主题整理，不上传原课件。','Zhehan Hu · Study notes and original interactive figures. Application labs follow course topics, without hosting lecture slides.');
 $('chapters').setAttribute('aria-label',t('学习目录','Learning path'));
-$('hero-3d').innerHTML=spatialLab.hero().replaceAll('spatial-bg','cover-spatial-bg');
+
 $('drag-hint').textContent=t('拖动转视角。也可以用下方的旋转、俯视滑块。','Drag to orbit, or use the turn and tilt sliders below.');
 const items=group=>group.map((x,i)=>`<a class="chapter" href="#${x.id}" data-lab="${x.id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.short)}${x.spatial?'<em>3D</em>':''}</a>`).join('');
 $('chapters').innerHTML=trackInfo.map(([key,name])=>`<details class="chapter-group" data-group="${key}"><summary>${esc(name)}</summary>${items(experiments.filter(e=>e.group===key))}</details>`).join('');

@@ -9,17 +9,41 @@
 (()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='dark'?'dark':'light';}catch{}})();
 </script>
 <link rel="stylesheet" href="./lab.css?v=3">
+<link rel="stylesheet" href="./observatory.css?v=1">
 <script defer src="./calculus.js?v=2"></script>
 <script defer src="./spatial.js?v=3"></script>
-<script defer src="./lab.js?v=3"></script>
+<script defer src="./lab.js?v=4"></script>
+<script defer src="./observatory.js?v=1"></script>
 </head>
 <body>
 <header class="top wrap"><a href="../#portrait-talk" id="back">← 返回作品集</a><span>ZH / WORKBENCH</span><a id="language" href="?lang=en" lang="en">English</a></header>
 <main class="wrap">
-<section class="intro" aria-labelledby="title">
-<div><p class="stamp"><span></span> ZH NOTEBOOK / VOL. 01</p><h1 id="title">把微积分<br>画出来。</h1><p id="intro">从一条斜率，到模型怎么学习。把那些看起来很抽象的符号，变成可以动手验证的小问题。</p><div class="intro-links"><a id="start-partial" href="#partial">先看偏导 ↘</a><a id="start-basic" href="#derivative">从导数开始 ↓</a></div></div>
-<figure class="hero-mark" aria-hidden="true"><div id="hero-3d"><svg viewBox="0 0 370 210"><defs><pattern id="cover-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="currentColor" opacity=".16"/></pattern></defs><rect x="0" width="370" height="210" fill="url(#cover-grid)"/><g transform="translate(198 102) rotate(-28)" fill="none" stroke="currentColor"><ellipse rx="145" ry="67" opacity=".36"/><ellipse rx="113" ry="53" opacity=".5"/><ellipse rx="78" ry="39" opacity=".68"/><ellipse rx="41" ry="23" opacity=".87"/></g><path d="M64 147H308M246 181V37" stroke="currentColor" opacity=".4" stroke-dasharray="3 5"/><circle cx="246" cy="147" r="32" fill="none" stroke="currentColor" opacity=".31"/><circle cx="246" cy="147" r="6" fill="var(--signal)"/><path d="m246 147 61-38-16 2m16-2-7 13" fill="none" stroke="var(--signal)" stroke-width="2.2"/></svg></div><figcaption><span>FIG. 01 / 3D</span><span>∂ → ∇ → Δw</span></figcaption></figure>
+<section class="intro observatory" aria-labelledby="title">
+<div class="court" aria-hidden="true"></div><div class="court-fog" aria-hidden="true"></div>
+<div class="court-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="hero-content">
+<p class="stamp hero-seal"><span></span><b id="site-seal">观象 · 推演</b><span></span></p>
+<h1 id="title">看得见的数学与 AI</h1>
+<p id="intro">把偏导切开看，让计算变成空间里的动作。</p>
+</div>
+<figure class="observatory-stage" id="observatory-stage" aria-label="可旋转的三维曲面预览">
+<svg class="celestial-dial" viewBox="0 0 680 308" fill="none" aria-hidden="true">
+ <defs><linearGradient id="orbit-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#946853" stop-opacity=".1"/><stop offset=".52" stop-color="#f4cc88" stop-opacity=".85"/><stop offset="1" stop-color="#946853" stop-opacity=".1"/></linearGradient></defs>
+ <path d="M29 170H651M340 12V289" stroke="#d8b390" stroke-opacity=".2" stroke-dasharray="3 7"/>
+ <g transform="translate(340 171)" stroke="url(#orbit-gold)">
+   <ellipse rx="222" ry="70"/><ellipse rx="250" ry="87" stroke-opacity=".52" stroke-dasharray="1 7"/>
+   <g class="dial-spin"><ellipse rx="189" ry="43" transform="rotate(-19)"/><circle cx="-176" cy="40" r="3.2" fill="#eac180" stroke="none"/><circle cx="165" cy="-39" r="2" fill="#a6d3c0" stroke="none"/></g>
+   <path d="M-279 0h17M262 0h17M0-101v15M0 87v16" stroke="#eac180" stroke-opacity=".65"/>
+ </g>
+ <g class="twinkle" fill="#f3d395"><path d="M89 98l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM577 76l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="106" cy="203" r="2"/><circle cx="550" cy="217" r="2"/><circle cx="454" cy="38" r="1.5"/></g>
+</svg>
+<div class="orbit-sculpture"><canvas id="cover-model" width="640" height="330" aria-hidden="true"></canvas></div>
+<figcaption><span>FIG. 01</span><span id="stage-caption">把鼠标移到曲面上，绕过去看</span><span>∂ / ∇</span></figcaption>
+</figure>
+<div class="intro-links"><a id="start-partial" href="#partial">走到曲面前 ↘</a><a id="start-basic" href="#derivative">从导数读起 ↓</a></div>
+<button class="motion-switch" id="cover-motion" type="button" aria-pressed="false">暂停动效</button>
 </section>
+<div class="threshold" aria-hidden="true"><i></i><span>◇</span><i></i></div>
 <nav class="tracks" id="tracks" aria-label="学科路线"></nav>
 <div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title">
 <div class="lab-head"><p class="stamp" id="chapter-number"></p><h2 id="chapter-title"></h2><p id="chapter-lead"></p></div>
