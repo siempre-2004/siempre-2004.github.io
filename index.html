@@ -164,7 +164,45 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 }
 </style>
 <style id="work-heading-echoes-backdrop">
-#home .work-heading::before{background-image:url("./assets/projects/echoes-work-heading.webp");}
+/* Same room as the case study, graded against the portfolio surface. */
+#home .work-heading::before{
+  --eos-pane:rgba(246,222,177,.58);
+  --eos-shade:rgba(223,176,115,.41);
+  --eos-edge:rgba(248,229,190,.54);
+  background-image:linear-gradient(103deg,var(--eos-pane) 0%,var(--eos-shade) 53%,var(--eos-edge) 100%),url("./assets/projects/echoes-folio/room.jpg");
+  background-size:100% 100%,max(111%,430px) auto;
+  background-position:center,54% 48%;
+  filter:brightness(1.09) saturate(.9);
+}
+html[data-theme=dark] #home .work-heading::before{
+  --eos-pane:rgba(75,41,16,.14);
+  --eos-shade:rgba(134,77,30,.07);
+  --eos-edge:rgba(106,54,23,.15);
+  filter:brightness(1.3) saturate(.91);
+}
+#home .work-heading::after{
+  content:"";position:absolute;z-index:-1;inset:-4.3rem 5% -.6rem 8%;pointer-events:none;
+  background:radial-gradient(ellipse 13% 31% at 34% 39%,#f5c57b51,transparent 100%),radial-gradient(ellipse 20% 45% at 76% 43%,#f8cc7b52,transparent 100%),radial-gradient(ellipse 29% 24% at 62% 73%,#eeb97232,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
+  opacity:.37;
+}
+html[data-theme=dark] #home .work-heading::after{opacity:.31}
+@media(prefers-reduced-motion:no-preference){
+  #home .work-heading::before{animation:echoes-room-drift 19s ease-in-out infinite alternate}
+  #home .work-heading::after{animation:echoes-lamplight 12s ease-in-out -3s infinite alternate}
+  #ambient[data-motion=paused] ~ #home .work-heading::before,
+  #ambient[data-motion=paused] ~ #home .work-heading::after{animation-play-state:paused}
+  @keyframes echoes-room-drift{
+    0%{background-position:center,51% 47%}
+    100%{background-position:center,66% 51%}
+  }
+  @keyframes echoes-lamplight{
+    0%{transform:translate(-.55%,0) scale(.985);opacity:.27}
+    58%{transform:translate(0,-1%) scale(1.035);opacity:.49}
+    100%{transform:translate(.8%,0) scale(1.01);opacity:.34}
+  }
+}
 </style>
 </head>
 <body>
