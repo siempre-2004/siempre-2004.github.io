@@ -135,6 +135,19 @@ const archive = experiments.splice(0);
 const lessonNotes = registerCalculus({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp});
 const basics = [...experiments];
 experiments.push(...archive);
+const spatialLab=registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,labs:experiments,lessonNotes});
+const category={
+ derivative:'math',partial:'math',gradient:'math',chain:'math',backprop:'math',integral:'math',
+ stereo:'cv',cut:'cv',subdivision:'geometry',reconstruct:'geometry',
+ convolution:'ml',attention:'ml',descent:'ml',latent:'ml',series:'ml'
+};
+for(const x of experiments) x.group=x.group||category[x.id];
+const trackInfo=[
+ ['math',t('微积分基础','Calculus'),t('从斜率到反向传播','Slopes to backpropagation'),'partial'],
+ ['cv','Computer Vision',t('极线、双目、SfM、分割','Epipolar lines, stereo, SfM, segmentation'),'stereo'],
+ ['ml',t('机器学习与深度学习','Machine learning'),t('模型训练、视觉、生成、序列','Training, vision, generation, sequences'),'attention'],
+ ['geometry',t('几何与 3D','Geometry & 3D'),t('点云、曲面、细分','Point clouds, surfaces, subdivision'),'point-surface']
+];
 const preferred = experiments.find(x=>x.id==='partial');
 let current=preferred, values={}, running=0, activeButton;
 function lessonLink(x){return x?'#'+x.id:'';}
@@ -144,13 +157,16 @@ function renderLesson(){
  if(note){
    walk.innerHTML='<h3>'+t('跟着算一遍','Work through an example')+'</h3><ol class="steps">'+note.steps.map(([head,body,code],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><div><h4>'+esc(head)+'</h4><p>'+esc(body)+'</p><code>'+esc(code)+'</code></div></li>').join('')+'</ol><details class="mini-check"><summary>'+esc(note.quiz[0])+'</summary><p>'+esc(note.quiz[1])+'</p></details>';
  }else{walk.innerHTML='';}
- const group=note?basics:archive, i=group.indexOf(current), prev=group[i-1],next=group[i+1];
+ const group=experiments.filter(e=>e.group===current.group), i=group.indexOf(current), prev=group[i-1],next=group[i+1];
  nav.innerHTML=(prev?'<a href="'+lessonLink(prev)+'">← '+esc(prev.short)+'</a>':'')+(next?'<a href="'+lessonLink(next)+'">'+esc(next.short)+' →</a>':'');
 }
 
 function draw(){
  const [graphic,readout]=current.render(values);
  $('canvas').innerHTML=graphic;$('readout').textContent=readout;
+ const spatial=current.spatial&&!values.flat;
+ $('canvas').dataset.spatial=spatial?'yes':'no';
+ $('drag-hint').hidden=!spatial;
 }
 function stop(){
  clearInterval(running);running=0;
@@ -166,9 +182,10 @@ function step(id,value){
 function selectLab(moveFocus=false){
  const id=location.hash.slice(1);current=experiments.find(x=>x.id===id)||preferred;
  stop();activeButton=null;
- document.querySelectorAll('.chapter').forEach(x=>x.setAttribute('aria-current',String(x.dataset.lab===current.id)));
- const primary=Boolean(lessonNotes[current.id]);
- $('chapter-number').textContent=String((primary?basics:archive).indexOf(current)+1).padStart(2,'0')+' / '+(primary?t('微积分笔记','CALCULUS NOTES'):t('应用实验','APPLICATION LABS'));
+ document.querySelectorAll('.chapter,.track-link').forEach(x=>x.setAttribute('aria-current',String(x.dataset.lab===current.id||x.dataset.track===current.group)));
+ const group=experiments.filter(e=>e.group===current.group);
+ for(const el of document.querySelectorAll('.chapter-group')) if(el.dataset.group===current.group) el.open=true;
+ $('chapter-number').textContent=String(group.indexOf(current)+1).padStart(2,'0')+' / '+trackInfo.find(x=>x[0]===current.group)[1];
  $('chapter-title').textContent=current.title;$('chapter-lead').textContent=current.lead;
  $('formula-body').innerHTML='<code>'+esc(current.formula)+'</code><p>'+esc(current.explain)+'</p>';
  $('source').textContent=t('课程参考 · ','Course reference · ')+current.source;
@@ -190,8 +207,8 @@ function selectLab(moveFocus=false){
  if(moveFocus){$('chapter-title').tabIndex=-1;$('chapter-title').focus();}
 }
 document.title=t('当代 AI 知识整理 · 把微积分画出来','AI Math Lab · Calculus, drawn out');
-$('title').innerHTML=t('把微积分<br>画出来。','Calculus, <br>drawn out.');
-$('intro').textContent=t('当代 AI 知识整理 · 从斜率到反向传播，把难读的公式变成可以动手验证的小问题。','AI Math Lab · From slopes to backpropagation, work through the notation one small experiment at a time.');
+$('title').innerHTML=t('看得见的<br>数学与 AI','Math & AI, <br>made visible.');
+$('intro').textContent=t('把偏导切开看，把相机绕着物点转一圈，再把散点变成曲面。一条路补数学，另外三条路把它用到视觉、模型训练和三维几何里。','Slice a partial derivative, orbit two cameras, then turn samples into a surface. Start with calculus and follow it into vision, machine learning or 3D geometry.');
 $('start-partial').textContent=t('先看偏导 ↘','Start with partials ↘');
 $('start-basic').textContent=t('从导数开始 ↓','Start from derivatives ↓');
 $('back').textContent=t('← 返回作品集','← Back to portfolio');
@@ -200,10 +217,40 @@ function languageLink(){$('language').href=t('?lang=en','?lang=zh')+location.has
 $('formula-label').textContent=t('展开公式与符号解释','Expand formula and notation');
 $('foot').textContent=t('胡哲瀚 · 自学笔记与原创互动示意。应用实验按课程主题整理，不上传原课件。','Zhehan Hu · Study notes and original interactive figures. Application labs follow course topics, without hosting lecture slides.');
 $('chapters').setAttribute('aria-label',t('学习目录','Learning path'));
-const items=group=>group.map((x,i)=>`<a class="chapter" href="#${x.id}" data-lab="${x.id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.short)}</a>`).join('');
-$('chapters').innerHTML='<p class="nav-title">'+t('Ⅰ / 先补微积分','I / CALCULUS FIRST')+'</p>'+items(basics)+'<p class="nav-title">'+t('Ⅱ / 应用实验','II / APPLICATION LABS')+'</p>'+items(archive);
+$('hero-3d').innerHTML=spatialLab.hero().replaceAll('spatial-bg','cover-spatial-bg');
+$('drag-hint').textContent=t('拖动转视角。也可以用下方的旋转、俯视滑块。','Drag to orbit, or use the turn and tilt sliders below.');
+const items=group=>group.map((x,i)=>`<a class="chapter" href="#${x.id}" data-lab="${x.id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.short)}${x.spatial?'<em>3D</em>':''}</a>`).join('');
+$('chapters').innerHTML=trackInfo.map(([key,name])=>`<details class="chapter-group" data-group="${key}"><summary>${esc(name)}</summary>${items(experiments.filter(e=>e.group===key))}</details>`).join('');
+$('tracks').innerHTML=trackInfo.map(([key,name,caption,lab],i)=>`<a class="track-link" href="#${lab}" data-track="${key}"><span>0${i+1}</span><strong>${esc(name)}</strong><small>${esc(caption)}</small></a>`).join('');
+const sources=[
+ ['Transformers & Intro to LLMs',['attention','qkv']],
+ ['DL Optimization and Hyperparameter Tuning',['gradient','optimizer']],
+ ['Autoencoders, Variational Autoencoders and GANs',['latent','gan']],
+ ['Deep Learning for Images',['convolution','vision-models','noise']],
+ ['Deep Learning for Time Series',['series','forecast']],
+ ['INF573 · Stereo, Dense Matching and MultiView Stereo',['stereo','epipolar','dense-match']],
+ ['INF573 · Structure from Motion',['sfm']],
+ ['INF573 · Graph Cut',['cut']],
+ ['INF574 · Surface Reconstruction',['point-surface','reconstruct']],
+ ['INF574 · Geometry Processing',['smoothing']],
+ ['INF574 · Subdivision Surfaces',['subdivision','mesh']]
+];
+$('atlas').innerHTML=`<div><p class="stamp">COURSE ATLAS / 11</p><h2 id="atlas-title">${t('我的课程索引','Course atlas')}</h2><p>${t('把原课件的主题归到能动手的实验。这里只做代表性的拆解，不上传讲义，也不是完整课程复刻。','Find a hands-on entry point for each course topic. These are selected demonstrations, not hosted slides or complete course reproductions.')}</p></div><ul>${sources.map(([title,ids])=>`<li><span>${esc(title)}</span><div>${ids.map(id=>{const x=experiments.find(e=>e.id===id);return `<a href="#${id}">${esc(x.short)}</a>`;}).join('')}</div></li>`).join('')}</ul>`;
 function go(e){const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);languageLink();selectLab(true);}
-for(const selector of ['.chapters','.intro-links','.lesson-next'])document.querySelector(selector).addEventListener('click',go);
+for(const selector of ['.chapters','.intro-links','.lesson-next','#tracks','#atlas'])document.querySelector(selector).addEventListener('click',go);
 window.addEventListener('hashchange',()=>{languageLink();selectLab();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+const viewport=$('canvas');let orbit=null,pending=0;
+viewport.addEventListener('pointerdown',e=>{
+ if(viewport.dataset.spatial!=='yes'||e.button!==0)return;
+ stop();orbit={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:values.yaw,pitch:values.pitch};viewport.setPointerCapture(e.pointerId);viewport.classList.add('dragging');
+});
+viewport.addEventListener('pointermove',e=>{
+ if(!orbit||orbit.id!==e.pointerId)return;
+ const yaw=((Math.round(orbit.yaw+(e.clientX-orbit.x)*.55)+180+720)%360)-180;
+ values.yaw=clamp(yaw,-170,170);values.pitch=clamp(Math.round(orbit.pitch+(e.clientY-orbit.y)*.45),10,72);
+ for(const id of ['yaw','pitch']){const field=$('control-'+id),out=$('out-'+id);if(field)field.value=values[id];if(out)out.textContent=values[id];}
+ if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw();});
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(ev,()=>{orbit=null;viewport.classList.remove('dragging');});
 languageLink();selectLab();
