@@ -99,9 +99,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 #portrait-talk{position:relative;display:block;width:100%;padding:0;background:transparent;color:var(--muted);cursor:pointer}
 #portrait-talk .study-scan{display:block}
 #portrait-talk .talk-label{display:inline-block;border-bottom:1px solid var(--line);font:.8rem/1.8 var(--sans)}
-#portrait-talk[aria-pressed=true] .talk-label,#portrait-talk:hover .talk-label{color:var(--ink)}
-#portrait-subtitle{margin:.55rem auto 0;max-width:24em;color:var(--ink);font:.86rem/1.65 var(--sans);text-wrap:pretty}
-#portrait-subtitle:empty{display:none}
+#portrait-talk[aria-expanded=true] .talk-label,#portrait-talk:hover .talk-label{color:var(--ink)}
 </style><style>
 @media (hover:hover) and (pointer:fine) {
   #work .kingdoms-cover-card {
@@ -218,6 +216,24 @@ html[data-theme=dark] #home .work-heading .eos-room-light{opacity:.62}
   }
 }
 </style>
+<style id="portrait-heart-interaction">
+#portrait-talk .portrait-heart-field{display:none;position:absolute;inset:0 0 30px;pointer-events:none;color:#a45659}
+[data-theme=dark] #portrait-talk .portrait-heart-field{color:#f2a59e}
+#portrait-talk[aria-expanded=true] .portrait-heart-field{display:block}
+.portrait-heart-orbit{position:absolute;inset:2% 7%;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:50%;transform:rotate(-24deg)}
+.portrait-heart-orbit i{position:absolute;font:normal clamp(12px,2vw,21px)/1 Georgia,serif;text-shadow:0 0 9px #f3a08d88}
+.portrait-heart-orbit i:nth-child(1){top:5%;left:16%}
+.portrait-heart-orbit i:nth-child(2){top:44%;right:-4%;font-size:clamp(12px,1.5vw,17px)}
+.portrait-heart-orbit i:nth-child(3){bottom:5%;left:23%}
+#portrait-valentine{display:inline-block;margin-top:.45rem;font-size:.8rem;color:#8f4549;text-decoration:underline;text-underline-offset:.23em}
+#portrait-valentine[hidden]{display:none}
+[data-theme=dark] #portrait-valentine{color:#f4b7a8}
+@media(prefers-reduced-motion:no-preference){
+#portrait-talk[aria-expanded=true] .portrait-heart-orbit{animation:portrait-heart-circle 3.1s cubic-bezier(.28,.62,.38,1) both}
+#ambient[data-motion=paused] ~ #home .portrait-heart-orbit{animation:none}
+@keyframes portrait-heart-circle{0%{transform:rotate(-384deg) scale(.88);opacity:0}25%{opacity:1}100%{transform:rotate(-24deg) scale(1);opacity:.92}}
+}
+</style>
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -327,7 +343,7 @@ html[data-theme=dark] #home .work-heading .eos-room-light{opacity:.62}
         <div class="scene-controls"><button class="play-button" id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="play">进入这个世界</span></button><button class="mesh-toggle" id="mesh-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▧</span><span data-i18n="wireframe">线框模式</span></button><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button></div>
         <figcaption id="scene-caption"><span id="scene-hint" data-i18n="sceneHint">移动鼠标，看看地形如何回应你。</span><span class="coordinates" aria-hidden="true" id="coordinates">x 0.00 · y 0.00</span></figcaption>
         <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
-      </figure><figure class="music-portrait"><button type="button" id="portrait-talk" aria-pressed="false" aria-describedby="portrait-subtitle"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="talk-label">听我说</span></button><figcaption lang="en">Drum &amp; Piano</figcaption><p id="portrait-subtitle" aria-live="polite"></p></figure></div>
+      </figure><figure class="music-portrait"><button type="button" id="portrait-talk" aria-expanded="false" aria-controls="portrait-valentine"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="portrait-heart-field" aria-hidden="true"><span class="portrait-heart-orbit"><i>♡</i><i>♥</i><i>♡</i></span></span><span class="talk-label">留一颗心</span></button><figcaption lang="en">Drum &amp; Piano</figcaption><a href="./starlit-note/" id="portrait-valentine" hidden>拆开星星的回信 ↗</a></figure></div>
       <details class="music-band music-keys"><summary><svg aria-hidden="true" focusable="false" class="score-rule score-piano" height="34" width="100%"><g class="score-lines"><line x1="0" x2="100%" y1="10" y2="10"/><line x1="0" x2="100%" y1="13.5" y2="13.5"/><line x1="0" x2="100%" y1="17" y2="17"/><line x1="0" x2="100%" y1="20.5" y2="20.5"/><line x1="0" x2="100%" y1="24" y2="24"/></g><svg class="score-phrase" x="4%" y="0" width="40" height="34" style="--beat:-8s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 5 22.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 22.25v-12l17 -3.5v12" fill="none"/><path d="M8 10.25l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="16%" y="0" width="40" height="34" style="--beat:-7.08s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="28%" y="0" width="40" height="34" style="--beat:-6.16s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 22 15.25)"/><path d="M7.8 18.75v-12l17 -3.5v12" fill="none"/><path d="M8 6.75l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="40%" y="0" width="40" height="34" style="--beat:-5.24s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 5 15.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 15.25v-12l17 3.5v12" fill="none"/><path d="M8 3.25l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="52%" y="0" width="40" height="34" style="--beat:-4.32s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 5 20.5)"/><ellipse cx="22" cy="17" rx="3.2" ry="2" transform="rotate(-19 22 17)"/><path d="M7.8 20.5v-12l17 -3.5v12" fill="none"/><path d="M8 8.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="64%" y="0" width="40" height="34" style="--beat:-3.3999999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="76%" y="0" width="40" height="34" style="--beat:-2.4799999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="13.5" rx="3.2" ry="2" transform="rotate(-19 5 13.5)"/><ellipse cx="22" cy="10" rx="3.2" ry="2" transform="rotate(-19 22 10)"/><path d="M7.8 13.5v-12l17 -3.5v12" fill="none"/><path d="M8 1.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="88%" y="0" width="40" height="34" style="--beat:-1.5599999999999996s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 22 22.25)"/><path d="M7.8 18.75v-12l17 3.5v12" fill="none"/><path d="M8 6.75l17 3.5" stroke-width="2.6"/></g></svg></svg><span class="track-name"><span aria-hidden="true">♪</span> 晴天 · Jay Chou</span></summary><div class="music-performance" data-player="https://www.youtube-nocookie.com/embed/kEyKwTciQ-8"><a href="https://www.youtube.com/watch?v=kEyKwTciQ-8" target="_blank" rel="noopener">Yudan730 · Piano cover ↗</a></div></details><div class="work-bottom"><span data-i18n="moreExperiments">更多小实验、新想法，以及正在进行的探索。</span><a href="https://github.com/siempre-2004" target="_blank" rel="noopener noreferrer"><span data-i18n="allCode">在 GitHub 看代码</span> ↗</a></div>
     </section>
 
@@ -381,44 +397,25 @@ for(const band of document.querySelectorAll('.music-band')){
     panel.prepend(frame);
   });
 }
-</script><script src="./sport-break.js?v=invitation-1" defer></script><script>(()=>{
- const control=document.getElementById('portrait-talk');
- const label=control.querySelector('.talk-label');
- const subtitle=document.getElementById('portrait-subtitle');
- const synth=window.speechSynthesis;
- let active=null;
- const english=()=>document.documentElement.lang.startsWith('en');
- const line=()=>english()?"Hi, I’m Zhehan. I make games and write music for them. Try the little world next to me.":"你好，我是哲瀚。我做游戏，也给游戏写音乐。旁边这个小世界，你也可以进去玩。";
- function refresh(){
-  label.textContent=english()?(active?'Stop':'Say hello'):(active?'停止播放':'听我说');
-  control.setAttribute('aria-pressed',String(Boolean(active)));
- }
- function stop(){
-  const hadVoice=Boolean(active);
-  active=null;
-  if(hadVoice)synth.cancel();
-  subtitle.textContent='';
-  refresh();
- }
- control.addEventListener('click',()=>{
-  if(active){stop();return;}
-  subtitle.textContent=line();
-  if(!synth||!window.SpeechSynthesisUtterance)return;
-  const voice=new SpeechSynthesisUtterance(subtitle.textContent);
-  voice.lang=english()?'en-US':'zh-CN';
-  voice.rate=.96;
-  active=voice;
-  refresh();
-  const finish=()=>{if(active===voice){active=null;refresh();}};
-  voice.onend=finish;
-  voice.onerror=finish;
-  try{synth.speak(voice);}catch(error){finish();}
- });
- new MutationObserver(stop).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- window.addEventListener('pagehide',stop);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
- refresh();
-})();</script>
+</script><script src="./sport-break.js?v=invitation-1" defer></script><script>
+(()=>{
+  const control=document.getElementById('portrait-talk'), link=document.getElementById('portrait-valentine');
+  const label=control.querySelector('.talk-label');
+  function sync(){
+    const en=document.documentElement.lang.startsWith('en');
+    label.textContent=en?'Leave a heart':'留一颗心';
+    link.textContent=en?'Open the starlit note ↗':'拆开星星的回信 ↗';
+    link.href=en?'./starlit-note/?lang=en':'./starlit-note/?lang=zh';
+  }
+  control.addEventListener('click',()=>{
+    const open=control.getAttribute('aria-expanded')!=='true';
+    control.setAttribute('aria-expanded',String(open));
+    link.hidden=!open;
+  });
+  window.addEventListener('portfolio-language',sync);
+  sync();
+})();
+</script>
 <script>
 (()=> {
   const portal=document.querySelector('.dj-dragon-portal');

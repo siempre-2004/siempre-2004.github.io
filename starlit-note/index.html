@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="星星的回信，一个无声的节奏小游戏。">
+<title>星星的回信 · 胡哲瀚</title>
+<script>
+(()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='dark'?'dark':'light';}catch{}})();
+</script>
+<style>
+:root{color-scheme:light;--page:#f4efe6;--edge:#e9d9c9;--text:#292e28;--muted:#655751;--rose:#8f434b;--line:#a7847360;--card:#fbf5e9;--gold:#996b47;--mono:"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Songti SC",SimSun,serif;--sans:system-ui,sans-serif}
+[data-theme=dark]{color-scheme:dark;--page:#191c1b;--edge:#302522;--text:#f3e8d8;--muted:#d5c0b5;--rose:#f1a7a8;--line:#ca9d8370;--card:#262521;--gold:#dfaf80}
+*{box-sizing:border-box}body{font:16px/1.6 var(--sans);margin:0;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 50% 32%,var(--edge),transparent 65%),var(--page);display:flex;flex-direction:column}a{color:inherit;text-underline-offset:.22em}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:5px}[hidden]{display:none!important}.wrap{width:min(100% - 34px,860px);margin-inline:auto}.top{display:flex;justify-content:space-between;gap:16px;font:12px var(--mono);letter-spacing:.03em;border-bottom:1px solid var(--line);padding-block:20px}.top a{color:var(--muted)}
+main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.kicker{font:11px var(--mono);letter-spacing:.19em;color:var(--rose);margin:0}.intro h1{font:400 clamp(2.5rem,7.5vw,5rem)/1.05 var(--serif);letter-spacing:-.03em;margin:.28em 0 .2em}.intro p:last-child{margin:.4em auto;color:var(--muted);max-width:45ch}.play{max-width:425px;margin:0 auto;position:relative}.dial{display:block;width:min(100%,330px);margin:4px auto -5px;overflow:visible}.track{fill:none;stroke:var(--line);stroke-width:1}.ticks{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:1 9}.gate{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;opacity:.8}.star{fill:var(--gold);opacity:.6}.mover{color:var(--rose);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rose) 40%,transparent))}.stage-heart{color:var(--rose);opacity:.65}.play[data-state=complete] .stage-heart{opacity:1}.progress{font:17px var(--mono);letter-spacing:.27em;color:var(--rose);margin:0 0 5px}.status{min-height:3.1em;max-width:28em;margin:.1em auto .25em;color:var(--muted);font-size:.88rem}.action{border:1px solid var(--rose);background:var(--rose);color:var(--page);border-radius:30px;padding:9px 20px;min-height:42px}.action:hover{filter:brightness(1.12)}.quiet{display:block;margin:12px auto 0;background:none;color:var(--muted);border:0;text-decoration:underline;text-underline-offset:.22em;font-size:.78rem;padding:6px}
+.letter{background:var(--card);border:1px solid var(--line);padding:22px 18px;margin:21px auto 0;max-width:390px;box-shadow:0 10px 30px #33271914}.letter h2{font:400 1.32rem var(--serif);margin:0 0 .45em;color:var(--rose)}.letter p{margin:.2em 0;font-family:var(--serif)}.foot{text-align:center;color:var(--muted);font:11px var(--mono);padding-block:15px;border-top:1px solid var(--line)}
+@media(min-width:560px){.status{min-height:2em}}
+@media(prefers-reduced-motion:no-preference){.letter:not([hidden]){animation:letter-open .55s ease both}@keyframes letter-open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a id="back" href="../#portrait-talk" data-copy="back">← 回到作品集</a><a href="?lang=en" id="other-lang" lang="en">English</a></header>
+<main class="wrap">
+<div class="intro"><p class="kicker">ZHEHAN HU · PLAYGROUND / 01</p><h1 data-copy="title">星星的回信</h1><p data-copy="intro">爱心经过上方的光弧时，轻轻接住它。接住三颗，就能拆开一封回信。</p></div>
+<section class="play" aria-labelledby="game-title" data-state="ready" id="play">
+  <h2 id="game-title" hidden>星星的回信</h2>
+  <svg class="dial" viewBox="0 0 320 320" aria-hidden="true">
+    <circle class="ticks" cx="160" cy="160" r="128"/><circle class="track" cx="160" cy="160" r="108"/><circle class="track" cx="160" cy="160" r="93" opacity=".5"/>
+    <path class="gate" d="M82 85 A108 108 0 0 1 238 85"/>
+    <path class="star" d="M160 17l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5zM36 196l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM274 125l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+    <path class="stage-heart" fill="none" stroke="currentColor" stroke-width="1.4" d="M160 180c-8-7-23-16-23-28 0-13 15-17 23-7 8-10 23-6 23 7 0 12-15 21-23 28Z"/>
+    <g class="mover" id="mover" transform="translate(257 206)"><circle r="16" fill="var(--card)" opacity=".83"/><path fill="currentColor" d="M0 8C-3 5-9 1-9-3c0-5 6-7 9-3 3-4 9-2 9 3 0 4-6 8-9 11Z"/></g>
+  </svg>
+  <p class="progress" id="hearts" aria-label="已接住 0 颗爱心，共 3 颗">♡ ♡ ♡</p>
+  <p class="status" id="status" role="status">不用赶时间。错过了，爱心还会回来。</p>
+  <button class="action" type="button" id="action">开始</button>
+  <button class="quiet" type="button" id="mode" aria-pressed="false">切换为不计时</button>
+  <section class="letter" id="letter" hidden aria-labelledby="letter-title">
+    <h2 id="letter-title" data-copy="note">给路过这里的你</h2>
+    <p data-copy="letter">有些相遇，刚好在同一拍。谢谢你在这里停了一会儿。</p>
+  </section>
+</section>
+<noscript><p>开启 JavaScript 后可以玩这个小游戏。 Enable JavaScript to play.</p></noscript>
+</main>
+<footer class="wrap foot" data-copy="footer">无声小游戏 · 胡哲瀚</footer>
+<script>
+'use strict';
+const en=document.documentElement.lang==='en';
+const words=en?{
+ back:'← Back to portfolio',title:'A Note from the Stars',
+ intro:'Catch the heart as it passes through the bright arc. Catch three to open a note.',
+ note:'For you, passing by',letter:'Some people cross paths on the very same beat. Thanks for spending a moment here.',
+ footer:'A silent little game · Zhehan Hu',ready:'No rush. If you miss, the heart comes around again.',
+ quietReady:'Take your time. Every press catches a heart.', quietGo:'Press the button whenever you’re ready.',
+ go:'Wait for the heart to reach the arc.',hit:'You caught one. Here comes the next.',miss:'A little early or late. It’ll come around again.',
+ finished:'Three hearts, one note.',start:'Start',catch:'Catch the heart',again:'Play again',
+ quiet:'Switch to untimed play',timed:'Switch to timing play',count:n=>n+' of 3 hearts caught'
+}:{
+ back:'← 回到作品集',title:'星星的回信',
+ intro:'爱心经过上方的光弧时，轻轻接住它。接住三颗，就能拆开一封回信。',
+ note:'给路过这里的你',letter:'有些相遇，刚好在同一拍。谢谢你在这里停了一会儿。',
+ footer:'无声小游戏 · 胡哲瀚',ready:'不用赶时间。错过了，爱心还会回来。',
+ quietReady:'想什么时候接都可以，每次按下都会接住一颗。',quietGo:'准备好了，就接住一颗。',
+ go:'等爱心转到上方的光弧里。',hit:'接住了一颗。下一颗来了。',miss:'差了一点。它还会绕回来的。',
+ finished:'三颗心，换一封回信。',start:'开始',catch:'接住爱心',again:'再玩一次',
+ quiet:'切换为不计时',timed:'切换为节奏模式',count:n=>'已接住 '+n+' 颗爱心，共 3 颗'
+};
+for(const e of document.querySelectorAll('[data-copy]')) e.textContent=words[e.dataset.copy];
+document.title=words.title+' · '+(en?'Zhehan Hu':'胡哲瀚');
+document.getElementById('game-title').textContent=words.title;
+const toggle=document.getElementById('other-lang');toggle.href=en?'?lang=zh':'?lang=en';toggle.textContent=en?'中文':'English';toggle.lang=en?'zh-CN':'en';
+const el=id=>document.getElementById(id);
+const play=el('play'), mover=el('mover'), hearts=el('hearts'), status=el('status'), action=el('action'), mode=el('mode'), letter=el('letter');
+let untimed=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state='ready', count=0, since=0, frame=0;
+const phase=now=>((now-since)/[4200,3900,3600][Math.min(count,2)]+.32)%1;
+function position(p){const angle=(p-.25)*Math.PI*2;mover.setAttribute('transform','translate('+Math.round(160+108*Math.cos(angle))+' '+Math.round(160+108*Math.sin(angle))+')');}
+function tick(now){if(state!=='playing'||untimed||document.hidden)return;position(phase(now));frame=requestAnimationFrame(tick);}
+function render(){
+ play.dataset.state=state;
+ hearts.textContent=Array.from({length:3},(_,i)=>i<count?'♥':'♡').join(' ');
+ hearts.setAttribute('aria-label',words.count(count));
+ mode.textContent=untimed?words.timed:words.quiet;
+ mode.setAttribute('aria-pressed',String(untimed));
+ action.textContent=state==='ready'?words.start:state==='complete'?words.again:words.catch;
+ letter.hidden=state!=='complete';
+ if(untimed||state==='complete')position(0);
+ else if(state==='ready')position(.32);
+}
+function restart(){state='playing';count=0;since=performance.now();status.textContent=untimed?words.quietGo:words.go;render();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);}
+action.addEventListener('click',()=>{
+ if(state!=='playing'){restart();return;}
+ const p=phase(performance.now());
+ if(!untimed&&Math.min(p,1-p)>.126){status.textContent=words.miss;return;}
+ count++;
+ if(count===3){state='complete';cancelAnimationFrame(frame);status.textContent=words.finished;}
+ else{since=performance.now();status.textContent=words.hit;}
+ render();
+});
+mode.addEventListener('click',()=>{untimed=!untimed;cancelAnimationFrame(frame);state='ready';count=0;status.textContent=untimed?words.quietReady:words.ready;render();});
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(state==='playing'&&!untimed&&!document.hidden){since=performance.now();frame=requestAnimationFrame(tick);}});
+status.textContent=untimed?words.quietReady:words.ready;
+render();
+</script>
+</body>
+</html>
