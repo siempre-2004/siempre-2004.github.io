@@ -8,14 +8,24 @@
 <script>
 (()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='dark'?'dark':'light';}catch{}})();
 </script>
-<link rel="stylesheet" href="./lab.css">
-<script defer src="./lab.js"></script>
+<link rel="stylesheet" href="./lab.css?v=2">
+<script defer src="./calculus.js?v=2"></script>
+<script defer src="./lab.js?v=2"></script>
 </head>
 <body>
 <header class="top wrap"><a href="../#portrait-talk" id="back">← 返回作品集</a><span>ZH / WORKBENCH</span><a id="language" href="?lang=en" lang="en">English</a></header>
 <main class="wrap">
-<section class="intro"><div><p class="stamp"><span></span> AI MATH LAB / 01—09</p><h1 id="title">当代 AI 知识整理</h1><p id="intro">先动一下，再看公式。拖动卷积核、调低学习率，或者让两台相机分开一点。用一个小实验，看清一个概念。</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 220 145"><path d="M6 131H214M17 12v119" class="wire"/><path d="M17 30c42 0 52 94 95 94 42 0 55-94 103-94" class="sweep"/><circle cx="58" cy="70" r="5"/><circle cx="112" cy="124" r="7"/><path d="M58 70h54v54" class="wire dash"/></svg></div></section>
-<div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title"><div class="lab-head"><p class="stamp" id="chapter-number"></p><h2 id="chapter-title"></h2><p id="chapter-lead"></p></div><div id="canvas" class="canvas"></div><div id="controls" class="controls"></div><p class="readout" id="readout"></p><details class="formula"><summary id="formula-label">展开公式，看看怎么算</summary><div id="formula-body"></div></details><p class="source" id="source"></p></section></div>
+<section class="intro" aria-labelledby="title">
+<div><p class="stamp"><span></span> ZH NOTEBOOK / VOL. 01</p><h1 id="title">把微积分<br>画出来。</h1><p id="intro">从一条斜率，到模型怎么学习。把那些看起来很抽象的符号，变成可以动手验证的小问题。</p><div class="intro-links"><a id="start-partial" href="#partial">先看偏导 ↘</a><a id="start-basic" href="#derivative">从导数开始 ↓</a></div></div>
+<figure class="hero-mark" aria-hidden="true"><svg viewBox="0 0 370 210"><defs><pattern id="cover-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="currentColor" opacity=".16"/></pattern></defs><rect x="0" width="370" height="210" fill="url(#cover-grid)"/><g transform="translate(198 102) rotate(-28)" fill="none" stroke="currentColor"><ellipse rx="145" ry="67" opacity=".36"/><ellipse rx="113" ry="53" opacity=".5"/><ellipse rx="78" ry="39" opacity=".68"/><ellipse rx="41" ry="23" opacity=".87"/></g><path d="M64 147H308M246 181V37" stroke="currentColor" opacity=".4" stroke-dasharray="3 5"/><circle cx="246" cy="147" r="32" fill="none" stroke="currentColor" opacity=".31"/><circle cx="246" cy="147" r="6" fill="var(--signal)"/><path d="m246 147 61-38-16 2m16-2-7 13" fill="none" stroke="var(--signal)" stroke-width="2.2"/></svg><figcaption><span>FIG. 01</span><span>∂ → ∇ → Δw</span></figcaption></figure>
+</section>
+<div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title">
+<div class="lab-head"><p class="stamp" id="chapter-number"></p><h2 id="chapter-title"></h2><p id="chapter-lead"></p></div>
+<div class="experiment"><div id="canvas" class="canvas"></div><div class="control-tray"><div id="controls" class="controls"></div><p class="readout" id="readout"></p></div></div>
+<section id="walkthrough" class="walkthrough" aria-label="分步讲解" hidden></section>
+<details class="formula"><summary id="formula-label">展开公式，看看怎么算</summary><div id="formula-body"></div></details>
+<p class="source" id="source"></p><nav id="lesson-next" class="lesson-next" aria-label="前后章节"></nav>
+</section></div>
 <footer class="foot" id="foot">胡哲瀚 · 课程主题改写为原创演示。这里不上传原课件。</footer>
 <noscript>启用 JavaScript 后可操作这些实验。 Enable JavaScript to run the experiments.</noscript>
 </main></body>

@@ -131,7 +131,23 @@ add('reconstruct',t('隐式曲面','Implicit surfaces'),t('先不画轮廓，只
  return [svg(a,t('隐式场采样和等值轮廓','Sampled implicit field and contour')),t(`阈值 ${n(level)}。把两点拉远或把阈值升高，轮廓可能从一块分成两块。`,`Isovalue ${n(level)}. Move the centres apart or raise the threshold to see whether the contour splits.`)];
  });
 
-let current=experiments[0], values={}, running=0, activeButton;
+const archive = experiments.splice(0);
+const lessonNotes = registerCalculus({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp});
+const basics = [...experiments];
+experiments.push(...archive);
+const preferred = experiments.find(x=>x.id==='partial');
+let current=preferred, values={}, running=0, activeButton;
+function lessonLink(x){return x?'#'+x.id:'';}
+function renderLesson(){
+ const note=lessonNotes[current.id], walk=$('walkthrough'), nav=$('lesson-next');
+ walk.hidden=!note;
+ if(note){
+   walk.innerHTML='<h3>'+t('跟着算一遍','Work through an example')+'</h3><ol class="steps">'+note.steps.map(([head,body,code],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><div><h4>'+esc(head)+'</h4><p>'+esc(body)+'</p><code>'+esc(code)+'</code></div></li>').join('')+'</ol><details class="mini-check"><summary>'+esc(note.quiz[0])+'</summary><p>'+esc(note.quiz[1])+'</p></details>';
+ }else{walk.innerHTML='';}
+ const group=note?basics:archive, i=group.indexOf(current), prev=group[i-1],next=group[i+1];
+ nav.innerHTML=(prev?'<a href="'+lessonLink(prev)+'">← '+esc(prev.short)+'</a>':'')+(next?'<a href="'+lessonLink(next)+'">'+esc(next.short)+' →</a>':'');
+}
+
 function draw(){
  const [graphic,readout]=current.render(values);
  $('canvas').innerHTML=graphic;$('readout').textContent=readout;
@@ -148,10 +164,11 @@ function step(id,value){
  draw();
 }
 function selectLab(moveFocus=false){
- const id=location.hash.slice(1);current=experiments.find(x=>x.id===id)||experiments[0];
+ const id=location.hash.slice(1);current=experiments.find(x=>x.id===id)||preferred;
  stop();activeButton=null;
  document.querySelectorAll('.chapter').forEach(x=>x.setAttribute('aria-current',String(x.dataset.lab===current.id)));
- $('chapter-number').textContent=String(experiments.indexOf(current)+1).padStart(2,'0')+' / LAB';
+ const primary=Boolean(lessonNotes[current.id]);
+ $('chapter-number').textContent=String((primary?basics:archive).indexOf(current)+1).padStart(2,'0')+' / '+(primary?t('微积分笔记','CALCULUS NOTES'):t('应用实验','APPLICATION LABS'));
  $('chapter-title').textContent=current.title;$('chapter-lead').textContent=current.lead;
  $('formula-body').innerHTML='<code>'+esc(current.formula)+'</code><p>'+esc(current.explain)+'</p>';
  $('source').textContent=t('课程参考 · ','Course reference · ')+current.source;
@@ -169,20 +186,24 @@ function selectLab(moveFocus=false){
   const frame=()=>{const u=i/size,k=Math.round(u*(c.max-c.min)/c.step),v=Number((c.min+k*c.step).toFixed(4));step(c.id,v);if(i>=size)stop();else i++;};
   running=setInterval(frame,115);frame();
  });
- draw();
+ draw();renderLesson();
  if(moveFocus){$('chapter-title').tabIndex=-1;$('chapter-title').focus();}
 }
-document.title=t('当代 AI 知识整理 · 胡哲瀚','AI Math Lab · Zhehan Hu');
-$('title').textContent=t('当代 AI 知识整理','AI Math Lab');
-$('intro').textContent=t('先动一下，再看公式。拖动卷积核、调低学习率，或者让两台相机分开一点。用一个小实验，看清一个概念。','Try it first, read the formula second. Slide a kernel, lower the learning rate or move two cameras apart. One small experiment for each idea.');
+document.title=t('当代 AI 知识整理 · 把微积分画出来','AI Math Lab · Calculus, drawn out');
+$('title').innerHTML=t('把微积分<br>画出来。','Calculus, <br>drawn out.');
+$('intro').textContent=t('当代 AI 知识整理 · 从斜率到反向传播，把难读的公式变成可以动手验证的小问题。','AI Math Lab · From slopes to backpropagation, work through the notation one small experiment at a time.');
+$('start-partial').textContent=t('先看偏导 ↘','Start with partials ↘');
+$('start-basic').textContent=t('从导数开始 ↓','Start from derivatives ↓');
 $('back').textContent=t('← 返回作品集','← Back to portfolio');
 $('language').textContent=t('English','中文');$('language').lang=t('en','zh-CN');
 function languageLink(){$('language').href=t('?lang=en','?lang=zh')+location.hash;}
-$('formula-label').textContent=t('展开公式，看看怎么算','Show the formula');
-$('foot').textContent=t('胡哲瀚 · 课程主题改写为原创演示。这里不上传原课件。','Zhehan Hu · Original interactive demos based on course topics. Lecture slides are not hosted here.');
-$('chapters').setAttribute('aria-label',t('实验目录','Experiment list'));
-$('chapters').innerHTML=experiments.map((x,i)=>`<a class="chapter" href="#${x.id}" data-lab="${x.id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.short)}</a>`).join('');
-$('chapters').addEventListener('click',e=>{const a=e.target.closest('a[data-lab]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(location.hash.slice(1)!==a.dataset.lab)history.pushState(null,'',a.hash);languageLink(); selectLab(true);});
+$('formula-label').textContent=t('展开公式与符号解释','Expand formula and notation');
+$('foot').textContent=t('胡哲瀚 · 自学笔记与原创互动示意。应用实验按课程主题整理，不上传原课件。','Zhehan Hu · Study notes and original interactive figures. Application labs follow course topics, without hosting lecture slides.');
+$('chapters').setAttribute('aria-label',t('学习目录','Learning path'));
+const items=group=>group.map((x,i)=>`<a class="chapter" href="#${x.id}" data-lab="${x.id}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.short)}</a>`).join('');
+$('chapters').innerHTML='<p class="nav-title">'+t('Ⅰ / 先补微积分','I / CALCULUS FIRST')+'</p>'+items(basics)+'<p class="nav-title">'+t('Ⅱ / 应用实验','II / APPLICATION LABS')+'</p>'+items(archive);
+function go(e){const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);languageLink();selectLab(true);}
+for(const selector of ['.chapters','.intro-links','.lesson-next'])document.querySelector(selector).addEventListener('click',go);
 window.addEventListener('hashchange',()=>{languageLink();selectLab();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 languageLink();selectLab();
