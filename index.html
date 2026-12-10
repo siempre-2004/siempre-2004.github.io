@@ -144,6 +144,25 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 @media(hover:none){.dj-dragon-cue{opacity:.72;transform:none;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.dj-dragon-portal .dj-current,.dj-dragon-cue{transition:none}}
 </style>
+
+<style id="song-chart-dusk">
+/* Keep the almanac in the background without changing the canvas stars or dragon. */
+#home .song-chart{opacity:.24}
+#home .song-chart .sky-lines{opacity:.68}
+#home .song-chart .dipper{opacity:.72}
+#home .song-chart .chart-script{opacity:.71}
+#home .song-chart [data-orbit]{opacity:.83}
+@media(prefers-reduced-motion:no-preference){
+  #home .song-chart{animation:song-chart-dusk 26s cubic-bezier(.42,0,.58,1) -6s infinite}
+  #ambient[data-motion=paused] ~ #home .song-chart{animation:none}
+  @keyframes song-chart-dusk{
+    0%,100%{opacity:.11}
+    29%{opacity:.34}
+    58%{opacity:.22}
+    77%{opacity:.27}
+  }
+}
+</style>
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
