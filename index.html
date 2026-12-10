@@ -132,7 +132,19 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 @media (prefers-reduced-motion:reduce) {
   #work .kingdoms-cover-card::before {transition:none}
 }
-</style></head>
+</style>
+<style id="dj-dragon-portal-style">
+.dj-dragon-portal{display:block;position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dj-dragon-portal .dj-current{transition:filter .45s ease}
+.dj-dragon-portal:is(:hover,:focus-visible) .dj-current{filter:brightness(1.24) drop-shadow(0 0 10px #d4aa5b55)}
+.dj-dragon-portal:focus-visible{outline:1px solid #9b783e;outline-offset:5px;border-radius:5px}
+.dj-dragon-cue{position:absolute;right:4%;bottom:5%;pointer-events:none;white-space:nowrap;color:#554533;border-bottom:1px solid currentColor;font:11px/1.7 var(--mono);letter-spacing:.07em;opacity:0;transform:translateY(4px);transition:opacity .26s,transform .26s}
+[data-theme=dark] .dj-dragon-cue{color:#e8cc8f}
+.dj-dragon-portal:is(:hover,:focus-visible) .dj-dragon-cue{opacity:1;transform:none}
+@media(hover:none){.dj-dragon-cue{opacity:.72;transform:none;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.dj-dragon-portal .dj-current,.dj-dragon-cue{transition:none}}
+</style>
+</head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -254,7 +266,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
         <div><p class="dj-english-name">THE DREAM OF DONGJING</p><h2 id="current-project-title" data-i18n="currentTitle">东京梦华录</h2><p class="dj-hook" data-i18n="djHook">最好的时代，最坏的时代。</p></div>
         <div class="dj-introduction"><p  data-i18n="djIntro">我正在做一款以北宋汴京为背景的半沙盒 RPG。故事从 1119 年开始，玩家扮演城里的普通人，可以沿街闲逛，也可以跟着故事走。目前正在把城里的街巷和人物互动串成一段可以试玩的流程。</p><p class="dj-tools" data-i18n="currentType">UE5.8 · C++ / Blueprint · Blender</p></div>
       </div>
-      <div class="dj-river" id="song-dragon"><canvas class="dj-current" aria-hidden="true"></canvas></div>
+      <div class="dj-river" id="song-dragon"><a class="dj-dragon-portal" href="./dongjing-devlog/" aria-label="打开《东京梦华录》开发手记"><canvas class="dj-current" aria-hidden="true"></canvas><span class="dj-dragon-cue" aria-hidden="true">循龙入城 ↗</span></a></div>
       <section id="dj-progress" class="dj-journal">
         <header><h3 data-i18n="djJournal">开发进度</h3><time datetime="2026-12-09">2026.12.09</time></header>
         <article><span class="dj-stat">V009</span><div><h4 data-i18n="djNpc">书生、店主和脚夫的起步与停步</h4><p data-i18n="djNpcBody">三名角色各有一段新的起停动作。我在独立测试关卡里按原速查看过渡，再让每人走完 21 米平地，检查脚步滑移。这批动作仍在测试。</p></div></article>
@@ -324,5 +336,19 @@ for(const band of document.querySelectorAll('.music-band')){
  window.addEventListener('pagehide',stop);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
  refresh();
-})();</script></body>
+})();</script>
+<script>
+(()=> {
+  const portal=document.querySelector('.dj-dragon-portal');
+  function setDragonLanguage(){
+    const en=document.documentElement.lang==='en';
+    portal.href=en?'./dongjing-devlog/en.html':'./dongjing-devlog/';
+    portal.setAttribute('aria-label',en?'Open The Dream of Dongjing development journal':'打开《东京梦华录》开发手记');
+    portal.querySelector('.dj-dragon-cue').textContent=en?'Follow the dragon ↗':'循龙入城 ↗';
+  }
+  setDragonLanguage();
+  window.addEventListener('portfolio-language',setDragonLanguage);
+})();
+</script>
+</body>
 </html>
