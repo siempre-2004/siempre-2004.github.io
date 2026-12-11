@@ -47,16 +47,25 @@
     return {node, rx, ry, period, phase};
   });
   const walker = document.querySelector('.fox-walker');
+  const foxTrack = walker?.parentElement;
   const legs = walker ? [...walker.querySelectorAll('[data-leg]')] : [];
   const foxBody = walker?.querySelector('.fox-form');
   const foxHead = walker?.querySelector('.fox-head');
   const foxTail = walker?.querySelector('.fox-tail');
   const foxDrawing = walker?.querySelector('svg');
-  let foxTravel = 0, foxScale = 1;
-  if (walker) new ResizeObserver(() => {
-    foxTravel = walker.parentElement.clientWidth - walker.clientWidth;
+  let foxTravel = 0, foxScale = 1, foxClock = 0, foxHover = false;
+  function foxHeld() {
+    return walker && (foxHover || walker.matches(':focus-visible') ||
+      walker.getAttribute('aria-expanded') === 'true' ||
+      ['listen','talk'].includes(walker.dataset.foxState));
+  }
+  walker?.addEventListener('pointerenter', e => { foxHover = e.pointerType !== 'touch'; });
+  walker?.addEventListener('pointerleave', () => { foxHover = false; });
+  walker?.addEventListener('pointercancel', () => { foxHover = false; });
+  if (foxTrack) new ResizeObserver(() => {
+    foxTravel = foxTrack.clientWidth - walker.clientWidth;
     foxScale = walker.clientWidth / 106;
-  }).observe(walker.parentElement);
+  }).observe(foxTrack);
   const rails = document.querySelector('.page-rails');
   const riders = rails ? [...rails.querySelectorAll('.rail-rider')] : [];
   let railTop = 0, railHeight = 0, riderWidth = 0, railWidth = 0, railInset = 0;
@@ -98,7 +107,7 @@
     });
   }
   const moon=document.querySelector('.header .brand-symbol > span');
-  let moonQueued=false, hop=null, skipped=0, cooldown=0;
+  let moonQueued=false, hop=null, cooldown=0;
   function inviteFox(){if(!paused&&!reduced.matches&&!hop&&time>=cooldown)moonQueued=true;}
   moon?.addEventListener('pointerenter',inviteFox);
   moon?.addEventListener('pointerdown',inviteFox);
@@ -106,24 +115,30 @@
   function moonVisit(){
     if(!moon||!walker)return false;
     if(hop){
-      const t=time-hop.start;
+      const t=hop.elapsed;
       if(t>=1.9||paused||reduced.matches){
-        skipped+=t;hop.sprite.remove();hop=null;walker.style.visibility='';cooldown=time+5;return false;
+        const refocus=document.activeElement===walker;
+        foxTrack.append(walker);
+        walker.style.cssText=hop.savedStyle;
+        foxDrawing.style.removeProperty('scale');
+        if(refocus)walker.focus({preventScroll:true});
+        hop=null;cooldown=time+5;return false;
       }
       const u=Math.min(1,t/.76,(1.9-t)/.76);
       const v=u*u*(3-2*u);
-      hop.sprite.style.transform='translate('+((hop.tx-hop.x)*v)+'px,'+((hop.ty-hop.y)*v-35*Math.sin(Math.PI*u))+'px) scale('+(1-.5*v)+')';
+      walker.style.transform='translate('+((hop.tx-hop.x)*v)+'px,'+((hop.ty-hop.y)*v-35*Math.sin(Math.PI*u))+'px)';
+      foxDrawing.style.scale=String(1-.5*v);
       return true;
     }
-    if(!moonQueued||paused||reduced.matches)return false;
-    const r=walker.getBoundingClientRect(), m=moon.getBoundingClientRect(), track=walker.parentElement.getBoundingClientRect();
+    if(!moonQueued||paused||reduced.matches||foxHeld())return false;
+    const r=walker.getBoundingClientRect(), m=moon.getBoundingClientRect(), track=foxTrack.getBoundingClientRect();
     if(m.bottom<0||m.top>=innerHeight){moonQueued=false;return false;}
     if(r.left-track.left>Math.max(38,foxTravel*.22))return false;
     moonQueued=false;
-    const sprite=walker.cloneNode(true);
-    sprite.style.cssText='position:absolute;pointer-events:none;z-index:50;transform-origin:center bottom;left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;bottom:auto';
-    document.body.append(sprite);walker.style.visibility='hidden';
-    hop={start:time,sprite,x:r.left,y:r.top,tx:m.left+m.width*.55-r.width/2,ty:m.bottom-r.height};
+    // Carry the same button on the visit so its hit area follows the drawing.
+    hop={elapsed:0,savedStyle:walker.style.cssText,x:r.left,y:r.top,tx:m.left+m.width*.55-r.width/2,ty:m.bottom-r.height};
+    walker.style.cssText='position:absolute;z-index:50;left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;bottom:auto';
+    document.body.append(walker);
     return true;
   }
   function drawAlmanac() {
@@ -137,9 +152,8 @@
     // Distances are measured at the centre of the fox; the stone is at track centre.
     const halfTrip = 16;
     if(moonVisit())return;
-    const foxTime=time-skipped;
-    const legTime = foxTime % halfTrip;
-    const returning = Math.floor(foxTime / halfTrip) % 2 === 1;
+    const legTime = foxClock % halfTrip;
+    const returning = Math.floor(foxClock / halfTrip) % 2 === 1;
     const middle = foxTravel / 2;
     const clearance = Math.min(middle * .75, 66 * foxScale);
     const ease = u => u*u*(3-2*u);
@@ -153,7 +167,9 @@
     const lift = 22*foxScale*arc;
     walker.style.transform = 'translate('+(returning ? foxTravel-distance : distance)+'px,'+(-lift)+'px)';
     const turn = clamp01((legTime-14.5)/1.5);
-    foxDrawing.style.transform = 'scaleX(' + ((returning ? -1 : 1)*Math.cos(Math.PI*turn)) + ')';
+    const facing = (returning ? -1 : 1) * (turn < .5 ? 1 : -1);
+    const tuck = Math.sin(Math.PI * turn);
+    foxDrawing.style.transform = 'translateY('+(1.4*tuck)+'px) scaleX('+facing+') rotate('+(-3*tuck)+'deg)';
     const stride = distance / (32*foxScale);
     const weight = Math.min(1,8*(approach*(1-approach)+depart*(1-depart))) + .35*arc;
     for (const leg of legs) {
@@ -245,6 +261,10 @@
   }
   function update(dt) {
     time += dt;
+    if (walker && !foxHeld()) {
+      if (hop) hop.elapsed += dt;
+      else foxClock += dt;
+    }
     for (const p of motes) {
       p.x += Math.sin(time*.18+p.phase)*dt*3; p.y -= p.speed*dt;
       const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);

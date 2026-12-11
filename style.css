@@ -255,12 +255,41 @@ html[data-theme=dark] .page-rails::before,html[data-theme=dark] .page-rails::aft
 .fox-rule { width:var(--folio-width); margin:.4rem auto 0; position:relative; pointer-events:none; }
 .fox-rule::before { content:""; position:absolute; bottom:2px; left:0; right:0; height:3px; border-block:1px solid var(--line); }
 .fox-track { width:min(70%,760px); margin:auto; position:relative; height:clamp(40px,5vw,62px); }
-.fox-walker { position:absolute; bottom:4px; left:0; width:clamp(62px,8vw,98px); }
-.fox-walker svg { width:100%; display:block; }
+.fox-walker {
+  position:absolute; bottom:4px; left:0; z-index:2;
+  width:clamp(62px,8vw,98px); min-height:44px; padding:0;
+  display:grid; align-content:end; appearance:none;
+  border:0; border-radius:8px; background:none; box-shadow:none;
+  line-height:0; pointer-events:auto; cursor:pointer; touch-action:manipulation;
+}
+/* When the fox visits the header, the brand link still receives its own clicks. */
+body:has(> .fox-walker) .header .brand { position:relative; z-index:51; }
+.fox-walker:focus-visible { outline:2px solid var(--accent,#a48b45); outline-offset:3px; }
+.fox-walker svg {
+  width:100%; height:auto; display:block; overflow:visible; pointer-events:none;
+  transform-origin:50% 100%;
+}
 .fox-rule + .hero.wrap { margin-top:0; border-top:0; }
- .fox-walker [data-leg] { transform-box:fill-box; transform-origin:50% 6%; }
- .fox-tail { transform-box:fill-box; transform-origin:90% 75%; }
- .fox-head { transform-box:fill-box; transform-origin:34% 85%; }
+.fox-walker [data-leg] { transform-box:fill-box; transform-origin:50% 6%; }
+.fox-tail { transform-box:fill-box; transform-origin:90% 75%; }
+.fox-head { transform-box:fill-box; transform-origin:34% 85%; }
+.fox-walker[data-fox-state=listen] .fox-head { rotate:-8deg; }
+.fox-walker[data-fox-state=listen] [data-leg="0.25"] { rotate:-17deg; }
+.fox-walker[data-fox-state=talk] .fox-head { rotate:-4deg; }
+.fox-walker[data-fox-state=talk] .fox-tail { rotate:10deg; }
+@media (prefers-reduced-motion:no-preference) {
+  .fox-walker:is(:focus-visible,[aria-expanded=true]) .fox-head { transition:rotate .2s ease-out; }
+  .fox-walker[data-fox-state=listen] .fox-tail { animation:fox-tail-tip 2s ease-in-out infinite alternate; }
+  .fox-walker[data-fox-state=talk] .fox-head { animation:fox-speak .53s ease-in-out infinite alternate; }
+  .fox-walker[data-fox-state=talk] .fox-tail { animation:fox-tail-tip .68s ease-in-out infinite alternate; }
+  .fox-walker[data-fox-state=listen] .fox-head circle {
+    transform-box:fill-box; transform-origin:center; animation:fox-blink 3.4s infinite;
+  }
+  html:has(#ambient[data-motion=paused]) .fox-walker * { animation-play-state:paused; }
+  @keyframes fox-tail-tip { from { rotate:2deg; } to { rotate:13deg; } }
+  @keyframes fox-speak { from { rotate:-6deg; } to { rotate:1deg; } }
+  @keyframes fox-blink { 0%,71%,78%,100% { scale:1 1; } 74% { scale:1 .16; } }
+}
 @media(max-width:650px) {
  .page-rails::before,.page-rails::after { width:12px; opacity:.43; }
  .page-rails::before { left:1px; } .page-rails::after { right:1px; }
