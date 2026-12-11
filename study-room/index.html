@@ -28,6 +28,22 @@ body.bg-static .ambient *,body.bg-static .study-signal *{animation:none!importan
 @media(max-width:620px){.intro{min-height:0}.study-signal{right:0;bottom:10px;width:67%;opacity:.48}.top-tools{gap:7px}.motion-button,.portfolio{font-size:.77rem}.brand{font-size:.94rem}.ambient-halo{top:-125px}}
 @media(prefers-reduced-motion:reduce){.sim-meter div{transition:none!important}}
 .focus-ring{position:absolute;pointer-events:none;z-index:2;left:0;top:0;border:1px solid #bdec8b;border-radius:9px;box-shadow:0 0 7px #bdec8b85}.focus-ring.round{border-radius:50%}
+
+/* Translucent panels let the animated backdrop continue through the layout. */
+.ambient{position:fixed;inset:0;height:100%;mask-image:linear-gradient(#000 58%,#0007)}
+.top{background:rgba(15,24,17,.50)}
+.tabs{background:rgba(20,32,23,.60)}
+.side,main>article{
+ background:linear-gradient(155deg,rgba(24,36,28,.54),rgba(17,26,20,.67));
+ border-color:rgba(149,194,154,.25);
+}
+.sim{
+ background:radial-gradient(ellipse at 82% 4%,rgba(54,91,65,.19),transparent 68%),rgba(12,21,15,.33);
+ border-color:rgba(155,205,158,.28);
+}
+.card{background:rgba(38,57,43,.36)}
+.side input{background:rgba(15,23,17,.40)}
+.frame-guide{background:rgba(44,71,51,.45)}
 </style></head>
 <body><div class="ambient" aria-hidden="true"><div class="ambient-grid"></div><div class="ambient-halo ambient-a"></div><div class="ambient-halo ambient-b"></div><div class="ambient-stars"></div></div><header class="top"><a class="brand" href="#lc-1"><i></i> 胡哲瀚 <span>／</span> 私人自习室</a><div class="top-tools"><button class="motion-button" id="bgMotion" type="button" aria-pressed="false">背景动效</button><a class="portfolio" href="../">返回作品集</a></div></header>
 <div class="shell"><section class="intro"><div><div class="eyebrow">STUDY ROOM</div><h1>今天练什么？</h1><p>算法一步一步跑，议论文一段一段拆。</p></div><svg class="study-signal" viewBox="0 0 430 170" aria-hidden="true" focusable="false">
