@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#12241f">
 <meta name="description" content="胡哲瀚的私人地理课。沿地图看去过的地方，也记下从小到大喜欢做的事。">
 <title>走过的地方 · 胡哲瀚</title>
-<link rel="stylesheet" href="./atlas.css?v=1">
-<script defer src="./land.js?v=1"></script><script defer src="./atlas.js?v=1"></script>
+<link rel="stylesheet" href="./atlas.css?v=2">
+<script defer src="./land.js?v=1"></script><script defer src="./globe.js?v=1"></script><script defer src="./atlas.js?v=2"></script>
 </head>
 <body id="top">
 <header class="top shell">
@@ -22,23 +22,27 @@
 <p class="deck" data-t="deck">我是哲瀚。除了做游戏，我也喜欢到处走走。去过的地方想慢慢记下来，从小玩过的乐器和运动也一起留在这里。</p>
 <a class="jump" href="#atlas" data-t="jump">打开足迹地图 ↓</a>
 </div>
-<figure class="postcard"><img src="../assets/portrait.jpg" width="600" height="780" alt="胡哲瀚" fetchpriority="high"><figcaption><span>01 / FIELD NOTES</span><span data-t="signed">胡哲瀚</span></figcaption></figure>
+<dl class="atlas-summary"><div><dt data-t="globalLog">海外记录</dt><dd id="globalCount">23</dd></div><div><dt data-t="mainlandLog">走过的内地省级地区</dt><dd id="mainlandCount">28</dd></div></dl>
 </section>
 <section class="folio" id="atlas" aria-labelledby="map-title">
 <header class="section-head">
 <div><p class="eyebrow">01 / THE ATLAS</p><h2 id="map-title" data-t="mapTitle">我的足迹地图</h2></div>
-<div class="segmented" role="group" id="regions" aria-label="地图范围"><button type="button" id="chinaBtn" aria-pressed="true" data-t="china">中国</button><button type="button" id="worldBtn" aria-pressed="false" data-t="world">世界</button></div>
+<div class="segmented" role="group" id="regions" aria-label="地图范围"><button type="button" id="chinaBtn" aria-pressed="false" data-t="china">中国</button><button type="button" id="worldBtn" aria-pressed="true" data-t="world">世界</button></div>
 </header>
 <div class="map-card">
-<div class="map-view">
+<div class="map-view" id="mapView">
 <div class="map-index"><span id="figureNumber">图一</span><span id="mapMode">中国足迹</span></div>
 <svg id="map" viewBox="0 0 840 430" role="img" aria-label="足迹地图"></svg>
-<p class="map-scale" data-t="schematic">示意地图 · 不显示行政界线</p>
+<canvas id="globe" tabindex="0" aria-label="可旋转的足迹地球，可用方向键转动"></canvas>
+<div class="globe-tools" id="globeTools" role="group" aria-label="地球操作">
+<button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomIn" aria-label="放大">+</button><button type="button" id="globeReset" data-t="resetGlobe">重置</button>
+</div>
+<p class="map-scale" id="mapScale"></p>
 </div>
 <aside class="map-side">
 <div id="selection" aria-live="polite"></div>
 <p class="legend" id="legend"></p>
-<details id="placeIndex"><summary id="indexTitle" data-t="list">按地点查看</summary><div class="place-index" id="places"></div></details>
+<details id="placeIndex" open><summary id="indexTitle" data-t="list">按地点查看</summary><div class="place-index" id="places"></div></details>
 </aside>
 </div>
 <p class="caption"><span id="mapNote"></span> <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/" target="_blank" rel="noopener">Natural Earth ↗</a></p>

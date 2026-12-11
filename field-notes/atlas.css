@@ -9,3 +9,24 @@
 @media(max-width:700px){.top,.foot{min-height:54px}.mast{font-size:9px}.intro{grid-template-columns:1.25fr .72fr;padding-inline:0;gap:14px}.intro h1{font-size:clamp(2.45rem,9vw,4.5rem)}.deck{font-size:.88rem;margin:.7rem 0 1rem}.postcard{padding:4px;width:95%}.postcard figcaption{font-size:7px;letter-spacing:0}.postcard::before{width:40px;height:13px;top:-5px}.map-card{grid-template-columns:1fr}.map-side{border-left:0;border-top:1px solid var(--line)}.hobbies .section-head{display:block}.aside-copy{margin-top:.75rem}.interest{grid-template-columns:1.8rem 1fr;gap:.4rem}.interest p{grid-column:2}.map-scale{bottom:6px}.form-actions{display:flex;gap:.35rem}}
 @media(max-width:390px){.intro{grid-template-columns:1fr}.postcard{justify-self:end;width:47%;margin-top:-.6rem}.postcard figcaption{font-size:8px}.section-head h2{font-size:1.8rem}.segmented button{padding:.45rem .6rem}.mast{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Orbit edition of the travel journal. */
+:root{--bg:#0b1520;--panel:#101f2c;--map:#091421;--ink:#eaf3f3;--muted:#b2c6cd;--warm:#dfbc86;--jade:#a3e4d6;--line:#2d4453}
+body{background:radial-gradient(ellipse at 70% 12%,#1a3547 0%,transparent 46rem),var(--bg)}
+[hidden]{display:none!important}
+.intro{grid-template-columns:minmax(0,1fr) auto;gap:3rem;padding:clamp(28px,4.5vw,60px) 0 clamp(28px,4vw,50px)}
+.intro h1{font-family:system-ui,-apple-system,sans-serif;font-size:clamp(2.6rem,7vw,5.6rem);font-weight:580;letter-spacing:-.065em}
+.intro .deck{margin:.8rem 0 1.05rem}
+.atlas-summary{display:flex;gap:clamp(12px,3vw,34px);margin:0}.atlas-summary div{display:flex;flex-direction:column-reverse;gap:.55rem;border-left:1px solid var(--line);padding-left:clamp(10px,2vw,22px)}.atlas-summary dt{font:10px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}.atlas-summary dd{font:400 clamp(1.8rem,4vw,3.35rem)/1 var(--mono);margin:0;color:var(--jade)}
+#atlas{padding-top:22px}.section-head h2{font-family:system-ui,sans-serif;font-weight:550;letter-spacing:-.04em;font-size:clamp(1.7rem,3.3vw,2.65rem)}
+.map-card{grid-template-columns:minmax(0,1fr) minmax(244px,29%);box-shadow:0 18px 50px #030b1462}
+.map-view{background:#091522}.map-view.is-globe{background:radial-gradient(ellipse at 50% 45%,#112b40,#091522 79%)}
+.map-view.is-globe::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#6390aa0d 1px,transparent 1px),linear-gradient(90deg,#6390aa0d 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse,transparent 23%,#000 85%)}
+.map-index,.map-scale{z-index:1;font-variant-numeric:tabular-nums}
+#globe{position:relative;width:100%;height:clamp(326px,44vw,572px);display:block;touch-action:none;cursor:grab}
+#globe:focus-visible{outline-offset:-4px}
+.globe-tools{position:absolute;bottom:16px;left:14px;z-index:2;display:flex;gap:3px;background:#101f2ce6;padding:3px;border:1px solid var(--line)}
+.globe-tools button{min-width:31px;min-height:30px;padding:3px 8px;border:0;background:none;font:12px var(--mono);color:var(--jade)}.globe-tools button:hover{background:#234455}
+.pin.approximate .point{fill:#152d3b;stroke:#e0bf88}
+.map-side{background:#101f2c}.place-index{max-height:300px;overflow:auto;gap:.75rem}.place-index:has(.zone){display:block}.zone{padding:.35rem 0 .65rem}.zone-caption{font:10px var(--mono);color:var(--muted);margin:0 0 .4rem;letter-spacing:.08em}.zone-list{display:flex;flex-wrap:wrap;gap:5px}.place-index button{background:#122736}.place-index button:hover{border-color:var(--jade)}
+@media(max-width:760px){.map-card{grid-template-columns:1fr}.map-side{border-top:1px solid var(--line);border-left:0}.intro{grid-template-columns:1fr;gap:1rem}.atlas-summary dd{font-size:1.9rem}.atlas-summary dt{font-size:9px}.map-index{top:9px;left:10px}.map-scale{font-size:8px;right:8px;bottom:8px}.globe-tools{bottom:23px;left:10px}.place-index{max-height:190px}}
