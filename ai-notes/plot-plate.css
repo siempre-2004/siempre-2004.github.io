@@ -1,0 +1,78 @@
+/* Copper graduation marks on a deep green drawing plate, shared by 2D and 3D. */
+#canvas {
+  --ink: #fff1d6;
+  --muted: #dbdcca;
+  --accent: #84d4aa;
+  --signal: #ff9677;
+  --lime: #a3d6b2;
+  --line: #849989;
+  --panel: #21392f;
+  --plot-plane: #315443;
+  --plot-grid-line: #aac5ac;
+  --plot-gold: #f9ca74;
+  --plot-blue: #9ed4f2;
+  --plate-edge: #aa9162;
+  position: relative;
+  padding: clamp(12px, 1.35vw, 20px);
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: #182d28;
+  background-image:
+    linear-gradient(90deg, #e6c8830c 1px, transparent 1px),
+    linear-gradient(#e6c8830c 1px, transparent 1px),
+    linear-gradient(90deg, #b1c5ad0a 1px, transparent 1px),
+    linear-gradient(#b1c5ad0a 1px, transparent 1px),
+    radial-gradient(ellipse at 46% 35%, #243e33, #192e28 66%, #12241f);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px #a58955, inset 0 0 24px #020c0a50;
+}
+#canvas::before,
+#canvas::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+#canvas::before {
+  inset: 5px;
+  border: 1px solid #b9a07264;
+  background:
+    repeating-linear-gradient(90deg, var(--plate-edge) 0 1px, transparent 1px 8px) top / calc(100% - 24px) 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--plate-edge) 0 1px, transparent 1px 8px) bottom / calc(100% - 24px) 3px no-repeat,
+    repeating-linear-gradient(var(--plate-edge) 0 1px, transparent 1px 8px) left / 3px calc(100% - 24px) no-repeat,
+    repeating-linear-gradient(var(--plate-edge) 0 1px, transparent 1px 8px) right / 3px calc(100% - 24px) no-repeat;
+}
+#canvas::after {
+  inset: 2px;
+  --pin: radial-gradient(closest-side, #e8cb8c 0 23%, #705e3f 30% 50%, #d7ba7e 54% 64%, transparent 75%);
+  background: var(--pin) left top, var(--pin) right top, var(--pin) left bottom, var(--pin) right bottom;
+  background-repeat: no-repeat;
+  background-size: 8px 8px;
+}
+#canvas svg { overflow: hidden; }
+#canvas .axis { stroke: #a2b0a0; }
+#canvas .ghost { stroke: #f0d39a; opacity: .85; }
+#canvas .tile { stroke: #9eac91; }
+#canvas .tile.hot { stroke: var(--signal); }
+#canvas .pill { stroke: #a6af94; }
+#canvas .bar2 { opacity: .86; }
+#canvas .contour { opacity: .73; }
+#canvas .shade2 { opacity: .35; }
+#canvas text {
+  fill: var(--ink);
+  stroke: #132720;
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+#canvas .small { fill: var(--muted); }
+#canvas .plate-legend { fill: #ead4a4; }
+#canvas[data-spatial=yes] { padding: clamp(9px, 1vw, 14px); }
+@media (max-width: 710px) {
+  #canvas, #canvas[data-spatial=yes] { padding: 9px 6px; }
+  #canvas::before { inset: 3px; }
+  #canvas::after { inset: 0; }
+  #canvas::before { opacity: .74; }
+}

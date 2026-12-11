@@ -1,6 +1,9 @@
 'use strict';
 function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,labs,lessonNotes}){
- const skin={plane:'#d4e5d2',grid:'#759288',line:'#247a69',ink:'#254a41',coral:'#a84636',gold:'#8b5e16',blue:'#386baa'};
+ const skin={
+   plane:'var(--plot-plane)',grid:'var(--plot-grid-line)',line:'var(--accent)',
+   ink:'var(--ink)',coral:'var(--signal)',gold:'var(--plot-gold)',blue:'var(--plot-blue)'
+ };
  const v=(view,w=660,h=332,scale=51)=>{
    const θ=(view.yaw??-36)*Math.PI/180, φ=(view.pitch??32)*Math.PI/180;
    return ([x,y,z])=>{
@@ -15,7 +18,7 @@ function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,
  const surface=(p,arr,fill,edge='none',opacity=1)=>`<polygon points="${points(p,arr)}" fill="${fill}" stroke="${edge}" stroke-width=".5" opacity="${opacity}"/>`;
  const mark=(p,pt,r,c,glow=false)=>{const [x,y]=p(pt);return `<circle cx="${x}" cy="${y}" r="${glow?r+5:r}" fill="${c}" opacity="${glow?.18:1}"/>`+(glow?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:'');};
  const label=(p,pt,name,c=skin.ink)=>{const [x,y]=p(pt);return `<text x="${x+6}" y="${y-7}" class="spatial-label" style="fill:${c}">${name}</text>`;};
- const frame=(inside,alt,badge,two=false)=>svg(`<defs><radialGradient id="spatial-bg"><stop stop-color="#faf6ea"/><stop offset="1" stop-color="#ece9da"/></radialGradient></defs><rect width="660" height="332" rx="8" fill="url(#spatial-bg)"/>${inside}<text x="19" y="24" class="spatial-label" style="fill:#325c50">${badge}</text>${two?'':'<path d="M25 303h48m-48 0v-18m0 18l13-12" stroke="#5c8676" stroke-width="1.2" fill="none" opacity=".6"/>'}`,alt,660,332);
+ const frame=(inside,alt,badge,two=false)=>svg(`${inside}<text x="19" y="24" class="spatial-label plate-legend">${badge}</text>${two?'':'<path d="M25 303h48m-48 0v-18m0 18l13-12" stroke="var(--plot-gold)" stroke-width="1.2" fill="none" opacity=".6"/>'}`,alt,660,332);
  const grid=(p,extent=3,z=-.8)=>{
    let out=surface(p,[[-extent,-extent,z],[extent,-extent,z],[extent,extent,z],[-extent,extent,z]],skin.plane,skin.grid,.55);
    for(let j=-extent;j<=extent;j+=.5){out+=stroke(p,[[-extent,j,z],[extent,j,z]],skin.grid,.7,.48);out+=stroke(p,[[j,-extent,z],[j,extent,z]],skin.grid,.7,.48);}
@@ -34,7 +37,7 @@ function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,
    for(let i=0;i<24;i++)for(let j=0;j<24;j++){
       const a=-bound+i*step,b=-bound+j*step, verts=[pt(a,b),pt(a+step,b),pt(a+step,b+step),pt(a,b+step)];
       const z=p(pt(a+step/2,b+step/2))[2], height=h(a+step/2,b+step/2);
-      const light=clamp(43+height*4+(a-b)*1.05,41,70);
+      const light=clamp(29+height*3.2+(a-b)*1.05,25,51);
       cells.push([z,surface(p,verts,`hsl(${165-height*4},42%,${light}%)`,'#a7d0b37e',.96)]);
    }
    let a=grid(p,3,-.86)+cells.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');
@@ -62,7 +65,7 @@ function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,
     a+=mark(p,start,5,skin.ink,true);
    }
    const badge=useGradient?t('3D / 梯度与更新（高度已缩放）','3D / GRADIENT & UPDATE · SCALED HEIGHT'):t('3D / 曲面剖切（高度已缩放）','3D / SURFACE SLICE · SCALED HEIGHT');
-   a+=`<text x="22" y="326" class="spatial-label" style="fill:#325c50">${useGradient?t('朱色：上坡 · 金色：更新','CORAL: UPHILL · GOLD: UPDATE'):t('金色：选中的截面 · 朱色：切线','GOLD: SLICE · CORAL: TANGENT')}</text>`;
+   a+=`<text x="22" y="326" class="spatial-label plate-legend">${useGradient?t('朱色：上坡 · 金色：更新','CORAL: UPHILL · GOLD: UPDATE'):t('金色：选中的截面 · 朱色：切线','GOLD: SLICE · CORAL: TANGENT')}</text>`;
    return frame(a,useGradient?t('可旋转的损失曲面、梯度箭头和参数更新','Rotatable loss surface and its gradient and update arrows'):t('可旋转的二元曲面，金色截面与朱色切线','Rotatable two-variable surface with a gold slice and coral tangent'),badge);
  }
  for(const id of ['partial','gradient']){
