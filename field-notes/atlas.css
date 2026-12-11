@@ -30,3 +30,69 @@ body{background:radial-gradient(ellipse at 70% 12%,#1a3547 0%,transparent 46rem)
 .pin.approximate .point{fill:#152d3b;stroke:#e0bf88}
 .map-side{background:#101f2c}.place-index{max-height:300px;overflow:auto;gap:.75rem}.place-index:has(.zone){display:block}.zone{padding:.35rem 0 .65rem}.zone-caption{font:10px var(--mono);color:var(--muted);margin:0 0 .4rem;letter-spacing:.08em}.zone-list{display:flex;flex-wrap:wrap;gap:5px}.place-index button{background:#122736}.place-index button:hover{border-color:var(--jade)}
 @media(max-width:760px){.map-card{grid-template-columns:1fr}.map-side{border-top:1px solid var(--line);border-left:0}.intro{grid-template-columns:1fr;gap:1rem}.atlas-summary dd{font-size:1.9rem}.atlas-summary dt{font-size:9px}.map-index{top:9px;left:10px}.map-scale{font-size:8px;right:8px;bottom:8px}.globe-tools{bottom:23px;left:10px}.place-index{max-height:190px}}
+
+/* Travel journal cover: a translucent chart behind the title, not a second map widget. */
+body {
+  background:
+    radial-gradient(ellipse at 82% 0%, #274a55 0%, transparent 42rem),
+    radial-gradient(ellipse at 8% 35%, #172f37 0%, transparent 37rem),
+    #0b1520;
+}
+.top {border-color:#8fb4bf36}
+.intro {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:clamp(245px,27vw,350px);
+  margin-top:clamp(12px,2.4vw,27px);
+  padding:clamp(26px,4.2vw,55px) clamp(18px,4vw,55px);
+  border:1px solid #8fb4bf45;
+  border-radius:3px;
+  background:linear-gradient(112deg,#0d1b289c,#18354155);
+}
+.intro::before,.intro::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.intro::before {
+  z-index:-2;
+  background:url("./travel-chart.svg") right 42% / auto 131% no-repeat;
+  opacity:.88;
+  mask-image:linear-gradient(90deg,transparent 4%,#000 46%);
+}
+.intro::after {
+  z-index:-1;
+  background:linear-gradient(90deg,#0c1926f2 0%,#0d1d2ac4 24%,#10233465 57%,transparent 86%),
+    linear-gradient(0deg,#0c192697,transparent 46%);
+}
+.intro h1 {color:#f3ecdb;text-wrap:balance}
+.intro .deck {color:#c4d6d8}
+.intro .eyebrow {color:#e7c796}
+.atlas-summary {
+  align-self:end;
+  padding:.78rem 1rem .85rem;
+  background:#0b1c29c9;
+  border:1px solid #8fb4bf4d;
+  border-radius:2px;
+  backdrop-filter:blur(5px);
+}
+.atlas-summary div {border-color:#8fb4bf55}
+.atlas-summary div:first-child {padding-left:0;border-left:0}
+.atlas-summary dd {color:#dfebdd}
+#atlas {margin-top:clamp(20px,3vw,34px);border-top-color:#8fb4bf42}
+.map-card {border-color:#49717b70;background:#0d202da6}
+.map-side {background:linear-gradient(145deg,#172e3bed,#101e2bdb)}
+.map-view.is-globe {background:radial-gradient(ellipse at 50% 43%,#1a384b,#0d1c2a 76%)}
+.map-view.is-globe::before {
+  background:repeating-linear-gradient(0deg,transparent 0 39px,#8cb4c024 39px 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,#8cb4c024 39px 40px);
+  mask-image:radial-gradient(ellipse,transparent 18%,#000 96%);
+}
+@media(max-width:760px) {
+  .intro {gap:1.15rem;min-height:0}
+  .intro::before {background-position:74% 43%;background-size:auto 103%;opacity:.65;mask-image:none}
+  .intro::after {background:linear-gradient(90deg,#0b1725ea,#0f233298 68%,#13293560),linear-gradient(0deg,#0c192679,transparent 52%)}
+  .atlas-summary {justify-self:start;padding:.68rem .8rem}
+}
