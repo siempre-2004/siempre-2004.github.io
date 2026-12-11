@@ -158,6 +158,13 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
     77%{opacity:.27}
   }
 }
+/* Only the star and its name receive input over the decorative sky. */
+#home .song-chart.beichen-layer{z-index:4;pointer-events:none;opacity:1;animation:none}
+#beichen-entry{pointer-events:all;cursor:pointer;outline:none}
+#beichen-entry .beichen-light{opacity:.43;transition:opacity .32s,filter .32s}
+#home #beichen-entry .chart-script{opacity:1}
+#beichen-entry:is(:hover,:focus-visible,:active) .beichen-light{opacity:1;filter:drop-shadow(0 0 2px #ffda87) drop-shadow(0 0 6px #e7ad4d)}
+@media(prefers-reduced-motion:reduce){#beichen-entry .beichen-light{transition:none}}
 </style>
 <style id="work-heading-echoes-backdrop">
 /* The heading spans from the hero rule to its own double rule. */
@@ -229,7 +236,7 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
 .music-portrait .portrait-portal{position:relative}
 .music-portrait .portrait-orbit-track{position:absolute;inset:6% 6% 4%;border:1px solid rgba(144,121,79,.16);border-radius:50%;transform:rotate(-24deg);pointer-events:none}
 [data-theme=dark] .music-portrait .portrait-orbit-track{border-color:rgba(207,189,145,.13)}
-#portrait-valentine{display:grid;place-items:center;position:absolute;z-index:3;top:17%;left:9%;width:44px;height:44px;border-radius:50%;color:#6e624b;text-decoration:none}
+#portrait-valentine{pointer-events:none;display:grid;place-items:center;position:absolute;z-index:3;top:17%;left:9%;width:44px;height:44px;border-radius:50%;color:#6e624b;text-decoration:none}
 #portrait-valentine .wisp{position:relative;width:23px;height:26px;display:block;color:#796133;opacity:.85;filter:drop-shadow(0 0 3px currentColor)}
 #portrait-valentine .wisp::before{content:"";position:absolute;left:8px;top:9px;width:8px;height:8px;border-radius:65% 30% 68% 35%;transform:rotate(-35deg);background:radial-gradient(circle at 40% 38%,#fffbd9,currentColor 70%);box-shadow:0 0 9px currentColor}
 #portrait-valentine .wisp::after{content:"";position:absolute;left:6px;top:19px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:-3px 4px 2px currentColor,12px -12px 1px currentColor,10px -16px 2px currentColor}
@@ -275,14 +282,24 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
       </defs>
       <g transform="translate(315 145) rotate(-19)">
         <g class="sky-lines" fill="none"><ellipse rx="222" ry="88"/><ellipse rx="216" ry="85" stroke-dasharray="1 10"/><ellipse rx="162" ry="62"/><ellipse rx="96" ry="37"/></g>
-        <circle r="5" fill="url(#gold-orb)"/><circle r="10" class="sky-lines" fill="none"/>
+        
         <circle data-orbit="222 88 48 2.5" cx="-178" cy="53" r="6" fill="url(#jade-orb)"/>
         <circle data-orbit="162 62 33 4.1" cx="-93" cy="-51" r="5" fill="url(#gold-orb)"/>
         <circle data-orbit="96 37 22 0.6" cx="79" cy="21" r="4.5" fill="url(#jade-orb)"/>
       </g>
       <g class="dipper"><path d="m45 82 30-8 29 8 27 18 24-6 13 15-25 15-12-24" fill="none"/>
       <circle cx="45" cy="82" r="2.8"/><circle cx="75" cy="74" r="2"/><circle cx="104" cy="82" r="2.3"/><circle cx="131" cy="100" r="2.7"/><circle cx="155" cy="94" r="2"/><circle cx="168" cy="109" r="2"/><circle cx="143" cy="124" r="2.4"/></g>
-      <g class="chart-script" lang="zh-CN"><text x="54" y="65">北斗</text><text x="328" y="148">北辰</text></g>
+      <g class="chart-script" lang="zh-CN"><text x="54" y="65">北斗</text></g>
+    </svg>
+    <svg class="song-chart beichen-layer" viewBox="0 0 560 300" aria-label="星图">
+      <a id="beichen-entry" href="https://qg9aomimvjwy.site.creght.cn/?lang=zh" aria-label="北辰 · 打开星星的回信">
+        <rect x="296" y="125" width="67" height="40" rx="18" fill="transparent"/>
+        <g class="beichen-light" aria-hidden="true">
+          <circle cx="315" cy="145" r="10" fill="none" stroke="currentColor" stroke-width=".65"/>
+          <circle cx="315" cy="145" r="5" fill="url(#gold-orb)"/>
+          <text class="chart-script" x="328" y="148">北辰</text>
+        </g>
+      </a>
     </svg>
     <div class="page-rails" aria-hidden="true"><span class="song-cloud"></span>
   <svg class="rail-rider prince" viewBox="0 0 48 64" focusable="false"><g stroke="#624b38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -361,7 +378,7 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
         <div class="scene-controls"><button class="play-button" id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="play">进入这个世界</span></button><button class="mesh-toggle" id="mesh-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▧</span><span data-i18n="wireframe">线框模式</span></button><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button></div>
         <figcaption id="scene-caption"><span id="scene-hint" data-i18n="sceneHint">移动鼠标，看看地形如何回应你。</span><span class="coordinates" aria-hidden="true" id="coordinates">x 0.00 · y 0.00</span></figcaption>
         <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
-      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="talk-label">打开当代 AI 知识整理 ↗</span></a><span class="portrait-orbit-track" aria-hidden="true"></span><a href="./starlit-note/" id="portrait-valentine" aria-label="拆开星星的回信"><span class="wisp" aria-hidden="true"></span></a></div><figcaption lang="en">Drum &amp; Piano</figcaption></figure></div>
+      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="talk-label">打开当代 AI 知识整理 ↗</span></a><span class="portrait-orbit-track" aria-hidden="true"></span><span id="portrait-valentine" aria-hidden="true"><span class="wisp" aria-hidden="true"></span></span></div><figcaption lang="en">Drum &amp; Piano</figcaption></figure></div>
       <details class="music-band music-keys"><summary><svg aria-hidden="true" focusable="false" class="score-rule score-piano" height="34" width="100%"><g class="score-lines"><line x1="0" x2="100%" y1="10" y2="10"/><line x1="0" x2="100%" y1="13.5" y2="13.5"/><line x1="0" x2="100%" y1="17" y2="17"/><line x1="0" x2="100%" y1="20.5" y2="20.5"/><line x1="0" x2="100%" y1="24" y2="24"/></g><svg class="score-phrase" x="4%" y="0" width="40" height="34" style="--beat:-8s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 5 22.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 22.25v-12l17 -3.5v12" fill="none"/><path d="M8 10.25l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="16%" y="0" width="40" height="34" style="--beat:-7.08s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="28%" y="0" width="40" height="34" style="--beat:-6.16s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 22 15.25)"/><path d="M7.8 18.75v-12l17 -3.5v12" fill="none"/><path d="M8 6.75l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="40%" y="0" width="40" height="34" style="--beat:-5.24s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 5 15.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 15.25v-12l17 3.5v12" fill="none"/><path d="M8 3.25l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="52%" y="0" width="40" height="34" style="--beat:-4.32s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 5 20.5)"/><ellipse cx="22" cy="17" rx="3.2" ry="2" transform="rotate(-19 22 17)"/><path d="M7.8 20.5v-12l17 -3.5v12" fill="none"/><path d="M8 8.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="64%" y="0" width="40" height="34" style="--beat:-3.3999999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="76%" y="0" width="40" height="34" style="--beat:-2.4799999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="13.5" rx="3.2" ry="2" transform="rotate(-19 5 13.5)"/><ellipse cx="22" cy="10" rx="3.2" ry="2" transform="rotate(-19 22 10)"/><path d="M7.8 13.5v-12l17 -3.5v12" fill="none"/><path d="M8 1.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="88%" y="0" width="40" height="34" style="--beat:-1.5599999999999996s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 22 22.25)"/><path d="M7.8 18.75v-12l17 3.5v12" fill="none"/><path d="M8 6.75l17 3.5" stroke-width="2.6"/></g></svg></svg><span class="track-name"><span aria-hidden="true">♪</span> 晴天 · Jay Chou</span></summary><div class="music-performance" data-player="https://www.youtube-nocookie.com/embed/kEyKwTciQ-8"><a href="https://www.youtube.com/watch?v=kEyKwTciQ-8" target="_blank" rel="noopener">Yudan730 · Piano cover ↗</a></div></details><div class="work-bottom"><a href="./study-room/" data-i18n="moreExperiments" style="color:inherit">更多小实验、新想法，以及正在进行的探索。</a><a href="https://qg87xcqxnlaq.site.creght.cn/#home" target="_blank" rel="noopener noreferrer"><span data-i18n="allCode">希望做论文和英语一样自然</span> ↗</a></div>
     </section>
 
@@ -417,24 +434,14 @@ for(const band of document.querySelectorAll('.music-band')){
 }
 </script><script src="./sport-break.js?v=invitation-1" defer></script><script>
 (()=>{
- const main=document.getElementById('portrait-talk'),moonLink=document.getElementById('portrait-valentine'),label=main.querySelector('.talk-label');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const main=document.getElementById('portrait-talk'),starLink=document.getElementById('beichen-entry'),label=main.querySelector('.talk-label');
  function sync(){
   const en=document.documentElement.lang.startsWith('en'),lang=en?'en':'zh';
   label.textContent=en?'Open the AI Math Lab ↗':'打开当代 AI 知识整理 ↗';
   main.href='./ai-notes/?lang='+lang;
-  moonLink.href='./starlit-note/?lang='+lang;
-  moonLink.setAttribute('aria-label',en?'Open the starlit note':'拆开星星的回信');
-  moonLink.title=moonLink.getAttribute('aria-label');
+  starLink.setAttribute('href','https://qg9aomimvjwy.site.creght.cn/?lang='+lang);
+  starLink.setAttribute('aria-label',en?'Polaris · Open A Note from the Stars':'北辰 · 打开星星的回信');
  }
- moonLink.addEventListener('click',e=>{
-  if(reduced.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||document.querySelector('#ambient')?.dataset.motion==='paused')return;
-  e.preventDefault();
-  if(moonLink.classList.contains('is-opening'))return;
-  moonLink.classList.add('is-opening');
-  setTimeout(()=>location.assign(moonLink.href),235);
- });
- window.addEventListener('pageshow',()=>moonLink.classList.remove('is-opening'));
  window.addEventListener('portfolio-language',sync);sync();
 })();
 </script>
