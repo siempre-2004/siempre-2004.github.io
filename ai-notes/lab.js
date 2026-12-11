@@ -169,6 +169,7 @@ function draw(){
  const spatial=current.spatial&&!values.flat;
  $('canvas').dataset.spatial=spatial?'yes':'no';
  $('drag-hint').hidden=!spatial;
+ window.lessonDynamics?.frame(stageIndex,stageProgress);
 }
 function stop(clear=false){
  cancelAnimationFrame(animFrame);animFrame=0;auto=false;
@@ -256,11 +257,15 @@ function selectLab(moveFocus=false){
  ).join('');
  current.controls.forEach(c=>document.getElementById('control-'+c.id).addEventListener('input',e=>{stop(true);paintPlayer();step(c.id,e.target.value);}));
  draw();renderLesson();
+ window.lessonDynamics?.chapter({
+   id:current.id,note:lessonNotes[current.id],plan:motionPlan[current.id],controls:current.controls,
+   play:()=>seek(0,true),pause:()=>{if(auto)stop();},seek:i=>seek(i)
+ });
  if(moveFocus){$('chapter-title').tabIndex=-1;$('chapter-title').focus();}
 }
 document.title=t('当代 AI 知识整理 · 把微积分画出来','AI Math Lab · Calculus, drawn out');
 $('title').textContent=t('看得见的数学与 AI','Math & AI, Made Visible');
-$('intro').textContent=t('先看计算过程怎么发生，再拖动曲面、参数和相机自己试。','Watch the concept unfold, then move the surface, parameters or cameras yourself.');
+$('intro').textContent=t('看推导一步步展开，再调参数，试试结果怎么变。','Watch an example unfold, then turn the surface or adjust a parameter to see what changes.');
 $('concept-eyebrow').textContent=t('知识点动画','CONCEPT DEMO');
 $('animate').textContent=t('播放演示','Play demo');
 $('concept-player').setAttribute('aria-label',t('知识点演示','Concept demonstration'));

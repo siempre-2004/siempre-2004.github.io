@@ -1,0 +1,49 @@
+.concept-steps button { position: relative; overflow: hidden; }
+.concept-steps button[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #8c6339;
+  transform-origin: left;
+  transform: scaleX(var(--lesson-progress,0));
+}
+.worked-head, .worked-actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.worked-head { justify-content: space-between; margin-bottom: .6rem; }
+.worked-head h3 { margin: 0; }
+.worked-actions button {
+  font-size: .77rem; padding: .28rem .58rem; border: 1px solid var(--line);
+  border-radius: 3px; color: var(--accent); background: var(--panel);
+}
+.worked-actions button:hover { border-color: var(--accent); }
+.steps.worked-steps { gap: 0; }
+.steps.worked-steps li {
+  grid-template-columns: 2.1rem minmax(0,1fr); gap: .2rem; padding: .45rem .55rem;
+  border-inline-start: 2px solid transparent;
+}
+.steps.worked-steps .is-current {
+  border-inline-start-color: #956b3e;
+  background: linear-gradient(100deg, #b88c4b15, transparent 75%);
+}
+.steps.worked-steps h4 { margin: 0; }
+.worked-step-button {
+  min-height: 30px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  text-align: start; border: 0; background: none; color: var(--ink); padding: .09rem 0; font-weight: 600;
+}
+.worked-step-button::after {
+  content: ''; width: .43rem; height: .43rem; margin: 0 .23rem;
+  border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg); flex: none;
+}
+.worked-step-button[aria-expanded=true]::after { transform: rotate(225deg); }
+.steps.worked-steps .worked-index { line-height: 30px; padding: 0; }
+.worked-body { padding-bottom: .38rem; }
+.steps .worked-body code { color: #704c2e; }
+@media (prefers-reduced-motion: no-preference) {
+  .worked-body:not([hidden]) { animation: worked-ink-in .28s ease-out; }
+  @keyframes worked-ink-in { from { opacity: .45; transform: translateY(3px); } }
+}
+@media print {
+  .worked-body[hidden] { display: block; }
+  .worked-head .worked-actions, .worked-step-button::after { display: none; }
+}

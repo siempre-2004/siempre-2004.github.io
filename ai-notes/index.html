@@ -9,25 +9,41 @@
 (()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme='light';}catch{}})();
 </script>
 <link rel="stylesheet" href="./lab.css?v=3">
-<link rel="stylesheet" href="./classroom.css?v=2">
+<link rel="stylesheet" href="./classroom.css?v=3">
 <script defer src="./calculus.js?v=3"></script>
 <script defer src="./spatial.js?v=4"></script>
 <script defer src="./lesson-motion.js?v=1"></script>
-<script defer src="./lab.js?v=5"></script>
+<link rel="stylesheet" href="./lesson-dynamics.css?v=1">
+<script defer src="./lesson-dynamics.js?v=1"></script>
+<script defer src="./lab.js?v=6"></script>
+<script defer src="./solar-clock.js?v=1"></script>
 
 </head>
 <body>
 <header class="top wrap"><a href="../#portrait-talk" id="back">← 返回作品集</a><span>ZH / WORKBENCH</span><a id="language" href="?lang=en" lang="en">English</a></header>
 <main class="wrap">
-<section class="intro classroom-intro" aria-labelledby="title">
+<section class="intro classroom-intro" id="solar-instrument" aria-labelledby="title">
 <div class="formula-wall" aria-hidden="true"><span id="watermark-left">∂f / ∂x</span><span id="watermark-right">∇f</span></div>
-<div class="roman-plate"><a href="https://www.metmuseum.org/art/collection/search/348799" aria-label="Piranesi, The Pantheon exterior, The Metropolitan Museum of Art">PIRANESI · PANTHEON ↗</a></div>
+<div class="roman-plate" aria-hidden="true"></div>
 <div class="intro-copy">
 <p class="stamp hero-label">ZH / MATHEMATICAL NOTES</p>
 <h1 id="title">看得见的数学与 AI</h1>
 <p id="intro">看概念一步步发生，再自己动手试。</p>
 <div class="intro-links"><a id="start-partial" href="#partial">进入偏导实验 ↘</a><a id="start-basic" href="#derivative">从导数读起 ↓</a></div>
+<a class="etching-credit" href="https://www.metmuseum.org/art/collection/search/348799" aria-label="Piranesi, The Pantheon exterior, The Metropolitan Museum of Art">G. B. PIRANESI ↗</a>
 </div>
+<figure class="solar-study">
+<div class="solar-view" role="img" aria-label="万神庙穹顶剖面，阳光穿过天窗，在地面投下移动的椭圆光斑。">
+<object id="pantheon-section" data="./pantheon.svg?v=1" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+</div>
+<figcaption class="solar-console">
+<div class="solar-legend"><label id="sun-label" for="sun-time">万神庙 · 模拟日照</label><span class="solar-hours" id="sun-clock" aria-hidden="true">09:30</span></div>
+<div class="solar-transport">
+<div class="solar-scale"><input type="range" id="sun-time" min="480" max="960" step="1" value="570" aria-valuetext="09:30"><div class="hour-marks" aria-hidden="true"><span>VIII</span><span>XII</span><span>XVI</span></div></div>
+<button id="sun-play" type="button" aria-label="暂停日照演示" title="暂停日照演示" disabled><span aria-hidden="true"></span></button>
+</div>
+</figcaption>
+</figure>
 </section>
 <nav class="tracks" id="tracks" aria-label="学科路线"></nav>
 <div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title">
