@@ -162,6 +162,14 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 }
 </style>
 <style id="work-heading-echoes-backdrop">
+/* The heading spans from the hero rule to its own double rule. */
+#home #work{padding-top:0}
+#home .work-heading{padding-top:97px;overflow:clip}
+#home .work-heading::before,#home .work-heading .eos-room-light{
+  inset-block:0;height:auto;right:0;width:95%;
+}
+@media(max-width:760px){#home .work-heading{padding-top:61px}}
+
 /* Same room as the case study, graded against the portfolio surface. */
 #home .work-heading::before{
   --eos-pane:rgba(246,222,177,.58);
@@ -181,7 +189,7 @@ html[data-theme=dark] #home .work-heading::before{
 
 /* The lighting plate shares the original photograph's frame and crop. */
 #home .work-heading .eos-room-light{
-  position:absolute;z-index:-1;right:0;bottom:-2rem;width:95%;height:clamp(220px,28vw,400px);
+  position:absolute;z-index:-1;
   overflow:hidden;pointer-events:none;opacity:.66;
   -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
   mask-image:radial-gradient(ellipse 49% 48% at 50% 50%,#000 14%,#000b 58%,transparent 100%);
@@ -196,7 +204,6 @@ html[data-theme=dark] #home .work-heading .eos-room-light{opacity:.62}
 #home .eos-lamp-left{opacity:.41}
 #home .eos-lamp-right{opacity:.44}
 #home .eos-lamp-brass{opacity:.30}
-@media(max-width:720px){#home .work-heading .eos-room-light{bottom:-.5rem}}
 @media(prefers-reduced-motion:no-preference){
   #home .eos-lamp-left{animation:eos-bulb-breathe 7.6s ease-in-out -2.2s infinite}
   #home .eos-lamp-right{animation:eos-bulb-breathe 10.4s ease-in-out -6.1s infinite}
