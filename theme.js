@@ -2,8 +2,10 @@
 // Apply the saved theme before the stylesheet paints, including on project pages.
 (() => {
   const root = document.documentElement;
-  let theme = 'light';
-  try { if (localStorage.getItem('zh-portfolio-theme') === 'dark') theme = 'dark'; } catch {}
+  const defaultTheme = 'dark';
+  const normalizeTheme = value => value === 'light' || value === 'dark' ? value : defaultTheme;
+  let theme = defaultTheme;
+  try { theme = normalizeTheme(localStorage.getItem('zh-portfolio-theme')); } catch {}
   function updateControls() {
     const dark = theme === 'dark', zh = root.lang.startsWith('zh');
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
@@ -31,7 +33,7 @@
   window.addEventListener('portfolio-language', updateControls);
   window.addEventListener('storage', event => {
     if (event.key !== 'zh-portfolio-theme' && event.key !== null) return;
-    theme = event.newValue === 'dark' ? 'dark' : 'light';
+    theme = normalizeTheme(event.newValue);
     apply();
   });
   apply();
