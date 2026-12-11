@@ -65,19 +65,17 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #playground .music-portrait figcaption{margin:.45rem 0 0;color:var(--muted);font:italic clamp(.9rem,1.2vw,1.12rem)/1.4 var(--serif);letter-spacing:.035em}
 @media(min-width:641px){#work #playground{grid-template-columns:minmax(0,2fr) minmax(0,.85fr)}}
 @media(max-width:640px){#playground .music-portrait{width:clamp(120px,34vw,185px);justify-self:center}}
-#playground .study-scan{opacity:.83;overflow:hidden}
-[data-theme=dark] #playground .study-scan{opacity:.69}
+#playground .study-scan{opacity:.78;overflow:hidden}
 #playground .study-scan img{opacity:1;filter:saturate(.55)}
-#playground .bust-stone{transform:translateX(-.55%) scale(.99)}
-#playground .bust-wire{position:absolute;inset:0;mask-image:linear-gradient(97deg,transparent 44%,#0001 48%,#0006 54%,#000c 60%,black 68%)}
-#playground .study-scan::after{background-image:linear-gradient(96deg,transparent 40%,rgba(207,218,201,.13) 48%,rgba(222,227,210,.32) 50%,rgba(207,218,201,.13) 52%,transparent 60%)}
+#playground .bust-wire{position:absolute;inset:0;mask-image:linear-gradient(108deg,transparent 22%,#0006 32%,black 42% 56%,#0006 68%,transparent 78%);mask-size:250% 100%;mask-position:50% center;mask-repeat:no-repeat}
+#playground .study-scan::after{background:linear-gradient(108deg,transparent 35%,rgba(174,222,205,.05) 46%,rgba(201,235,218,.23) 50%,transparent 57%) 50% center / 250% 100% no-repeat;opacity:.8}
 @media(prefers-reduced-motion:no-preference){
- #playground .study-scan::after{animation:bust-glimmer 16s ease-in-out infinite}
- @keyframes bust-glimmer{
-  0%,70%{opacity:0;background-position:left center}
-  80%,88%{opacity:.24}
-  97%,100%{opacity:0;background-position:right center}
- }
+ #playground .study-scan{animation:portrait-breathe 9s ease-in-out infinite alternate}
+ #playground .bust-wire{animation:mesh-pass 10s ease-in-out -3s infinite alternate}
+ #playground .study-scan::after{animation:portrait-light 10s ease-in-out -3s infinite alternate}
+ @keyframes portrait-breathe{from{opacity:.48}to{opacity:.92}}
+ @keyframes mesh-pass{from{mask-position:98% center}to{mask-position:2% center}}
+ @keyframes portrait-light{from{background-position:98% center}to{background-position:2% center}}
 }
 </style><style>
 #sport-panel{display:grid}#sport-panel[hidden]{display:none}#sport-break .sport-invite{display:flex;align-items:baseline;gap:1.25rem}#sport-question{font:normal clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif);margin:0}#sport-break #sport-yes{color:var(--ink);border-bottom-color:var(--line)}#sport-panel:not([hidden]){margin-top:1rem}#sport-break{width:var(--folio-width,87%);max-width:1020px;margin:0 auto;padding-block:1.2rem}#sport-panel{grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
@@ -232,13 +230,19 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
 .music-portrait .portrait-orbit-track{position:absolute;inset:6% 6% 4%;border:1px solid rgba(144,121,79,.16);border-radius:50%;transform:rotate(-24deg);pointer-events:none}
 [data-theme=dark] .music-portrait .portrait-orbit-track{border-color:rgba(207,189,145,.13)}
 #portrait-valentine{display:grid;place-items:center;position:absolute;z-index:3;top:17%;left:9%;width:44px;height:44px;border-radius:50%;color:#6e624b;text-decoration:none}
-#portrait-valentine svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;opacity:.64;transform:rotate(-14deg);transition:transform .24s,opacity .24s}
-[data-theme=dark] #portrait-valentine{color:#b3a484}
-#portrait-valentine:is(:hover,:focus-visible) svg{opacity:1;transform:rotate(-8deg) scale(1.12)}
+#portrait-valentine .wisp{position:relative;width:23px;height:26px;display:block;color:#796133;opacity:.85;filter:drop-shadow(0 0 3px currentColor)}
+#portrait-valentine .wisp::before{content:"";position:absolute;left:8px;top:9px;width:8px;height:8px;border-radius:65% 30% 68% 35%;transform:rotate(-35deg);background:radial-gradient(circle at 40% 38%,#fffbd9,currentColor 70%);box-shadow:0 0 9px currentColor}
+#portrait-valentine .wisp::after{content:"";position:absolute;left:6px;top:19px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:-3px 4px 2px currentColor,12px -12px 1px currentColor,10px -16px 2px currentColor}
+[data-theme=dark] #portrait-valentine .wisp{color:#e3c990}
 #portrait-valentine:focus-visible{outline:1px solid currentColor;outline-offset:-4px}
-#portrait-valentine.is-opening svg{opacity:1;transform:scale(1.5)}
-@media(max-width:640px){#portrait-valentine{left:-4%;top:12%}#portrait-valentine svg{width:14px;height:14px}}
-@media(prefers-reduced-motion:reduce){#portrait-valentine svg{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ #portrait-valentine .wisp{animation:wisp-hover 7s ease-in-out -2s infinite alternate}
+ @keyframes wisp-hover{0%{transform:translate(-3px,4px) rotate(-9deg);opacity:.36}60%{opacity:.96}100%{transform:translate(3px,-5px) rotate(8deg);opacity:.68}}
+ #playground:has(#motion-toggle[aria-pressed="true"]) :is(.study-scan,.bust-wire,.wisp){animation-play-state:paused}
+ #playground:has(#motion-toggle[aria-pressed="true"]) .study-scan::after{animation-play-state:paused}
+ #portrait-valentine:is(:hover,:focus-visible,.is-opening) .wisp{animation:none;opacity:1}
+}
+@media(max-width:640px){#portrait-valentine{left:-4%;top:12%}}
 </style>
 <style>
 .portrait-atlas{display:block;text-decoration:none}
@@ -357,7 +361,7 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
         <div class="scene-controls"><button class="play-button" id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="play">进入这个世界</span></button><button class="mesh-toggle" id="mesh-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▧</span><span data-i18n="wireframe">线框模式</span></button><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button></div>
         <figcaption id="scene-caption"><span id="scene-hint" data-i18n="sceneHint">移动鼠标，看看地形如何回应你。</span><span class="coordinates" aria-hidden="true" id="coordinates">x 0.00 · y 0.00</span></figcaption>
         <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
-      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="talk-label">打开当代 AI 知识整理 ↗</span></a><span class="portrait-orbit-track" aria-hidden="true"></span><a href="./starlit-note/" id="portrait-valentine" aria-label="拆开星星的回信"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.7 8.7 0 0 1 10.8 3.5a8.7 8.7 0 1 0 9.7 9.7Z"/></svg></a></div><figcaption lang="en">Drum &amp; Piano</figcaption></figure></div>
+      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="eager" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span><span class="talk-label">打开当代 AI 知识整理 ↗</span></a><span class="portrait-orbit-track" aria-hidden="true"></span><a href="./starlit-note/" id="portrait-valentine" aria-label="拆开星星的回信"><span class="wisp" aria-hidden="true"></span></a></div><figcaption lang="en">Drum &amp; Piano</figcaption></figure></div>
       <details class="music-band music-keys"><summary><svg aria-hidden="true" focusable="false" class="score-rule score-piano" height="34" width="100%"><g class="score-lines"><line x1="0" x2="100%" y1="10" y2="10"/><line x1="0" x2="100%" y1="13.5" y2="13.5"/><line x1="0" x2="100%" y1="17" y2="17"/><line x1="0" x2="100%" y1="20.5" y2="20.5"/><line x1="0" x2="100%" y1="24" y2="24"/></g><svg class="score-phrase" x="4%" y="0" width="40" height="34" style="--beat:-8s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 5 22.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 22.25v-12l17 -3.5v12" fill="none"/><path d="M8 10.25l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="16%" y="0" width="40" height="34" style="--beat:-7.08s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="28%" y="0" width="40" height="34" style="--beat:-6.16s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 22 15.25)"/><path d="M7.8 18.75v-12l17 -3.5v12" fill="none"/><path d="M8 6.75l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="40%" y="0" width="40" height="34" style="--beat:-5.24s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 5 15.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 15.25v-12l17 3.5v12" fill="none"/><path d="M8 3.25l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="52%" y="0" width="40" height="34" style="--beat:-4.32s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 5 20.5)"/><ellipse cx="22" cy="17" rx="3.2" ry="2" transform="rotate(-19 22 17)"/><path d="M7.8 20.5v-12l17 -3.5v12" fill="none"/><path d="M8 8.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="64%" y="0" width="40" height="34" style="--beat:-3.3999999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="76%" y="0" width="40" height="34" style="--beat:-2.4799999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="13.5" rx="3.2" ry="2" transform="rotate(-19 5 13.5)"/><ellipse cx="22" cy="10" rx="3.2" ry="2" transform="rotate(-19 22 10)"/><path d="M7.8 13.5v-12l17 -3.5v12" fill="none"/><path d="M8 1.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="88%" y="0" width="40" height="34" style="--beat:-1.5599999999999996s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 22 22.25)"/><path d="M7.8 18.75v-12l17 3.5v12" fill="none"/><path d="M8 6.75l17 3.5" stroke-width="2.6"/></g></svg></svg><span class="track-name"><span aria-hidden="true">♪</span> 晴天 · Jay Chou</span></summary><div class="music-performance" data-player="https://www.youtube-nocookie.com/embed/kEyKwTciQ-8"><a href="https://www.youtube.com/watch?v=kEyKwTciQ-8" target="_blank" rel="noopener">Yudan730 · Piano cover ↗</a></div></details><div class="work-bottom"><a href="./study-room/" data-i18n="moreExperiments" style="color:inherit">更多小实验、新想法，以及正在进行的探索。</a><a href="https://qg87xcqxnlaq.site.creght.cn/#home" target="_blank" rel="noopener noreferrer"><span data-i18n="allCode">希望做论文和英语一样自然</span> ↗</a></div>
     </section>
 
