@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12241f">
+<meta name="description" content="胡哲瀚的私人地理课。沿地图看去过的地方，也记下从小到大喜欢做的事。">
+<title>走过的地方 · 胡哲瀚</title>
+<link rel="stylesheet" href="./atlas.css?v=1">
+<script defer src="./land.js?v=1"></script><script defer src="./atlas.js?v=1"></script>
+</head>
+<body id="top">
+<header class="top shell">
+<a class="back" id="back" href="../#about" data-t="back">← 返回作品集</a>
+<span class="mast">ZH / FIELD NOTES</span><button type="button" id="language" lang="en">English</button>
+</header>
+<main class="shell">
+<section class="intro" aria-labelledby="title">
+<div>
+<p class="eyebrow"><span class="inkdot"></span> <span data-t="issue">个人手记 · 卷一</span></p>
+<h1 id="title" data-t="title">走过的地方</h1>
+<p class="deck" data-t="deck">我是哲瀚。除了做游戏，我也喜欢到处走走。去过的地方想慢慢记下来，从小玩过的乐器和运动也一起留在这里。</p>
+<a class="jump" href="#atlas" data-t="jump">打开足迹地图 ↓</a>
+</div>
+<figure class="postcard"><img src="../assets/portrait.jpg" width="600" height="780" alt="胡哲瀚" fetchpriority="high"><figcaption><span>01 / FIELD NOTES</span><span data-t="signed">胡哲瀚</span></figcaption></figure>
+</section>
+<section class="folio" id="atlas" aria-labelledby="map-title">
+<header class="section-head">
+<div><p class="eyebrow">01 / THE ATLAS</p><h2 id="map-title" data-t="mapTitle">我的足迹地图</h2></div>
+<div class="segmented" role="group" id="regions" aria-label="地图范围"><button type="button" id="chinaBtn" aria-pressed="true" data-t="china">中国</button><button type="button" id="worldBtn" aria-pressed="false" data-t="world">世界</button></div>
+</header>
+<div class="map-card">
+<div class="map-view">
+<div class="map-index"><span id="figureNumber">图一</span><span id="mapMode">中国足迹</span></div>
+<svg id="map" viewBox="0 0 840 430" role="img" aria-label="足迹地图"></svg>
+<p class="map-scale" data-t="schematic">示意地图 · 不显示行政界线</p>
+</div>
+<aside class="map-side">
+<div id="selection" aria-live="polite"></div>
+<p class="legend" id="legend"></p>
+<details id="placeIndex"><summary id="indexTitle" data-t="list">按地点查看</summary><div class="place-index" id="places"></div></details>
+</aside>
+</div>
+<p class="caption"><span id="mapNote"></span> <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/" target="_blank" rel="noopener">Natural Earth ↗</a></p>
+<details class="draft" id="draft">
+<summary data-t="pin">在地图上记一个新地点</summary>
+<p data-t="pinHelp">点地图取坐标，也可以手填。这里写的点只存这个浏览器，不会自动公开。要把新地点加到公开地图，可先导出记录。</p>
+<form id="pinForm">
+<label><span data-t="place">地点名称</span><input name="place" maxlength="60" required></label>
+<label><span data-t="lon">经度</span><input name="lon" type="number" max="180" min="-180" step="any" inputmode="decimal" required></label>
+<label><span data-t="lat">纬度</span><input name="lat" type="number" max="90" min="-90" step="any" inputmode="decimal" required></label>
+<div class="form-actions"><button type="submit" data-t="add">保存到本机</button><button type="button" id="exportPins" data-t="export">导出记录</button></div>
+</form>
+<p class="draft-status" id="pinStatus" aria-live="polite"></p><ul id="pinList"></ul>
+</details>
+</section>
+<section class="folio hobbies" id="interests" aria-labelledby="hobby-title">
+<header class="section-head"><div><p class="eyebrow">02 / OFF THE MAP</p><h2 id="hobby-title" data-t="hobbyTitle">地图之外</h2></div><p class="aside-copy" data-t="hobbyLead">有些事从小就学过，有些是后来陆续试的。喜欢的东西不少，也不打算只挑一样。</p></header>
+<article class="interest"><span class="folio-no">01</span><h3 data-t="music">琴键、鼓点和葫芦丝</h3><p data-t="musicText">学过钢琴、架子鼓和葫芦丝。现在也会给自己参与制作的游戏写音乐。</p></article>
+<article class="interest"><span class="folio-no">02</span><h3 data-t="sport">球场、冰面和岩壁</h3><p data-t="sportText">打过羽毛球，学过跆拳道、滑冰和游泳，也喜欢攀岩。</p></article>
+<article class="interest"><span class="folio-no">03</span><h3 data-t="games">把好奇心做成游戏</h3><p data-t="gamesText">在瑞典维斯比学游戏设计和编程。喜欢做出一个能走进去的世界，再看别人会先注意到什么。</p></article>
+</section>
+</main>
+<footer class="shell foot"><span>ZH / FIELD NOTES</span><a href="#top" id="toplink" data-t="top">回到顶部 ↑</a></footer>
+</body>
+</html>

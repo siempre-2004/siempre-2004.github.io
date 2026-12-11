@@ -240,6 +240,14 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
 @media(max-width:640px){#portrait-valentine{left:-4%;top:12%}#portrait-valentine svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){#portrait-valentine svg{transition:none}}
 </style>
+<style>
+.portrait-atlas{display:block;text-decoration:none}
+.portrait-atlas .portrait-frame{transition:transform .23s ease}
+.portrait-atlas:is(:focus-visible,:hover) .portrait-frame{transform:rotate(-2deg)}
+.portrait-atlas:focus-visible{outline:1px solid currentColor;outline-offset:7px}
+@media(prefers-reduced-motion:reduce){.portrait-atlas .portrait-frame{transition:none}}
+</style>
+<script defer src="./field-notes/portrait-link.js?v=1"></script>
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -360,7 +368,7 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
       <div class="sport-bar"><button class="sport-action">开始</button><span class="sport-steer" hidden><button data-lane="-1" aria-label="向左换道">←</button><button data-lane="1" aria-label="向右换道">→</button></span><output aria-live="polite"></output></div></div></div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-layout">
-      <div class="about-visual"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">你好，我是哲瀚。↗</span><div class="orbit-label" aria-hidden="true" data-i18n="orbit">设计 ↔ 代码 ↔ 游戏</div></div>
+      <div class="about-visual"><a id="portrait-atlas" class="portrait-atlas" href="./field-notes/?lang=zh" aria-label="打开哲瀚的个人手记与足迹地图"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">你好，我是哲瀚。↗</span></a><div class="orbit-label" aria-hidden="true" data-i18n="orbit">设计 ↔ 代码 ↔ 游戏</div></div>
       <div class="about-copy"><div class="eyebrow" data-i18n="aboutEyebrow">02 — 像素背后的人</div><h2 id="about-title" data-i18n="aboutTitle">关于我</h2><p data-i18n="aboutOne">我毕业于乌普萨拉大学游戏设计与编程专业。做解谜关卡时，我最关心的是玩家进门后先看见什么。做《Echoes of Silence》时，我们把一封信从地上移到灯下，让玩家顺着信里的提示去找抽屉。</p><p data-i18n="aboutTwo">在团队里，我写过谜题逻辑，也把自制钓竿接进 Unity，做成了能玩的街机。自己做项目时，我用 C++ 写过狼羊模拟，把动物的寻路路线画在地图上，方便调试。现在想找关卡设计或玩法开发的工作，也希望有机会做技术原型。</p><p class="music-note" data-i18n="aboutMusic">我也打鼓、弹钢琴，给自己参与的游戏写过配乐。</p><div class="skill-rows"><div><span data-i18n="skillBuild">常用工具</span><p>C++ · C# · Python<br>Unity · Unreal Engine · raylib</p></div><div><span data-i18n="skillExplore">关注方向</span><p data-i18n="skillTopics">关卡设计 · 玩法开发<br>游戏 AI · 图形原型</p></div></div><a class="text-link archive-link" href="https://zhehanhu.creght.site/" target="_blank" rel="noopener noreferrer"><span data-i18n="archiveLink">原作品集网站</span> ↗</a><a class="text-link" href="https://www.linkedin.com/in/zhehan-h-4b0a01293/" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedin">在 LinkedIn 联系我</span> ↗</a></div>
     </div></section>
 
