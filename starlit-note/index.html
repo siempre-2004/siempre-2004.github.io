@@ -1,64 +1,54 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="星星的回信，一个无声的节奏小游戏。">
+<meta name="description" content="星星的回信。或许我只是还没遇到我喜欢的那个人。">
 <title>星星的回信 · 胡哲瀚</title>
 <script>
-(()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='dark'?'dark':'light';}catch{}})();
+(()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='light'?'light':'dark';}catch{}})();
 </script>
 <style>
-:root{color-scheme:light;--page:#f4efe6;--edge:#e9d9c9;--text:#292e28;--muted:#655751;--rose:#8f434b;--line:#a7847360;--card:#fbf5e9;--gold:#996b47;--mono:"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Songti SC",SimSun,serif;--sans:system-ui,sans-serif}
-[data-theme=dark]{color-scheme:dark;--page:#191c1b;--edge:#302522;--text:#f3e8d8;--muted:#d5c0b5;--rose:#f1a7a8;--line:#ca9d8370;--card:#262521;--gold:#dfaf80}
-*{box-sizing:border-box}body{font:16px/1.6 var(--sans);margin:0;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 50% 32%,var(--edge),transparent 65%),var(--page);display:flex;flex-direction:column}a{color:inherit;text-underline-offset:.22em}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:5px}[hidden]{display:none!important}.wrap{width:min(100% - 34px,860px);margin-inline:auto}.top{display:flex;justify-content:space-between;gap:16px;font:12px var(--mono);letter-spacing:.03em;border-bottom:1px solid var(--line);padding-block:20px}.top a{color:var(--muted)}
-main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.kicker{font:11px var(--mono);letter-spacing:.19em;color:var(--rose);margin:0}.intro h1{font:400 clamp(2.5rem,7.5vw,5rem)/1.05 var(--serif);letter-spacing:-.03em;margin:.28em 0 .2em}.intro p:last-child{margin:.4em auto;color:var(--muted);max-width:45ch}.play{max-width:425px;margin:0 auto;position:relative}.dial{display:block;width:min(100%,330px);margin:4px auto -5px;overflow:visible}.track{fill:none;stroke:var(--line);stroke-width:1}.ticks{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:1 9}.gate{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;opacity:.8}.star{fill:var(--gold);opacity:.6}.mover{color:var(--rose);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rose) 40%,transparent))}.stage-heart{color:var(--rose);opacity:.65}.play[data-state=complete] .stage-heart{opacity:1}.progress{font:17px var(--mono);letter-spacing:.27em;color:var(--rose);margin:0 0 5px}.status{min-height:3.1em;max-width:28em;margin:.1em auto .25em;color:var(--muted);font-size:.88rem}.action{border:1px solid var(--rose);background:var(--rose);color:var(--page);border-radius:30px;padding:9px 20px;min-height:42px}.action:hover{filter:brightness(1.12)}.quiet{display:block;margin:12px auto 0;background:none;color:var(--muted);border:0;text-decoration:underline;text-underline-offset:.22em;font-size:.78rem;padding:6px}
-.letter{background:var(--card);border:1px solid var(--line);padding:22px 18px;margin:21px auto 0;max-width:390px;box-shadow:0 10px 30px #33271914}.letter h2{font:400 1.32rem var(--serif);margin:0 0 .45em;color:var(--rose)}.letter p{margin:.2em 0;font-family:var(--serif)}.foot{text-align:center;color:var(--muted);font:11px var(--mono);padding-block:15px;border-top:1px solid var(--line)}
+:root{color-scheme:light;--page:#eef2e8;--edge:#dbe8d5;--text:#1e3026;--muted:#4c6053;--accent:#376449;--line:#55786150;--card:#f2f6eb;--gold:#647b42;--mono:"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Songti SC",SimSun,serif;--sans:system-ui,sans-serif}
+[data-theme=dark]{color-scheme:dark;--page:#0d1713;--edge:#182d23;--text:#e9eee0;--muted:#bdcdbe;--accent:#a7d6a9;--line:#a3c8a361;--card:#192920;--gold:#d6d6a4}
+*{box-sizing:border-box}body{font:16px/1.6 var(--sans);margin:0;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 50% 32%,var(--edge),transparent 65%),var(--page);display:flex;flex-direction:column}a{color:inherit;text-underline-offset:.22em}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}[hidden]{display:none!important}.wrap{width:min(100% - 34px,860px);margin-inline:auto}.top{display:flex;justify-content:space-between;gap:16px;font:12px var(--mono);letter-spacing:.03em;border-bottom:1px solid var(--line);padding-block:20px}.top a{color:var(--muted)}
+main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.intro h1{font:400 clamp(2.5rem,7.5vw,5rem)/1.05 var(--serif);letter-spacing:-.03em;margin:.16em 0 .32em}.intro p{margin:0 auto .8em;color:var(--muted);max-width:46ch;font-family:var(--serif);font-size:clamp(1rem,2.15vw,1.28rem);line-height:1.75;letter-spacing:.045em;text-wrap:balance}.play{max-width:425px;margin:0 auto;position:relative}.dial{display:block;width:min(100%,330px);margin:4px auto -5px;overflow:visible}.track{fill:none;stroke:var(--line);stroke-width:1}.ticks{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:1 9}.gate{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:.8}.star{fill:var(--gold);opacity:.6}.mover{color:var(--accent);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 40%,transparent))}.stage-heart{color:var(--accent);opacity:.65}.play[data-state=complete] .stage-heart{opacity:1}.progress{font:17px var(--mono);letter-spacing:.27em;color:var(--accent);margin:0 0 5px}.status{min-height:3.1em;max-width:28em;margin:.1em auto .25em;color:var(--muted);font-size:.88rem}.action{border:1px solid var(--accent);background:var(--accent);color:var(--page);border-radius:30px;padding:9px 20px;min-height:42px}.action:hover{filter:brightness(1.12)}.quiet{display:block;margin:12px auto 0;background:none;color:var(--muted);border:0;text-decoration:underline;text-underline-offset:.22em;font-size:.78rem;padding:6px}
+.letter{background:var(--card);border:1px solid var(--line);padding:22px 18px;margin:21px auto 0;max-width:390px;box-shadow:0 10px 30px #13261b24}.letter h2{font:400 1.32rem var(--serif);margin:0 0 .45em;color:var(--accent)}.letter p{margin:.2em 0;font-family:var(--serif)}.foot{text-align:center;color:var(--muted);font:11px var(--mono);padding-block:15px;border-top:1px solid var(--line)}
 @media(min-width:560px){.status{min-height:2em}}
 @media(prefers-reduced-motion:no-preference){.letter:not([hidden]){animation:letter-open .55s ease both}@keyframes letter-open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 /* LoveCode scene. The star field and heart are decorative layers. */
 body{position:relative;isolation:isolate}
 .top,main,.foot{position:relative;z-index:1}
 .love-sky{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden}
-.love-sky::before,.love-sky::after{content:"";position:absolute;inset:-14%;will-change:transform}
 .love-sky::before{
+  content:"";position:absolute;inset:-13%;will-change:transform;
   background:
-    radial-gradient(ellipse at 27% 29%,rgba(196,101,120,.20),transparent 38%),
-    radial-gradient(ellipse at 73% 58%,rgba(158,115,187,.17),transparent 41%),
-    radial-gradient(ellipse at 40% 74%,rgba(228,149,128,.20),transparent 38%);
-  animation:sky-tide 23s ease-in-out infinite alternate;
-}
-.love-sky::after{
-  inset:-48px;
-  background-image:radial-gradient(circle,rgba(137,72,101,.32) 0 .65px,transparent 1.3px),radial-gradient(circle,rgba(156,86,106,.23) 0 .6px,transparent 1.1px),radial-gradient(circle,rgba(150,104,133,.23) 0 1px,transparent 1.6px);
-  background-size:109px 131px,71px 83px,211px 179px;
-  background-position:19px 13px,42px 51px,47px 72px;
-  animation:sky-stars 28s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 24% 30%,rgba(103,153,108,.25),transparent 42%),
+    radial-gradient(ellipse at 76% 49%,rgba(85,147,134,.16),transparent 46%),
+    radial-gradient(ellipse at 55% 74%,rgba(158,165,110,.17),transparent 40%);
+  animation:sky-tide 31s ease-in-out infinite alternate;
 }
 [data-theme=dark] .love-sky::before{
   background:
-    radial-gradient(ellipse at 27% 29%,rgba(144,58,83,.35),transparent 41%),
-    radial-gradient(ellipse at 75% 53%,rgba(100,69,126,.28),transparent 44%),
-    radial-gradient(ellipse at 44% 76%,rgba(150,83,69,.25),transparent 39%);
+    radial-gradient(ellipse at 27% 40%,rgba(45,106,81,.31),transparent 42%),
+    radial-gradient(ellipse at 74% 47%,rgba(36,94,86,.23),transparent 45%),
+    radial-gradient(ellipse at 52% 78%,rgba(95,115,66,.17),transparent 40%);
 }
-[data-theme=dark] .love-sky::after{
-  background-image:radial-gradient(circle,rgba(255,219,216,.55) 0 .65px,transparent 1.3px),radial-gradient(circle,rgba(250,189,199,.33) 0 .6px,transparent 1.1px),radial-gradient(circle,rgba(255,216,155,.42) 0 1px,transparent 1.6px);
-}
-@keyframes sky-tide{from{transform:translate(-5%,1%) scale(1)}to{transform:translate(7%,-6%) scale(1.15)}}
-@keyframes sky-stars{from{transform:translate(0,15px);opacity:.6}to{transform:translate(-21px,-19px);opacity:.95}}
+.love-motes{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes sky-tide{from{transform:translate(-4%,1%) scale(1)}to{transform:translate(5%,-5%) scale(1.12)}}
 .love-dial{position:relative;width:min(100%,330px);margin:4px auto -5px;isolation:isolate}
 .love-dial .dial{position:relative;width:100%;margin:0;z-index:1}
 .love-heart-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .love-dial[data-heart-rendered] .stage-heart{opacity:0}
-.stage-heart{fill:rgba(209,99,124,.20)}
-@media(prefers-reduced-motion:reduce){.love-sky::before,.love-sky::after{animation:none;will-change:auto}}
+.stage-heart{fill:rgba(111,166,121,.22)}
+@media(prefers-reduced-motion:reduce){.love-sky::before{animation:none;will-change:auto}}
 </style>
 </head>
 <body>
-<div class="love-sky" aria-hidden="true"></div>
+<div class="love-sky" aria-hidden="true"><canvas class="love-motes" id="love-motes"></canvas></div>
 <header class="wrap top"><a id="back" href="../#portrait-talk" data-copy="back">← 回到作品集</a><a href="?lang=en" id="other-lang" lang="en">English</a></header>
 <main class="wrap">
-<div class="intro"><p class="kicker">ZHEHAN HU · PLAYGROUND / 01</p><h1 data-copy="title">星星的回信</h1><p data-copy="intro">爱心经过上方的光弧时，轻轻接住它。接住三颗，就能拆开一封回信。</p></div>
+<div class="intro"><h1 data-copy="title">星星的回信</h1><p data-copy="intro">或许我只是还没遇到我喜欢的那个人。</p></div>
 <section class="play" aria-labelledby="game-title" data-state="ready" id="play">
   <h2 id="game-title" hidden>星星的回信</h2>
   <div class="love-dial">
@@ -72,7 +62,7 @@ body{position:relative;isolation:isolate}
   </svg>
   </div>
   <p class="progress" id="hearts" aria-label="已接住 0 颗爱心，共 3 颗">♡ ♡ ♡</p>
-  <p class="status" id="status" role="status">不用赶时间。错过了，爱心还会回来。</p>
+  <p class="status" id="status" role="status">爱心经过光弧时接住它。接住三颗，就能拆开回信。</p>
   <button class="action" type="button" id="action">开始</button>
   <button class="quiet" type="button" id="mode" aria-pressed="false">切换为不计时</button>
   <section class="letter" id="letter" hidden aria-labelledby="letter-title">
@@ -82,25 +72,25 @@ body{position:relative;isolation:isolate}
 </section>
 <noscript><p>开启 JavaScript 后可以玩这个小游戏。 Enable JavaScript to play.</p></noscript>
 </main>
-<footer class="wrap foot" data-copy="footer">无声小游戏 · 胡哲瀚</footer>
+<footer class="wrap foot" data-copy="footer">胡哲瀚</footer>
 <script>
 'use strict';
 const en=document.documentElement.lang==='en';
 // Edit either language’s note and letter strings here when the message is ready.
 const words=en?{
  back:'← Back to portfolio',title:'A Note from the Stars',
- intro:'Catch the heart as it passes through the bright arc. Catch three to open a note.',
+ intro:'Maybe I just haven’t met someone I really like yet.',
  note:'For you, passing by',letter:'Some people cross paths on the very same beat. Thanks for spending a moment here.',
- footer:'A silent little game · Zhehan Hu',ready:'No rush. If you miss, the heart comes around again.',
+ footer:'Zhehan Hu',ready:'Catch the heart at the bright arc. Catch three to open the note.',
  quietReady:'Take your time. Every press catches a heart.', quietGo:'Press the button whenever you’re ready.',
  go:'Wait for the heart to reach the arc.',hit:'You caught one. Here comes the next.',miss:'A little early or late. It’ll come around again.',
  finished:'Three hearts, one note.',start:'Start',catch:'Catch the heart',again:'Play again',
  quiet:'Switch to untimed play',timed:'Switch to timing play',count:n=>n+' of 3 hearts caught'
 }:{
  back:'← 回到作品集',title:'星星的回信',
- intro:'爱心经过上方的光弧时，轻轻接住它。接住三颗，就能拆开一封回信。',
+ intro:'或许我只是还没遇到我喜欢的那个人。',
  note:'给路过这里的你',letter:'有些相遇，刚好在同一拍。谢谢你在这里停了一会儿。',
- footer:'无声小游戏 · 胡哲瀚',ready:'不用赶时间。错过了，爱心还会回来。',
+ footer:'胡哲瀚',ready:'爱心经过光弧时接住它。接住三颗，就能拆开回信。',
  quietReady:'想什么时候接都可以，每次按下都会接住一颗。',quietGo:'准备好了，就接住一颗。',
  go:'等爱心转到上方的光弧里。',hit:'接住了一颗。下一颗来了。',miss:'差了一点。它还会绕回来的。',
  finished:'三颗心，换一封回信。',start:'开始',catch:'接住爱心',again:'再玩一次',
@@ -148,6 +138,8 @@ render();
 (() => {
   const canvas = document.getElementById('love-heart-scene');
   const ctx = canvas?.getContext('2d');
+  const sky = document.getElementById('love-motes');
+  const skyCtx = sky?.getContext('2d');
   if (!ctx) return;
 
   const dial = canvas.parentElement;
@@ -188,8 +180,40 @@ render();
     depth: random()
   }));
   const sparkColors = dark
-    ? ['#a85678', '#d97892', '#f695ab', '#ffc1c9', '#fff0de']
-    : ['#8d3f64', '#af5377', '#d5718c', '#f4a1ad', '#fff0df'];
+    ? ['#578e66', '#79b587', '#a4d2a1', '#d0ecc0', '#f7f7d7']
+    : ['#305b49', '#52816a', '#7db490', '#b6d9ab', '#f5f6d5'];
+
+  // Firefly-like motes follow independent paths at different apparent depths.
+  const motes = Array.from({ length: 84 }, () => ({
+    x: random(), y: random(), depth: random(), phase: random() * TAU, pace: .65 + random() * .85
+  }));
+  let skyWidth = 0, skyHeight = 0, skyDensity = 1;
+  const wrap = (value, size) => ((value + 24) % (size + 48) + size + 48) % (size + 48) - 24;
+  function drawSky(t) {
+    if (!skyCtx || !skyWidth || !skyHeight) return;
+    skyCtx.setTransform(skyDensity, 0, 0, skyDensity, 0, 0);
+    skyCtx.clearRect(0, 0, skyWidth, skyHeight);
+    const budget = Math.min(motes.length, Math.max(36, Math.round(skyWidth * skyHeight / 14000)));
+    for (let i = 0; i < budget; i++) {
+      const p = motes[i];
+      const x = wrap(p.x * skyWidth + Math.sin(t * .17 * p.pace + p.phase) * (8 + 18 * p.depth), skyWidth);
+      const y = wrap(p.y * skyHeight - t * p.pace * (5 + 8 * p.depth) + 8 * Math.sin(t * .24 + p.phase), skyHeight);
+      const brightness = (.14 + .39 * p.depth) * (.72 + .28 * Math.sin(t * .9 * p.pace + p.phase));
+      skyCtx.globalAlpha = brightness;
+      skyCtx.fillStyle = dark ? (i % 5 ? '#bce4ab' : '#f2edb0') : '#3e815e';
+      if (p.depth > .79) {
+        skyCtx.globalAlpha = brightness * .27;
+        skyCtx.beginPath();
+        skyCtx.arc(x, y, 2.9 + 1.5 * p.depth, 0, TAU);
+        skyCtx.fill();
+        skyCtx.globalAlpha = brightness;
+      }
+      skyCtx.beginPath();
+      skyCtx.arc(x, y, .53 + 1.18 * p.depth, 0, TAU);
+      skyCtx.fill();
+    }
+    skyCtx.globalAlpha = 1;
+  }
 
   let frame = 0;
   let start = 0;
@@ -216,9 +240,9 @@ render();
     ctx.setTransform(canvas.width / 320, 0, 0, canvas.height / 320, 0, 0);
     ctx.clearRect(0, 0, 320, 320);
     const glow = ctx.createRadialGradient(156, centerY, 9, 160, centerY, 88 + beat * 60);
-    glow.addColorStop(0, dark ? 'rgba(247,101,141,.33)' : 'rgba(207,66,108,.25)');
-    glow.addColorStop(.55, dark ? 'rgba(210,91,132,.14)' : 'rgba(208,87,118,.10)');
-    glow.addColorStop(1, 'rgba(209,87,126,0)');
+    glow.addColorStop(0, dark ? 'rgba(157,218,146,.33)' : 'rgba(73,146,95,.25)');
+    glow.addColorStop(.55, dark ? 'rgba(108,178,118,.14)' : 'rgba(84,155,112,.10)');
+    glow.addColorStop(1, 'rgba(88,151,107,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(54, 55, 212, 215);
 
@@ -230,7 +254,7 @@ render();
       ctx.rotate(.43 * Math.sin(p.phase + elapsed * .69));
       ctx.scale(p.size, p.size);
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = dark ? '#f5abbe' : '#b44f72';
+      ctx.fillStyle = dark ? '#b9d9ac' : '#527f60';
       ctx.beginPath();
       ctx.moveTo(0, -.43);
       ctx.bezierCurveTo(-.54, -1.27, -1.44, -.45, -.83, .28);
@@ -242,10 +266,10 @@ render();
     }
 
     const body = ctx.createRadialGradient(143, centerY - 27, 2, 160, centerY + 4, 68);
-    body.addColorStop(0, dark ? '#c75b7a' : '#e2859b');
-    body.addColorStop(.42, dark ? '#a13557' : '#cb6082');
-    body.addColorStop(.77, dark ? '#742b48' : '#a34066');
-    body.addColorStop(1, dark ? '#422438' : '#722f56');
+    body.addColorStop(0, dark ? '#6bb080' : '#8abb8f');
+    body.addColorStop(.42, dark ? '#417a55' : '#5d956d');
+    body.addColorStop(.77, dark ? '#2b5a46' : '#3d775f');
+    body.addColorStop(1, dark ? '#1d4235' : '#275849');
     ctx.fillStyle = body;
     ctx.beginPath();
     rim.forEach((p, i) => {
@@ -255,7 +279,7 @@ render();
     });
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = dark ? 'rgba(255,188,207,.54)' : 'rgba(152,58,92,.42)';
+    ctx.strokeStyle = dark ? 'rgba(199,240,189,.54)' : 'rgba(59,108,82,.42)';
     ctx.lineWidth = .65;
     ctx.stroke();
 
@@ -284,11 +308,22 @@ render();
       canvas.width = w;
       canvas.height = h;
     }
-    draw(start ? (performance.now() - start) / 1000 : 0, motion.matches);
+    if (skyCtx) {
+      skyWidth = sky.clientWidth;
+      skyHeight = sky.clientHeight;
+      skyDensity = Math.min(density, 1.5);
+      const sw = Math.round(skyWidth * skyDensity), sh = Math.round(skyHeight * skyDensity);
+      if (sw !== sky.width || sh !== sky.height) { sky.width = sw; sky.height = sh; }
+    }
+    const t = start ? (performance.now() - start) / 1000 : 0;
+    draw(t, motion.matches);
+    drawSky(motion.matches ? 0 : t);
   }
   function tick(now) {
     if (!start) start = now;
-    draw((now - start) / 1000, false);
+    const t = (now - start) / 1000;
+    draw(t, false);
+    drawSky(t);
     frame = requestAnimationFrame(tick);
   }
   function updateMotion() {
@@ -300,7 +335,7 @@ render();
   fit();
   dial.dataset.heartRendered = '';
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(canvas);
-  else window.addEventListener('resize', fit, { passive: true });
+  window.addEventListener('resize', fit, { passive: true });
   document.addEventListener('visibilitychange', updateMotion);
   motion.addEventListener('change', updateMotion);
   updateMotion();
