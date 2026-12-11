@@ -75,11 +75,14 @@ function registerCalculus({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp
  step('再从损失往回走','Then work backwards','L 对误差的斜率是 −1，误差对预测的斜率是 1，预测对 w 的斜率是 x=2。只要按这条链乘起来。','The slope of L in the error is −1, the slope of the error in the prediction is 1, and the slope of the prediction in w is x=2. Multiply along the path.','(−1) × 1 × 2 = −2'),
  step('换成乘积节点也一样','A product node works the same way','如果中间量 c=ab，要算 a 的那一支，先固定 b，所以 ∂c/∂a=b。把来自后面的梯度乘上 b，就是这一支传回去的梯度。','At c=ab, hold b fixed to get ∂c/∂a=b, then multiply the incoming gradient by b. For the other branch use a.','∂L/∂a = (∂L/∂c)b   ·   ∂L/∂b = (∂L/∂c)a')],
  [t('输入 x=0 时，不论误差多大，w 的梯度是多少？','When x=0, what is the weight gradient, regardless of error?'),t('0。此时改变 w 也改变不了预测 wx，所以这条路径对 w 没有贡献。','Zero. Changing w cannot affect wx when x=0, so this path contributes nothing to w.')],
- ({w,x,y})=>{
+ ({w,x,y,__scene})=>{
  const pred=w*x,e=pred-y,L=.5*e*e,g=e*x,items=[['w',w],['ŷ',pred],['e',e],['L',L]];
  let a=txt(20,30,t('正向 → 先算框里的值','Forward → compute node values'))+txt(20,194,t('反向 ← 把每段局部导数乘起来','Backward ← multiply the local derivatives'));
  items.forEach(([label,val],i)=>{const px=24+i*137;a+=rect(px,75,96,67,'pill')+txt(px+48,101,label,'','middle')+txt(px+48,126,n(val),'small','middle');if(i)a+=line(px-37,109,px-6,109,'curve')+txt(px-21,68,[n(x),'1',n(e)][i-1],'small','middle');});
  a+=line(513,154,34,154,'trace');
+ if(__scene?.flow===1)a+=rect(18,72,237,73,'wash');
+ if(__scene?.flow===2)a+=rect(290,71,241,74,'wash');
+ if(__scene?.flow===3){const edge=513-479*(__scene.sweep??1);a+=line(513,154,edge,154,'tangent')+dot(edge,154,5,'signal');}
  return [graph(a,t('四个计算节点及各段局部导数','Four computation nodes and their local derivatives')),t(`dL/dw = ${n(e)} × 1 × ${n(x)} = ${n(g)}。`,`dL/dw = ${n(e)} × 1 × ${n(x)} = ${n(g)}.`)];
  });
  lesson('backprop',t('反向传播与权重','Backprop and weights'),t('一个神经元，怎样给每个权重分梯度？','How does a neuron assign a gradient to each weight?'),
@@ -92,12 +95,14 @@ function registerCalculus({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp
  step('64 个权重怎么放','Where 64 weights live','举个整齐的例子，8 个输入全连接到 8 个输出，W 就是 8×8。每一行是一个输出神经元收的 8 条边。偏置另外放 8 个，不包含在 64 个权重里。','For 8 inputs fully connected to 8 outputs, W is 8×8. Each row holds the eight incoming weights of one output neuron. There are eight extra biases.','W: 8×8 · a: 8×1 · δ: 8×1 · ∂C/∂W = δ aᵀ : 8×8'),
  step('向前一层继续传','Send a gradient to the preceding layer','同一个输入会喂给多个输出，得把它从各个输出收到的梯度贡献加起来。这就是 Wᵀδ。再乘激活导数，才能得到对这一层激活前的 z 的梯度。','An input can feed many outputs. Add the gradient contributions from all those outputs to get Wᵀδ, then multiply by the local activation derivative to obtain the gradient with respect to preactivation z.','δᴸ = ∇ₐC ⊙ σ′(zᴸ)')],
  [t('a₂=0 时，是不是整个神经元都不更新？','If a₂=0, does the whole neuron stop updating?'),t('不会。只有 w₂ 这一条边的梯度是零。w₁ 和偏置仍可能更新。','No. Only the w₂ edge has zero gradient. w₁ and the bias can still update.')],
- ({a,b,delta})=>{
+ ({a,b,delta,__scene})=>{
  const u=a*delta,v=b*delta;
  let g=txt(29,27,t('输入','Inputs'))+txt(238,27,t('局部反传','Local backward pass'))+txt(449,27,t('梯度','Gradients'));
  for(const [y,label,value] of [[70,'a₁',a],[142,'a₂',b]])g+=rect(29,y-19,86,37,'pill')+txt(72,y+5,label+' = '+n(value,1),'','middle')+line(115,y,246,107,'curve');
  g+=dot(260,107,26,'accent')+txt(254,112,'δ')+txt(238,151,'δ = '+n(delta,1),'small');
- for(const [y,label,value] of [[71,'W₁',u],[115,'W₂',v],[159,'b',delta]])g+=line(287,107,416,y,'trace')+rect(416,y-16,112,33,'pill')+txt(472,y+5,label+' → '+n(value),'','middle');
+ for(const [y,label,value] of [[71,'W₁',u],[115,'W₂',v],[159,'b',delta]])g+=line(287,107,416,y,Math.abs(value)<.05?'ghost':'trace')+rect(416,y-16,112,33,'pill')+txt(472,y+5,label+' → '+n(value),'','middle');
+ if(__scene?.flow===2)g+=dot(395,114,4,'signal');
+ if(__scene?.flow===3)g+=dot(260,107,8,'signal');
  return [graph(g,t('一个神经元对两个权重和一个偏置的梯度','Gradients for two weights and a bias of one neuron')),t(`两个权重梯度为 ${n(u)}、${n(v)}，偏置梯度为 ${n(delta)}。`,`Weight gradients: ${n(u)} and ${n(v)}. Bias gradient: ${n(delta)}.`)];
  });
  lesson('integral',t('积分：小块累加','Integrals'),t('把许多很薄的长方形加起来','Add up many thin rectangles'),

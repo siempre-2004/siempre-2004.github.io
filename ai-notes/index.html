@@ -6,48 +6,33 @@
 <meta name="description" content="从一个可操作的例子理解卷积、注意力、梯度下降和计算机视觉。">
 <title>当代 AI 知识整理 · 胡哲瀚</title>
 <script>
-(()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme=localStorage.getItem('zh-portfolio-theme')==='dark'?'dark':'light';}catch{}})();
+(()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme='light';}catch{}})();
 </script>
 <link rel="stylesheet" href="./lab.css?v=3">
-<link rel="stylesheet" href="./observatory.css?v=1">
-<script defer src="./calculus.js?v=2"></script>
-<script defer src="./spatial.js?v=3"></script>
-<script defer src="./lab.js?v=4"></script>
-<script defer src="./observatory.js?v=1"></script>
+<link rel="stylesheet" href="./classroom.css?v=1">
+<script defer src="./calculus.js?v=3"></script>
+<script defer src="./spatial.js?v=4"></script>
+<script defer src="./lesson-motion.js?v=1"></script>
+<script defer src="./lab.js?v=5"></script>
+
 </head>
 <body>
 <header class="top wrap"><a href="../#portrait-talk" id="back">← 返回作品集</a><span>ZH / WORKBENCH</span><a id="language" href="?lang=en" lang="en">English</a></header>
 <main class="wrap">
-<section class="intro observatory" aria-labelledby="title">
-<div class="court" aria-hidden="true"></div><div class="court-fog" aria-hidden="true"></div>
-<div class="court-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="hero-content">
-<p class="stamp hero-seal"><span></span><b id="site-seal">观象 · 推演</b><span></span></p>
+<section class="intro classroom-intro" aria-labelledby="title">
+<div class="formula-wall" aria-hidden="true"><span id="watermark-left">∂f / ∂x</span><span id="watermark-right">∇f</span></div>
+<p class="stamp hero-label">ZH / MATHEMATICAL NOTES</p>
 <h1 id="title">看得见的数学与 AI</h1>
-<p id="intro">把偏导切开看，让计算变成空间里的动作。</p>
-</div>
-<figure class="observatory-stage" id="observatory-stage" aria-label="可旋转的三维曲面预览">
-<svg class="celestial-dial" viewBox="0 0 680 308" fill="none" aria-hidden="true">
- <defs><linearGradient id="orbit-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#946853" stop-opacity=".1"/><stop offset=".52" stop-color="#f4cc88" stop-opacity=".85"/><stop offset="1" stop-color="#946853" stop-opacity=".1"/></linearGradient></defs>
- <path d="M29 170H651M340 12V289" stroke="#d8b390" stroke-opacity=".2" stroke-dasharray="3 7"/>
- <g transform="translate(340 171)" stroke="url(#orbit-gold)">
-   <ellipse rx="222" ry="70"/><ellipse rx="250" ry="87" stroke-opacity=".52" stroke-dasharray="1 7"/>
-   <g class="dial-spin"><ellipse rx="189" ry="43" transform="rotate(-19)"/><circle cx="-176" cy="40" r="3.2" fill="#eac180" stroke="none"/><circle cx="165" cy="-39" r="2" fill="#a6d3c0" stroke="none"/></g>
-   <path d="M-279 0h17M262 0h17M0-101v15M0 87v16" stroke="#eac180" stroke-opacity=".65"/>
- </g>
- <g class="twinkle" fill="#f3d395"><path d="M89 98l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM577 76l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="106" cy="203" r="2"/><circle cx="550" cy="217" r="2"/><circle cx="454" cy="38" r="1.5"/></g>
-</svg>
-<div class="orbit-sculpture"><canvas id="cover-model" width="640" height="330" aria-hidden="true"></canvas></div>
-<figcaption><span>FIG. 01</span><span id="stage-caption">把鼠标移到曲面上，绕过去看</span><span>∂ / ∇</span></figcaption>
-</figure>
-<div class="intro-links"><a id="start-partial" href="#partial">走到曲面前 ↘</a><a id="start-basic" href="#derivative">从导数读起 ↓</a></div>
-<button class="motion-switch" id="cover-motion" type="button" aria-pressed="false">暂停动效</button>
+<p id="intro">看概念一步步发生，再自己动手试。</p>
+<div class="intro-links"><a id="start-partial" href="#partial">进入偏导实验 ↘</a><a id="start-basic" href="#derivative">从导数读起 ↓</a></div>
 </section>
-<div class="threshold" aria-hidden="true"><i></i><span>◇</span><i></i></div>
 <nav class="tracks" id="tracks" aria-label="学科路线"></nav>
 <div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title">
 <div class="lab-head"><p class="stamp" id="chapter-number"></p><h2 id="chapter-title"></h2><p id="chapter-lead"></p></div>
-<div class="experiment"><div id="canvas" class="canvas"></div><p class="drag-hint" id="drag-hint" hidden></p><div class="control-tray"><div id="controls" class="controls"></div><p class="readout" id="readout"></p></div></div>
+<div class="experiment"><section class="concept-player" id="concept-player" aria-label="知识点演示">
+<div class="concept-head"><span class="stamp" id="concept-eyebrow">演示</span><div class="concept-buttons"><button type="button" id="concept-prev" aria-label="上一步">←</button><button type="button" id="animate">播放演示</button><button type="button" id="concept-next" aria-label="下一步">→</button></div></div>
+<div class="concept-steps" id="concept-steps"></div><p class="concept-caption" id="concept-caption" aria-live="polite"></p>
+</section><div id="canvas" class="canvas"></div><p class="drag-hint" id="drag-hint" hidden></p><div class="control-tray"><div id="controls" class="controls"></div><p class="readout" id="readout"></p></div></div>
 <section id="walkthrough" class="walkthrough" aria-label="分步讲解" hidden></section>
 <details class="formula"><summary id="formula-label">展开公式，看看怎么算</summary><div id="formula-body"></div></details>
 <p class="source" id="source"></p><nav id="lesson-next" class="lesson-next" aria-label="前后章节"></nav>

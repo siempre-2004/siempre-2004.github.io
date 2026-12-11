@@ -149,7 +149,9 @@ const trackInfo=[
  ['geometry',t('几何与 3D','Geometry & 3D'),t('点云、曲面、细分','Point clouds, surfaces, subdivision'),'point-surface']
 ];
 const preferred = experiments.find(x=>x.id==='partial');
-let current=preferred, values={}, running=0, activeButton;
+let current=preferred, values={};
+const motionPlan=lessonMotion(t),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let animFrame=0,stageIndex=-1,stageProgress=0, auto=false, effect=null;
 function lessonLink(x){return x?'#'+x.id:'';}
 function renderLesson(){
  const note=lessonNotes[current.id], walk=$('walkthrough'), nav=$('lesson-next');
@@ -162,16 +164,69 @@ function renderLesson(){
 }
 
 function draw(){
- const [graphic,readout]=current.render(values);
+ const [graphic,readout]=current.render(effect?{...values,__scene:effect}:values);
  $('canvas').innerHTML=graphic;$('readout').textContent=readout;
  const spatial=current.spatial&&!values.flat;
  $('canvas').dataset.spatial=spatial?'yes':'no';
  $('drag-hint').hidden=!spatial;
 }
-function stop(){
- clearInterval(running);running=0;
- if(activeButton)activeButton.textContent=t('播放参数变化','Animate a parameter');
+function stop(clear=false){
+ cancelAnimationFrame(animFrame);animFrame=0;auto=false;
+ $('animate').textContent=stageIndex>=0&&stageProgress<1&&!clear?t('继续演示','Resume demo'):t('播放演示','Play demo');
+ if(clear){effect=null;stageIndex=-1;stageProgress=0;}
 }
+function paintPlayer(){
+ const plan=motionPlan[current.id];
+ $('concept-prev').disabled=stageIndex<=0;
+ $('concept-next').disabled=stageIndex===plan.length-1;
+ for(const [i,button] of [...$('concept-steps').children].entries())button.setAttribute('aria-current',String(i===stageIndex));
+ $('concept-caption').textContent=stageIndex<0?t('按播放看完整过程，也可以逐步点选。下方仍能手动调参数。','Play the full explanation or choose a step. The manual controls remain below.'):plan[stageIndex].caption;
+}
+function stageValues(index,u){
+ const frames=motionPlan[current.id],before={},after={};
+ for(let i=0;i<index;i++)Object.assign(before,frames[i].values);
+ Object.assign(after,before,frames[index].values);
+ for(const [id,end] of Object.entries(after)){
+  const c=current.controls.find(x=>x.id===id);if(!c)continue;
+  const start=before[id]??end;
+  let target=c.options?end:start+(end-start)*u;
+  if(!c.options)target=Number(Math.max(c.min,Math.min(c.max,c.min+Math.round((target-c.min)/c.step)*c.step)).toFixed(4));
+  values[id]=target;
+  const out=$('out-'+id),field=$('control-'+id);if(out)out.textContent=target;if(field)field.value=target;
+ }
+ effect=frames[index].scene?.(u)??null;
+}
+function seek(index,play=false,resume=false){
+ const plan=motionPlan[current.id];
+ if(index<0||index>=plan.length)return;
+ const prior=resume?stageProgress:0;
+ stop();stageIndex=index;auto=play;
+ const immediate=reduceMotion.matches||!play;
+ stageProgress=immediate?1:prior;stageValues(index,immediate?1:Math.min(prior*2750/1250,1));paintPlayer();draw();
+ if(immediate){
+  stop();return;
+ }
+ $('animate').textContent=t('暂停演示','Pause demo');
+ let start,last=-Infinity;
+ function tick(now){
+  if(!auto)return;
+  if(start===undefined)start=now-prior*2750;
+  const elapsed=now-start,u=Math.min(elapsed/1250,1);
+  stageProgress=Math.min(elapsed/2750,1);
+  if(now-last>58||stageProgress===1){stageValues(index,u);draw();last=now;}
+  if(stageProgress===1){
+   if(index+1<plan.length)seek(index+1,true);else stop();
+  }else animFrame=requestAnimationFrame(tick);
+ }
+ animFrame=requestAnimationFrame(tick);
+}
+$('animate').addEventListener('click',()=>{
+ if(auto){stop();return;}
+ seek(stageIndex>=0&&stageProgress<1?stageIndex:0,true,stageIndex>=0&&stageProgress<1);
+});
+$('concept-prev').addEventListener('click',()=>seek(stageIndex-1));
+$('concept-next').addEventListener('click',()=>seek(stageIndex+1));
+$('concept-steps').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b)seek(Number(b.dataset.index));});
 function step(id,value){
  values[id]=Number(value);const out=document.getElementById('out-'+id);
  if(out)out.textContent=value;
@@ -181,34 +236,38 @@ function step(id,value){
 }
 function selectLab(moveFocus=false){
  const id=location.hash.slice(1);current=experiments.find(x=>x.id===id)||preferred;
- stop();activeButton=null;
+ stop(true);
  document.querySelectorAll('.chapter,.track-link').forEach(x=>x.setAttribute('aria-current',String(x.dataset.lab===current.id||x.dataset.track===current.group)));
  const group=experiments.filter(e=>e.group===current.group);
  for(const el of document.querySelectorAll('.chapter-group')) if(el.dataset.group===current.group) el.open=true;
  $('chapter-number').textContent=String(group.indexOf(current)+1).padStart(2,'0')+' / '+trackInfo.find(x=>x[0]===current.group)[1];
- $('chapter-title').textContent=current.title;$('chapter-lead').textContent=current.lead;
+ $('chapter-title').textContent=current.title;$('chapter-lead').textContent=current.id==='partial'?t('先固定一个变量，再沿另一个方向切开曲面。点播放，看同一个点的两条切线怎样给出不同斜率。','Hold one variable fixed and slice along the other. Play the demo to compare two slopes at the same point.'):current.lead;
+ const formulas=current.formula.split(/[·\n]/).map(s=>s.trim()).filter(Boolean);
+ $('watermark-left').textContent=formulas[0]?.slice(0,62)||'∂f';
+ $('watermark-right').textContent=formulas[1]?.slice(0,62)||'∇f';
+ $('concept-steps').innerHTML=motionPlan[current.id].map((k,i)=>`<button type="button" data-index="${i}" aria-current="false"><span>${String(i+1).padStart(2,'0')}</span>${esc(k.title)}</button>`).join('');
+ paintPlayer();
  $('formula-body').innerHTML='<code>'+esc(current.formula)+'</code><p>'+esc(current.explain)+'</p>';
  $('source').textContent=t('课程参考 · ','Course reference · ')+current.source;
  values=Object.fromEntries(current.controls.map(c=>[c.id,c.value]));
  $('controls').innerHTML=current.controls.map(c=>c.options?
   `<label for="control-${c.id}">${esc(c.title)}<select id="control-${c.id}">${c.options.map((name,i)=>`<option value="${i}"${i===c.value?' selected':''}>${esc(name)}</option>`).join('')}</select></label>`:
   `<label for="control-${c.id}">${esc(c.title)} <output id="out-${c.id}">${c.value}</output><input type="range" id="control-${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></label>`
- ).join('')+(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'':`<button id="animate" type="button">${t('播放参数变化','Animate a parameter')}</button>`);
- current.controls.forEach(c=>document.getElementById('control-'+c.id).addEventListener('input',e=>{stop();step(c.id,e.target.value);}));
- activeButton=$('animate');activeButton?.addEventListener('click',()=>{
-  if(running){stop();return;}
-  const c=current.controls.find(x=>!x.options);let i=0;
-  activeButton.textContent=t('停止播放','Stop animation');
-  const size=Math.min(14,Math.round((c.max-c.min)/c.step));
-  const frame=()=>{const u=i/size,k=Math.round(u*(c.max-c.min)/c.step),v=Number((c.min+k*c.step).toFixed(4));step(c.id,v);if(i>=size)stop();else i++;};
-  running=setInterval(frame,115);frame();
- });
+ ).join('');
+ current.controls.forEach(c=>document.getElementById('control-'+c.id).addEventListener('input',e=>{stop(true);paintPlayer();step(c.id,e.target.value);}));
  draw();renderLesson();
  if(moveFocus){$('chapter-title').tabIndex=-1;$('chapter-title').focus();}
 }
 document.title=t('当代 AI 知识整理 · 把微积分画出来','AI Math Lab · Calculus, drawn out');
 $('title').textContent=t('看得见的数学与 AI','Math & AI, Made Visible');
-$('intro').textContent=t('从一刀切开的偏导，到相机、学习网络和三维曲面。','From a slice through a derivative to cameras, learning networks, and 3D surfaces.');
+$('intro').textContent=t('先看计算过程怎么发生，再拖动曲面、参数和相机自己试。','Watch the concept unfold, then move the surface, parameters or cameras yourself.');
+$('concept-eyebrow').textContent=t('知识点动画','CONCEPT DEMO');
+$('animate').textContent=t('播放演示','Play demo');
+$('concept-player').setAttribute('aria-label',t('知识点演示','Concept demonstration'));
+$('concept-prev').setAttribute('aria-label',t('上一步','Previous step'));
+$('concept-next').setAttribute('aria-label',t('下一步','Next step'));
+if(reduceMotion.matches)$('animate').hidden=true;
+reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches)stop();$('animate').hidden=reduceMotion.matches;});
 $('start-partial').textContent=t('进入偏导实验 ↘','Enter partial derivatives ↘');
 $('start-basic').textContent=t('从导数开始 ↓','Start from derivatives ↓');
 $('back').textContent=t('← 返回作品集','← Back to portfolio');
@@ -243,7 +302,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 const viewport=$('canvas');let orbit=null,pending=0;
 viewport.addEventListener('pointerdown',e=>{
  if(viewport.dataset.spatial!=='yes'||e.button!==0)return;
- stop();orbit={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:values.yaw,pitch:values.pitch};viewport.setPointerCapture(e.pointerId);viewport.classList.add('dragging');
+ stop(true);paintPlayer();orbit={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:values.yaw,pitch:values.pitch};viewport.setPointerCapture(e.pointerId);viewport.classList.add('dragging');
 });
 viewport.addEventListener('pointermove',e=>{
  if(!orbit||orbit.id!==e.pointerId)return;

@@ -1,6 +1,6 @@
 'use strict';
 function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,labs,lessonNotes}){
- const skin={plane:'#102728',grid:'#40736f',line:'#7ec4b6',ink:'#e0f3e9',coral:'#ffae98',gold:'#efc979',blue:'#78abf1'};
+ const skin={plane:'#d4e5d2',grid:'#759288',line:'#247a69',ink:'#254a41',coral:'#a84636',gold:'#8b5e16',blue:'#386baa'};
  const v=(view,w=660,h=332,scale=51)=>{
    const θ=(view.yaw??-36)*Math.PI/180, φ=(view.pitch??32)*Math.PI/180;
    return ([x,y,z])=>{
@@ -15,7 +15,7 @@ function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,
  const surface=(p,arr,fill,edge='none',opacity=1)=>`<polygon points="${points(p,arr)}" fill="${fill}" stroke="${edge}" stroke-width=".5" opacity="${opacity}"/>`;
  const mark=(p,pt,r,c,glow=false)=>{const [x,y]=p(pt);return `<circle cx="${x}" cy="${y}" r="${glow?r+5:r}" fill="${c}" opacity="${glow?.18:1}"/>`+(glow?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:'');};
  const label=(p,pt,name,c=skin.ink)=>{const [x,y]=p(pt);return `<text x="${x+6}" y="${y-7}" class="spatial-label" style="fill:${c}">${name}</text>`;};
- const frame=(inside,alt,badge,two=false)=>svg(`<defs><radialGradient id="spatial-bg"><stop stop-color="#1d4645"/><stop offset="1" stop-color="#0d1b20"/></radialGradient></defs><rect width="660" height="332" rx="8" fill="url(#spatial-bg)"/>${inside}<text x="19" y="24" class="spatial-label" style="fill:#b9dbce">${badge}</text>${two?'':'<path d="M25 303h48m-48 0v-18m0 18l13-12" stroke="#a8dbca" stroke-width="1.2" fill="none" opacity=".6"/>'}`,alt,660,332);
+ const frame=(inside,alt,badge,two=false)=>svg(`<defs><radialGradient id="spatial-bg"><stop stop-color="#faf6ea"/><stop offset="1" stop-color="#ece9da"/></radialGradient></defs><rect width="660" height="332" rx="8" fill="url(#spatial-bg)"/>${inside}<text x="19" y="24" class="spatial-label" style="fill:#325c50">${badge}</text>${two?'':'<path d="M25 303h48m-48 0v-18m0 18l13-12" stroke="#5c8676" stroke-width="1.2" fill="none" opacity=".6"/>'}`,alt,660,332);
  const grid=(p,extent=3,z=-.8)=>{
    let out=surface(p,[[-extent,-extent,z],[extent,-extent,z],[extent,extent,z],[-extent,extent,z]],skin.plane,skin.grid,.55);
    for(let j=-extent;j<=extent;j+=.5){out+=stroke(p,[[-extent,j,z],[extent,j,z]],skin.grid,.7,.48);out+=stroke(p,[[j,-extent,z],[j,extent,z]],skin.grid,.7,.48);}
@@ -28,66 +28,77 @@ function registerSpatial({add,t,range,select,svg,txt,line,dot,rect,poly,n,clamp,
  }
  const h=(x,y)=>(x*x+x*y+y*y)*.27;
  function landscape(view,useGradient=false){
-   const {x,y,axis,eta}=view, p=v(view,660,332,51);
+   const {x,y,axis,eta}=view, p=v(view,660,332,45), scene=view.__scene||{};
    const bound=2.45, step=bound*2/24, cells=[];
    const pt=(x,y)=>[x,y,h(x,y)];
    for(let i=0;i<24;i++)for(let j=0;j<24;j++){
       const a=-bound+i*step,b=-bound+j*step, verts=[pt(a,b),pt(a+step,b),pt(a+step,b+step),pt(a,b+step)];
       const z=p(pt(a+step/2,b+step/2))[2], height=h(a+step/2,b+step/2);
-      const light=clamp(27+height*4+(a-b)*1.05,23,62);
-      cells.push([z,surface(p,verts,`hsl(${165-height*4},42%,${light}%)`,'#7abb9e57',.96)]);
+      const light=clamp(43+height*4+(a-b)*1.05,41,70);
+      cells.push([z,surface(p,verts,`hsl(${165-height*4},42%,${light}%)`,'#a7d0b37e',.96)]);
    }
    let a=grid(p,3,-.86)+cells.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('');
    const start=pt(x,y);
    if(!useGradient){
-    const slice=Array.from({length:61},(_,i)=>{const s=-bound+i/60*bound*2;return axis?pt(x,s):pt(s,y);});
-    const floor=slice.slice().reverse().map(([x,y])=>[x,y,-.83]);
-    a+=surface(p,[...slice,...floor],skin.gold,'none',.19)+stroke(p,slice,skin.gold,3,.97)+stroke(p,[start,[x,y,-.84]],skin.gold,1,.7,'4 5');
+    const u=scene.slice??1,tangentAmount=scene.tangent??1,at=axis?y:x;
+    if(u>.001){
+      const slice=Array.from({length:61},(_,i)=>{const s=at+(-bound+i/60*bound*2-at)*u;return axis?pt(x,s):pt(s,y);});
+      const floor=slice.slice().reverse().map(([x,y])=>[x,y,-.83]);
+      a+=surface(p,[...slice,...floor],skin.gold,'none',.16)+stroke(p,slice,skin.gold,3,.97);
+    }
+    a+=stroke(p,[start,[x,y,-.84]],skin.gold,1.3,.64,'4 5');
     const m=(axis?x+2*y:2*x+y)*.27;
     const tangent=d=>axis?[x,y+d,start[2]+d*m]:[x+d,y,start[2]+d*m];
-    a+=stroke(p,[tangent(-.66),tangent(.66)],skin.coral,3.2)+mark(p,start,5,skin.coral,true);
+    if(tangentAmount>.001)a+=stroke(p,[tangent(-.66*tangentAmount),tangent(.66*tangentAmount)],skin.coral,3.2);
+    a+=mark(p,start,5,skin.coral,true);
    }else{
     const gx=2*x+y,gy=x+2*y,len=Math.hypot(gx,gy), nx=x-eta*gx,ny=y-eta*gy;
     const scale=len?Math.min(.24,1.2/len):0;
-    const up=pt(x+gx*scale,y+gy*scale), end=pt(clamp(nx,-bound,bound),clamp(ny,-bound,bound));
+    const u=scene.up??1,d=scene.update??1,up=pt(x+gx*scale*u,y+gy*scale*u),end=pt(clamp(x+(nx-x)*d,-bound,bound),clamp(y+(ny-y)*d,-bound,bound));
     if(len>.001){
-       a+=arrow(p,start,up,skin.coral)+arrow(p,start,end,skin.gold);
-       a+=mark(p,end,5,skin.gold,true);
+       if(u>.005)a+=arrow(p,start,up,skin.coral);
+       if(d>.005)a+=arrow(p,start,end,skin.gold)+mark(p,end,5,skin.gold,true);
     }
     a+=mark(p,start,5,skin.ink,true);
    }
    const badge=useGradient?t('3D / 梯度与更新（高度已缩放）','3D / GRADIENT & UPDATE · SCALED HEIGHT'):t('3D / 曲面剖切（高度已缩放）','3D / SURFACE SLICE · SCALED HEIGHT');
-   a+=`<text x="22" y="326" class="spatial-label" style="fill:#a8dbca">${useGradient?t('朱色：上坡 · 金色：更新','CORAL: UPHILL · GOLD: UPDATE'):t('金色：选中的截面 · 朱色：切线','GOLD: SLICE · CORAL: TANGENT')}</text>`;
+   a+=`<text x="22" y="326" class="spatial-label" style="fill:#325c50">${useGradient?t('朱色：上坡 · 金色：更新','CORAL: UPHILL · GOLD: UPDATE'):t('金色：选中的截面 · 朱色：切线','GOLD: SLICE · CORAL: TANGENT')}</text>`;
    return frame(a,useGradient?t('可旋转的损失曲面、梯度箭头和参数更新','Rotatable loss surface and its gradient and update arrows'):t('可旋转的二元曲面，金色截面与朱色切线','Rotatable two-variable surface with a gold slice and coral tangent'),badge);
  }
  for(const id of ['partial','gradient']){
    const lab=labs.find(x=>x.id===id), flat=lab.render;
    lab.controls=[...lab.controls,...cameraControls(),select('flat',t('图形视角','Display'),[t('旋转 3D','Rotatable 3D'),t('2D 对照图','2D comparison')])];
    lab.spatial=true;
-   lab.render=values=>{const [alt,readout]=flat(values);return [values.flat?alt:landscape(values,id==='gradient'),readout];};
+   lab.render=values=>{
+    const [alt,readout]=flat(values),scene=values.__scene;
+    const waiting=id==='partial'&&scene&&(scene.tangent??1)<.96;
+    const pending=scene?.slice<.05?t('先锁住一个坐标，观察朱色点。','Hold one coordinate and locate the coral point.'):t('金色截面保留没动的坐标。','Every point on the gold section shares the fixed coordinate.');
+    return [values.flat?alt:landscape(values,id==='gradient'),waiting?pending:readout];
+   };
  }
  function cameraView(values,mode){
    const p=v(values,660,332,53),z=-.8;
-   const {base,depth,shift=0}=values;
+   const {base,depth,shift=0}=values, scene=values.__scene||{};
+   const activeRays=scene.rays??3,reveal=scene.reveal??1;
    const L=[-base*1.08,-2.1,0],R=[base*1.08,-2.1,0],py=.2+depth*.23,k=(py-L[1])/3.22;
    const P=mode==='epi'?[L[0]+k*(.24-L[0]),py,.76*k]:[shift*.65,py,.76];
    const colorL=skin.blue,colorR=skin.gold;
    let a=grid(p,3,z);
-   const plane=(cam,c,name)=>{
+   const plane=(cam,c,name,index)=>{
      const [x,y]=cam, yy=y+.63, left=x-.56,right=x+.56,bottom=-.38,top=.45,B=[[left,yy,bottom],[right,yy,bottom],[right,yy,top],[left,yy,top]];
      a+=surface(p,B,c,c,.22);
      a+=B.map(q=>stroke(p,[cam,q],c,1,.53)).join('');
      a+=mark(p,cam,5,c,true)+ label(p,[x,y-.2,.23],name,c);
      const alpha=(yy-cam[1])/(P[1]-cam[1]),hit=cam.map((v,i)=>v+alpha*(P[i]-v));
-     if(mode==='epi') a+=stroke(p,[[left,yy,hit[2]],[right,yy,hit[2]]],c,2.6,.9);
-     a+=stroke(p,[cam,P],c,2,.9,'5 4')+mark(p,hit,4,c,true);
+     if(mode==='epi'&&activeRays>=2) a+=stroke(p,[[left,yy,hit[2]],[right,yy,hit[2]]],c,2.6,.9*reveal);
+     if(activeRays>=index){const u=activeRays===index?reveal:1; const end=cam.map((q,i)=>q+(P[i]-q)*u); a+=stroke(p,[cam,end],c,2,.9,'5 4');if(u>=alpha)a+=mark(p,hit,4,c,true);}
    };
-   if(mode==='epi')a+=surface(p,[L,R,P],skin.gold,skin.gold,.12);
-   plane(L,colorL,'C₁');plane(R,colorR,'C₂');
+   if(mode==='epi'&&activeRays>=2)a+=surface(p,[L,R,P],skin.gold,skin.gold,.15*reveal);
+   plane(L,colorL,'C₁',1);plane(R,colorR,'C₂',2);
    a+=stroke(p,[L,R],skin.ink,1,.62)+label(p,P,'P')+mark(p,P,6,skin.coral,true);
-   if(mode==='sfm'){
+   if(mode==='sfm'&&activeRays>=3){
      const D=[-1.1,1.52,.17];
-     a+=stroke(p,[D,P],skin.line,2,.9,'5 4')+mark(p,D,6,skin.line,true)+label(p,D,'C₃',skin.line);
+     a+=stroke(p,[D,D.map((q,i)=>q+(P[i]-q)*reveal)],skin.line,2,.9,'5 4')+mark(p,D,6,skin.line,true)+label(p,D,'C₃',skin.line);
      [[-.38,1.18,.24],[.64,2.25,.37],[1.22,1.41,.62],[-.95,2.1,.71]].forEach(q=>{a+=mark(p,q,3,skin.line);a+=stroke(p,[D,q],skin.line,.7,.25);});
    }
    return frame(a,t('可旋转的相机中心、像平面和投影射线','Rotatable camera centres, image planes and projection rays'),mode==='epi'?t('3D / 极平面与极线','3D / EPIPOLAR PLANE'):mode==='sfm'?t('3D / 多帧观测（相机位置为示意）','3D / MULTI-VIEW OBSERVATIONS · ILLUSTRATIVE POSES'):t('3D / 两台相机与同一个点','3D / TWO CAMERAS, ONE POINT'));
