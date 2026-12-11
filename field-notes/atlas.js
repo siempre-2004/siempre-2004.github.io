@@ -106,7 +106,7 @@ function panel(){
 }
 function syncView(){
  const isGlobe=region==='world'&&!$('draft').open&&!!globe;
- $('mapView').classList.toggle('is-globe',isGlobe);svg.hidden=isGlobe;$('globe').hidden=!isGlobe;$('globeTools').hidden=!isGlobe;
+ $('mapView').classList.toggle('is-globe',isGlobe);svg.toggleAttribute('hidden',isGlobe);$('globe').hidden=!isGlobe;$('globeTools').hidden=!isGlobe;
  $('mapScale').textContent=isGlobe?bi('拖动旋转 · + / − 缩放','DRAG TO ROTATE · + / − TO ZOOM'):bi('示意地图 · 不显示行政界线','SCHEMATIC MAP · NO ADMINISTRATIVE BOUNDARIES');
  if(isGlobe)globe.invalidate();
 }
