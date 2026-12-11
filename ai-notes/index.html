@@ -9,7 +9,7 @@
 (()=>{try{const l=new URLSearchParams(location.search).get('lang');document.documentElement.lang=l==='en'||(!l&&localStorage.getItem('zh-portfolio-language')==='en')?'en':'zh-CN';document.documentElement.dataset.theme='light';}catch{}})();
 </script>
 <link rel="stylesheet" href="./lab.css?v=3">
-<link rel="stylesheet" href="./classroom.css?v=1">
+<link rel="stylesheet" href="./classroom.css?v=2">
 <script defer src="./calculus.js?v=3"></script>
 <script defer src="./spatial.js?v=4"></script>
 <script defer src="./lesson-motion.js?v=1"></script>
@@ -21,10 +21,13 @@
 <main class="wrap">
 <section class="intro classroom-intro" aria-labelledby="title">
 <div class="formula-wall" aria-hidden="true"><span id="watermark-left">∂f / ∂x</span><span id="watermark-right">∇f</span></div>
+<div class="roman-plate"><a href="https://www.metmuseum.org/art/collection/search/348799" aria-label="Piranesi, The Pantheon exterior, The Metropolitan Museum of Art">PIRANESI · PANTHEON ↗</a></div>
+<div class="intro-copy">
 <p class="stamp hero-label">ZH / MATHEMATICAL NOTES</p>
 <h1 id="title">看得见的数学与 AI</h1>
 <p id="intro">看概念一步步发生，再自己动手试。</p>
 <div class="intro-links"><a id="start-partial" href="#partial">进入偏导实验 ↘</a><a id="start-basic" href="#derivative">从导数读起 ↓</a></div>
+</div>
 </section>
 <nav class="tracks" id="tracks" aria-label="学科路线"></nav>
 <div class="workbench"><nav class="chapters" id="chapters" aria-label="实验目录"></nav><section class="lab" id="lab" aria-labelledby="chapter-title">

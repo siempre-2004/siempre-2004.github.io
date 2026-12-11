@@ -2,3 +2,96 @@
 .classroom-intro{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr;justify-items:center;gap:0;text-align:center;margin:13px auto 17px;padding:clamp(24px,4vw,47px) 12px 28px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at center,#fbf8ec,transparent 73%)}.formula-wall{position:absolute;inset:0;z-index:-1;pointer-events:none;color:#697c69;opacity:.10;display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:center;overflow:hidden;font:italic clamp(1rem,3vw,2.45rem) Georgia,serif;mask-image:radial-gradient(ellipse at center,transparent 25%,#000 68%)}.formula-wall span{white-space:nowrap;transform:rotate(-7deg)}.formula-wall span:last-child{transform:rotate(7deg)}.classroom-intro h1{font-size:clamp(2rem,5.3vw,4rem);line-height:1.08;letter-spacing:.012em}.classroom-intro #intro{margin:auto;font-size:.92rem}.intro-links{justify-content:center}.hero-label{letter-spacing:.13em}.tracks{gap:8px}.track-link{border-radius:3px}.track-link strong{color:var(--ink)}
 .concept-player{padding:9px 12px 7px;border-bottom:1px solid var(--line);background:#fbf6e8}.concept-head{display:flex;justify-content:space-between;align-items:center;gap:9px}.concept-eyebrow,.concept-head>.stamp{font-size:11px;color:var(--accent)}.concept-buttons{display:flex;gap:5px}.concept-buttons button,.concept-steps button{background:none;border:1px solid var(--line);border-radius:4px;min-height:35px;padding:4px 9px;font-size:.8rem}.concept-buttons #animate{background:var(--accent);color:#fffae9;border-color:var(--accent)}.concept-buttons button:hover:not(:disabled),.concept-steps button:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 54%,transparent)}.concept-buttons button:disabled{opacity:.36;cursor:default}.concept-steps{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.concept-steps button span{display:inline-block;margin-right:6px;color:var(--signal);font:11px var(--mono)}.concept-steps button[aria-current=true]{border-color:var(--accent);background:#e6eedc;color:#1f4c3d}.concept-caption{font-size:.81rem;color:var(--muted);margin:6px 0 1px;min-height:1.4em}.canvas[data-spatial=yes]{background:#f4eedf;border:0}.drag-hint{color:#534f41;background:#eee7d7;border-top:1px solid var(--line)}.formula code{font-size:13px}
 @media(max-width:710px){.formula-wall{font-size:1.06rem}.concept-player{padding:8px 7px 6px}.concept-steps button{padding-inline:5px;min-height:32px;font-size:.73rem}.concept-caption{font-size:.75rem}.concept-steps button span{margin-right:3px}.concept-head .stamp{font-size:9px}.classroom-intro{margin-top:7px}}
+
+/* Roman study folio. The Pantheon plate is cropped from The Met's public-domain scan, object 57.552. */
+body {
+  background:
+    linear-gradient(120deg,#efe8d9a8,#f5f0e5e8 53%,#dbd0bfa1),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E"),
+    #ebe3d5;
+}
+.classroom-intro {
+  display:block;
+  min-height:clamp(284px,30vw,392px);
+  margin:16px auto;
+  padding:clamp(37px,5.3vw,75px) clamp(27px,5vw,71px);
+  border:1px solid #5b5140;
+  border-radius:3px;
+  color:#faf0dd;
+  background:radial-gradient(ellipse at 18% 0%,#3e3a34,#282925 64%);
+  text-align:left;
+  box-shadow:0 12px 28px #44362b22;
+}
+.classroom-intro::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:10px;
+  pointer-events:none;
+  border:1px solid #e6ca9d4f;
+  border-radius:1px;
+}
+.classroom-intro .formula-wall {
+  z-index:0;
+  inset:auto auto 15px 28px;
+  width:40%;
+  color:#efd3a7;
+  opacity:.17;
+  text-align:left;
+  font-size:clamp(.65rem,1.3vw,.98rem);
+  transform:none;
+  mask-image:linear-gradient(90deg,#000,transparent);
+}
+.classroom-intro .formula-wall span {transform:none}
+.roman-plate {
+  position:absolute;
+  inset:0 0 0 37%;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,#2c2d28 0%,#2d2c28a8 18%,transparent 42%),
+    linear-gradient(0deg,#24231ff2 0%,transparent 22%),
+    url("./pantheon-etching.webp") center 48% / cover no-repeat;
+}
+.roman-plate a {
+  position:absolute;right:22px;bottom:16px;color:#f5e1bc;
+  font:9px/1.5 var(--mono);letter-spacing:.13em;text-decoration:none;
+}
+.roman-plate a:is(:hover,:focus-visible) {text-decoration:underline}
+.classroom-intro .intro-copy {position:relative;width:min(100%,36rem);pointer-events:none}
+.classroom-intro .intro-copy a {pointer-events:auto}
+.classroom-intro .hero-label {
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  color:#e4c49b;
+  letter-spacing:.20em;
+  font-size:.71rem;
+}
+.classroom-intro .hero-label::before {content:"";width:20px;height:1px;background:#d9b685}
+.classroom-intro h1 {
+  margin:.28em 0;
+  color:#fff1d9;
+  font-size:clamp(2rem,4.7vw,3.8rem);
+  line-height:1.13;
+  letter-spacing:0;
+  text-shadow:0 2px 14px #201b16b8;
+  text-wrap:balance;
+}
+.classroom-intro p#intro {
+  max-width:32ch;margin:0;
+  color:#f1dfc4;line-height:1.66;
+  text-shadow:0 1px 5px #221b15;
+}
+.classroom-intro .intro-links {justify-content:flex-start;gap:8px 15px;margin-top:18px}
+.classroom-intro .intro-links a {color:#f5dfbd}
+.classroom-intro .intro-links a:first-child {border-color:#d6b788;background:#77624955;border-radius:3px}
+.classroom-intro .intro-links a:is(:hover,:focus-visible) {color:#fff4df;outline-color:#e3c89e}
+.track-link {background:linear-gradient(145deg,#fff8ebc9,#ece3d5);border-color:#b8aa95}
+@media(max-width:710px) {
+  .classroom-intro {padding:29px 20px 143px;margin-top:8px;min-height:0}
+  .classroom-intro h1 {font-size:clamp(1.7rem,7.2vw,2.95rem)}
+  .roman-plate {inset:auto 0 0;height:181px;background:
+    linear-gradient(180deg,#2c2c27 2%,#2c2c2780 23%,transparent 48%,#231f1aa1 100%),
+    url("./pantheon-etching.webp") center 51% / cover no-repeat}
+  .classroom-intro .formula-wall {display:none}
+}
