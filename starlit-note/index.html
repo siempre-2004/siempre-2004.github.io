@@ -16,14 +16,53 @@ main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.kicker{fo
 .letter{background:var(--card);border:1px solid var(--line);padding:22px 18px;margin:21px auto 0;max-width:390px;box-shadow:0 10px 30px #33271914}.letter h2{font:400 1.32rem var(--serif);margin:0 0 .45em;color:var(--rose)}.letter p{margin:.2em 0;font-family:var(--serif)}.foot{text-align:center;color:var(--muted);font:11px var(--mono);padding-block:15px;border-top:1px solid var(--line)}
 @media(min-width:560px){.status{min-height:2em}}
 @media(prefers-reduced-motion:no-preference){.letter:not([hidden]){animation:letter-open .55s ease both}@keyframes letter-open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+/* LoveCode scene. The star field and heart are decorative layers. */
+body{position:relative;isolation:isolate}
+.top,main,.foot{position:relative;z-index:1}
+.love-sky{position:fixed;z-index:0;inset:0;pointer-events:none;overflow:hidden}
+.love-sky::before,.love-sky::after{content:"";position:absolute;inset:-14%;will-change:transform}
+.love-sky::before{
+  background:
+    radial-gradient(ellipse at 27% 29%,rgba(196,101,120,.20),transparent 38%),
+    radial-gradient(ellipse at 73% 58%,rgba(158,115,187,.17),transparent 41%),
+    radial-gradient(ellipse at 40% 74%,rgba(228,149,128,.20),transparent 38%);
+  animation:sky-tide 23s ease-in-out infinite alternate;
+}
+.love-sky::after{
+  inset:-48px;
+  background-image:radial-gradient(circle,rgba(137,72,101,.32) 0 .65px,transparent 1.3px),radial-gradient(circle,rgba(156,86,106,.23) 0 .6px,transparent 1.1px),radial-gradient(circle,rgba(150,104,133,.23) 0 1px,transparent 1.6px);
+  background-size:109px 131px,71px 83px,211px 179px;
+  background-position:19px 13px,42px 51px,47px 72px;
+  animation:sky-stars 28s ease-in-out infinite alternate;
+}
+[data-theme=dark] .love-sky::before{
+  background:
+    radial-gradient(ellipse at 27% 29%,rgba(144,58,83,.35),transparent 41%),
+    radial-gradient(ellipse at 75% 53%,rgba(100,69,126,.28),transparent 44%),
+    radial-gradient(ellipse at 44% 76%,rgba(150,83,69,.25),transparent 39%);
+}
+[data-theme=dark] .love-sky::after{
+  background-image:radial-gradient(circle,rgba(255,219,216,.55) 0 .65px,transparent 1.3px),radial-gradient(circle,rgba(250,189,199,.33) 0 .6px,transparent 1.1px),radial-gradient(circle,rgba(255,216,155,.42) 0 1px,transparent 1.6px);
+}
+@keyframes sky-tide{from{transform:translate(-5%,1%) scale(1)}to{transform:translate(7%,-6%) scale(1.15)}}
+@keyframes sky-stars{from{transform:translate(0,15px);opacity:.6}to{transform:translate(-21px,-19px);opacity:.95}}
+.love-dial{position:relative;width:min(100%,330px);margin:4px auto -5px;isolation:isolate}
+.love-dial .dial{position:relative;width:100%;margin:0;z-index:1}
+.love-heart-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.love-dial[data-heart-rendered] .stage-heart{opacity:0}
+.stage-heart{fill:rgba(209,99,124,.20)}
+@media(prefers-reduced-motion:reduce){.love-sky::before,.love-sky::after{animation:none;will-change:auto}}
 </style>
 </head>
 <body>
+<div class="love-sky" aria-hidden="true"></div>
 <header class="wrap top"><a id="back" href="../#portrait-talk" data-copy="back">← 回到作品集</a><a href="?lang=en" id="other-lang" lang="en">English</a></header>
 <main class="wrap">
 <div class="intro"><p class="kicker">ZHEHAN HU · PLAYGROUND / 01</p><h1 data-copy="title">星星的回信</h1><p data-copy="intro">爱心经过上方的光弧时，轻轻接住它。接住三颗，就能拆开一封回信。</p></div>
 <section class="play" aria-labelledby="game-title" data-state="ready" id="play">
   <h2 id="game-title" hidden>星星的回信</h2>
+  <div class="love-dial">
+  <canvas class="love-heart-scene" id="love-heart-scene" aria-hidden="true"></canvas>
   <svg class="dial" viewBox="0 0 320 320" aria-hidden="true">
     <circle class="ticks" cx="160" cy="160" r="128"/><circle class="track" cx="160" cy="160" r="108"/><circle class="track" cx="160" cy="160" r="93" opacity=".5"/>
     <path class="gate" d="M82 85 A108 108 0 0 1 238 85"/>
@@ -31,6 +70,7 @@ main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.kicker{fo
     <path class="stage-heart" fill="none" stroke="currentColor" stroke-width="1.4" d="M160 180c-8-7-23-16-23-28 0-13 15-17 23-7 8-10 23-6 23 7 0 12-15 21-23 28Z"/>
     <g class="mover" id="mover" transform="translate(257 206)"><circle r="16" fill="var(--card)" opacity=".83"/><path fill="currentColor" d="M0 8C-3 5-9 1-9-3c0-5 6-7 9-3 3-4 9-2 9 3 0 4-6 8-9 11Z"/></g>
   </svg>
+  </div>
   <p class="progress" id="hearts" aria-label="已接住 0 颗爱心，共 3 颗">♡ ♡ ♡</p>
   <p class="status" id="status" role="status">不用赶时间。错过了，爱心还会回来。</p>
   <button class="action" type="button" id="action">开始</button>
@@ -46,6 +86,7 @@ main{text-align:center;padding-block:clamp(28px,5vw,67px) 32px;flex:1}.kicker{fo
 <script>
 'use strict';
 const en=document.documentElement.lang==='en';
+// Edit either language’s note and letter strings here when the message is ready.
 const words=en?{
  back:'← Back to portfolio',title:'A Note from the Stars',
  intro:'Catch the heart as it passes through the bright arc. Catch three to open a note.',
@@ -101,6 +142,169 @@ mode.addEventListener('click',()=>{untimed=!untimed;cancelAnimationFrame(frame);
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(state==='playing'&&!untimed&&!document.hidden){since=performance.now();frame=requestAnimationFrame(tick);}});
 status.textContent=untimed?words.quietReady:words.ready;
 render();
+</script>
+<script>
+// A local Canvas renderer for the LoveCode-inspired heart. The game owns its own clock.
+(() => {
+  const canvas = document.getElementById('love-heart-scene');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+
+  const dial = canvas.parentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const TAU = Math.PI * 2;
+  let seed = 4231;
+  const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const field = (angle) => ({
+    x: Math.sin(angle) ** 3,
+    y: -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) -
+      2 * Math.cos(3 * angle) - Math.cos(4 * angle) + 2) / 16
+  });
+
+  // The rim is the parametric heart curve. The front and back bulge out in depth.
+  const rim = Array.from({ length: 72 }, (_, i) => field(i / 72 * TAU));
+  const cloud = Array.from({ length: 850 }, (_, i) => {
+    const angle = i * 2.39996322973;
+    const outline = field(angle);
+    const radius = Math.sqrt(random());
+    const depth = Math.sqrt(1 - radius ** 2) * (i % 3 ? 1 : -1);
+    return {
+      x: outline.x * radius,
+      y: outline.y * radius,
+      z: depth * (.36 + .09 * Math.sin(angle) ** 2) + (random() - .5) * .14,
+      size: .28 + random() * .9,
+      tone: random() * .95,
+      phase: random() * TAU
+    };
+  });
+  const floaters = Array.from({ length: 24 }, (_, i) => ({
+    offset: (i + random()) / 24,
+    x: (i % 2 ? 1 : -1) * (28 + random() * 51),
+    drift: 5 + random() * 13,
+    speed: .7 + random() * .6,
+    phase: random() * TAU,
+    size: 1.3 + random() * 3.1,
+    depth: random()
+  }));
+  const sparkColors = dark
+    ? ['#a85678', '#d97892', '#f695ab', '#ffc1c9', '#fff0de']
+    : ['#8d3f64', '#af5377', '#d5718c', '#f4a1ad', '#fff0df'];
+
+  let frame = 0;
+  let start = 0;
+  function draw(time, still) {
+    if (!canvas.width || !canvas.height) return;
+    const elapsed = still ? 0 : time;
+    const beatPhase = elapsed % 1.36;
+    const pulse1 = Math.exp(-(((beatPhase - .14) / .075) ** 2));
+    const pulse2 = Math.exp(-(((beatPhase - .35) / .10) ** 2));
+    const beat = still ? 0 : .082 * pulse1 + .038 * pulse2;
+    const yaw = .20 + .25 * Math.sin(elapsed * 1.35);
+    const pitch = -.08 + .09 * Math.sin(elapsed * 1.01);
+    const sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const sx = Math.sin(pitch), cx = Math.cos(pitch);
+    const scale = 51 * (1 + beat);
+    const centerY = 162 + 1.5 * Math.sin(elapsed * 1.85);
+    function project(x, y, z) {
+      const a = x * cy + z * sy, b = z * cy - x * sy;
+      const d = y * sx + b * cx;
+      const perspective = 1 / (1 - d * .18);
+      return { x: 160 + a * scale * perspective, y: centerY + (y * cx - b * sx) * scale * perspective, d, perspective };
+    }
+
+    ctx.setTransform(canvas.width / 320, 0, 0, canvas.height / 320, 0, 0);
+    ctx.clearRect(0, 0, 320, 320);
+    const glow = ctx.createRadialGradient(156, centerY, 9, 160, centerY, 88 + beat * 60);
+    glow.addColorStop(0, dark ? 'rgba(247,101,141,.33)' : 'rgba(207,66,108,.25)');
+    glow.addColorStop(.55, dark ? 'rgba(210,91,132,.14)' : 'rgba(208,87,118,.10)');
+    glow.addColorStop(1, 'rgba(209,87,126,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(54, 55, 212, 215);
+
+    for (const p of floaters) {
+      const progress = (p.offset + elapsed * .092 * p.speed) % 1;
+      const alpha = Math.sin(progress * Math.PI) * (.30 + .36 * p.depth) * (still ? .52 : 1);
+      ctx.save();
+      ctx.translate(160 + p.x + Math.sin(p.phase + elapsed * .75) * p.drift, 223 - progress * 127);
+      ctx.rotate(.43 * Math.sin(p.phase + elapsed * .69));
+      ctx.scale(p.size, p.size);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = dark ? '#f5abbe' : '#b44f72';
+      ctx.beginPath();
+      ctx.moveTo(0, -.43);
+      ctx.bezierCurveTo(-.54, -1.27, -1.44, -.45, -.83, .28);
+      ctx.quadraticCurveTo(-.56, .67, 0, 1.04);
+      ctx.quadraticCurveTo(.56, .67, .83, .28);
+      ctx.bezierCurveTo(1.44, -.45, .54, -1.27, 0, -.43);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const body = ctx.createRadialGradient(143, centerY - 27, 2, 160, centerY + 4, 68);
+    body.addColorStop(0, dark ? '#c75b7a' : '#e2859b');
+    body.addColorStop(.42, dark ? '#a13557' : '#cb6082');
+    body.addColorStop(.77, dark ? '#742b48' : '#a34066');
+    body.addColorStop(1, dark ? '#422438' : '#722f56');
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    rim.forEach((p, i) => {
+      const v = project(p.x, p.y, 0);
+      if (i === 0) ctx.moveTo(v.x, v.y);
+      else ctx.lineTo(v.x, v.y);
+    });
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(255,188,207,.54)' : 'rgba(152,58,92,.42)';
+    ctx.lineWidth = .65;
+    ctx.stroke();
+
+    // Keep depth ordering so the nearest illuminated particles cover the far ones.
+    const projected = cloud.map(p => ({ p, v: project(p.x, p.y, p.z) }));
+    projected.sort((a, b) => a.v.d - b.v.d);
+    for (const { p, v } of projected) {
+      if (v.d < -.12) continue;
+      const light = Math.max(0, 1 - Math.hypot((v.x - 142) / 63, (v.y - centerY + 23) / 65));
+      const gloss = Math.max(0, Math.min(4, Math.floor(p.tone * 2.5 + 2.6 * light + .55 * v.d)));
+      ctx.globalAlpha = .31 + .34 * light + .17 * Math.sin(elapsed * 2.8 + p.phase);
+      ctx.fillStyle = sparkColors[gloss];
+      const size = p.size * v.perspective;
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, size, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function fit() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(width * density), h = Math.round(height * density);
+    if (w !== canvas.width || h !== canvas.height) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    draw(start ? (performance.now() - start) / 1000 : 0, motion.matches);
+  }
+  function tick(now) {
+    if (!start) start = now;
+    draw((now - start) / 1000, false);
+    frame = requestAnimationFrame(tick);
+  }
+  function updateMotion() {
+    cancelAnimationFrame(frame);
+    start = 0;
+    fit();
+    if (!motion.matches && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  fit();
+  dial.dataset.heartRendered = '';
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(canvas);
+  else window.addEventListener('resize', fit, { passive: true });
+  document.addEventListener('visibilitychange', updateMotion);
+  motion.addEventListener('change', updateMotion);
+  updateMotion();
+})();
 </script>
 </body>
 </html>
