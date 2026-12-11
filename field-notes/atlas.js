@@ -33,7 +33,64 @@ const world=[
  ['leuven','鲁汶','Leuven',4.701,50.879,'europe'],
  ['thailand','泰国','Thailand',101,15.4,'asia','小时候去过，先记到国家，不标具体城市。','A childhood trip. Logged by country rather than a specific city.','approx']
 ].map(([id,zh,en,lon,lat,zone,zNote,eNote,precision])=>({id,zh,en,lon,lat,zone,done:1,note:zNote?[zNote,eNote]:null,approx:precision==='approx'}));
-const zones=[['europe','欧洲','Europe'],['america','北美','North America'],['asia','亚洲','Asia'],['oceania','大洋洲','Oceania'],['local','本机','Local']];
+const mainland=[
+ ['shenzhen','深圳','Shenzhen',114.057,22.543,18],
+ ['guangzhou','广州','Guangzhou',113.264,23.129,18],
+ ['yangjiang','阳江','Yangjiang',111.983,21.858,18],
+ ['meizhou','梅州','Meizhou',116.122,24.288,18],
+ ['xiamen','厦门','Xiamen',118.089,24.479,12],
+ ['shaoxing','绍兴','Shaoxing',120.582,30.000,10],
+ ['hangzhou','杭州','Hangzhou',120.155,30.274,10],
+ ['nanjing','南京','Nanjing',118.797,32.060,9],
+ ['changsha','长沙','Changsha',112.939,28.228,17],
+ ['kunming','昆明','Kunming',102.833,24.881,24,'在昆明住过两年。','I lived in Kunming for two years.'],
+ ['lijiang','丽江','Lijiang',100.228,26.856,24],
+ ['honghe','红河','Honghe',103.37,23.38,24,'按红河州记录，点位仅作示意。','Logged by prefecture. The marker is approximate.',true],
+ ['xishuangbanna','西双版纳','Xishuangbanna',100.80,22.01,24,'按西双版纳州记录，点位仅作示意。','Logged by prefecture. The marker is approximate.',true],
+ ['dali','大理','Dali',100.267,25.607,24,'小时候在大理住过一年。','I lived in Dali for a year as a child.'],
+ ['xiaogan','孝感','Xiaogan',113.917,30.924,16],
+ ['wuhan','武汉','Wuhan',114.305,30.593,16],
+ ['lichuan','利川','Lichuan',108.937,30.290,16],
+ ['yichang','宜昌','Yichang',111.286,30.692,16],
+ ['shennongjia','神农架','Shennongjia',110.21,31.47,16,'按神农架地区记录，点位仅作示意。','Logged by area. The marker is approximate.',true],
+ ['chongqing','重庆','Chongqing',106.552,29.563,21],
+ ['chengdu','成都','Chengdu',104.067,30.572,22],
+ ['great-liangshan','大凉山','Greater Liangshan',102.70,28.17,22,'只记到大凉山一带，点位仅作示意。','Logged by area. The marker is approximate.',true],
+ ['turpan','吐鲁番','Turpan',89.190,42.951,30],
+ ['hemu','禾木','Hemu',87.43,48.57,30],
+ ['altay','阿勒泰','Altay',88.132,47.848,30],
+ ['urumqi','乌鲁木齐','Ürümqi',87.617,43.793,30],
+ ['xining','西宁','Xining',101.778,36.617,28],
+ ['zhangye','张掖','Zhangye',100.450,38.925,27],
+ ['mogao','敦煌莫高窟','Mogao Caves, Dunhuang',94.817,40.133,27],
+ ['hexi-corridor','河西走廊','Hexi Corridor',99.35,39.25,27,'在河西走廊绕着走过一圈。这里只标大致范围，不还原路线。','I travelled around the Hexi Corridor. The marker is approximate and does not show my route.',true],
+ ['luoyang','洛阳','Luoyang',112.454,34.620,15],
+ ['beijing','北京','Beijing',116.407,39.904,0],
+ ['shenyang','沈阳','Shenyang',123.432,41.805,5],
+ ['harbin','哈尔滨','Harbin',126.535,45.803,7],
+ ['ergun','额尔古纳','Ergun',120.180,50.243,4],
+ ['shiwei','室韦','Shiwei',119.896,51.337,4],
+ ['manzhouli','满洲里','Manzhouli',117.379,49.598,4],
+ ['taiyuan','太原','Taiyuan',112.549,37.870,3],
+ ['datong','大同','Datong',113.300,40.076,3],
+ ['pingyao','平遥','Pingyao',112.191,37.204,3],
+ ['yantai','烟台','Yantai',121.447,37.464,14,'在烟台待过一个月。','I spent a month in Yantai.'],
+ ['qingdao','青岛','Qingdao',120.382,36.067,14],
+ ['weihai','威海','Weihai',122.121,37.513,14],
+ ['liugong','刘公岛','Liugong Island',122.185,37.507,14],
+ ['xian','西安','Xi’an',108.940,34.341,26],
+ ['shanghai','上海','Shanghai',121.474,31.230,8],
+ ['guiyang','贵阳','Guiyang',106.630,26.647,23],
+ ['zunyi','遵义','Zunyi',106.927,27.726,23],
+ ['nanchang','南昌','Nanchang',115.858,28.683,13],
+ ['nanning','南宁','Nanning',108.366,22.817,19],
+ ['guilin','桂林','Guilin',110.291,25.274,19],
+ ['sanya','三亚','Sanya',109.512,18.253,20]
+].map(([id,zh,en,lon,lat,province,zNote,eNote,approx=false])=>({id:'cn-place-'+id,zh,en,lon,lat,zone:'china',province:regions[province].id,done:1,note:zNote?[zNote,eNote]:null,approx}));
+const provincesWithPlaces=new Set(mainland.map(p=>p.province));
+const visitedRegionCount=regions.filter(p=>p.done).length;
+const globeEntries=[...world,...mainland];
+const zones=[['china','中国大陆','Mainland China'],['europe','欧洲','Europe'],['america','北美','North America'],['asia','亚洲','Asia'],['oceania','大洋洲','Oceania'],['local','本机','Local']];
 const storeKey='zh-field-notes-local-pins-v1';
 const valid=v=>v&&typeof v.id==='string'&&typeof v.zh==='string'&&v.zh.length>0&&v.zh.length<=60&&Number.isFinite(v.lon)&&Math.abs(v.lon)<=180&&Number.isFinite(v.lat)&&Math.abs(v.lat)<=90;
 let local=[];
@@ -54,7 +111,7 @@ const S=(tag,attrs={})=>{const el=document.createElementNS(ns,tag);Object.entrie
 const H=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value)el.textContent=value;return el};
 const view=()=>region==='china'?{w:71,e:137,s:15,n:55,x:109,y:46,width:622,height:352}:{w:-180,e:180,s:-90,n:90,x:27,y:49,width:786,height:346};
 const isShown=(p,v)=>p.lon>=v.w&&p.lon<=v.e&&p.lat>=v.s&&p.lat<=v.n;
-const points=()=>{const v=view();return [...(region==='china'?regions:world),...local].filter(p=>isShown(p,v));};
+const points=()=>{const v=view();return [...(region==='china'?[...regions,...mainland]:globeEntries),...local].filter(p=>isShown(p,v));};
 function projection(v,lon,lat){return [v.x+(lon-v.w)*v.width/(v.e-v.w),v.y+(v.n-lat)*v.height/(v.n-v.s)];}
 function ring(points,v){return points.map(([x,y],i)=>{const p=projection(v,x,y).map(n=>n.toFixed(1));return (i?'L':'M')+p.join(',');}).join('')+'Z';}
 function draw(){
@@ -65,6 +122,7 @@ function draw(){
  const lands=window.landRings.filter(({bounds:[x,y,x1,y1]})=>x1>=v.w&&x<=v.e&&y1>=v.s&&y<=v.n);
  layer.append(S('path',{d:lands.map(p=>p.rings.map(r=>ring(r,v)).join('')).join(''),class:'land','fill-rule':'nonzero'}));
  for(const p of points()){
+  if(p.regional&&provincesWithPlaces.has(p.id))continue;
   const [x,y]=projection(v,p.lon,p.lat), g=S('g',{class:'pin'+(!p.done?' unvisited':p.custom?' custom':p.approx?' approximate':''),transform:'translate('+x+','+y+')','data-pin':p.id,'data-active':p.id===selected?'true':'false','aria-hidden':'true'});
   const label=S('title');label.textContent=n(p);g.append(label,S('circle',{r:11,class:'hit'}),S('circle',{r:8.7,class:'halo'}),S('circle',{r:p.custom?5.8:4.8,class:'point'}));svg.append(g);
  }
@@ -76,7 +134,7 @@ function detail(){
  const p=points().find(x=>x.id===selected);
  const entry=$('selection');
  if(!p){
-  entry.replaceChildren(H('p','entry-kicker',region==='china'?bi('中国大陆 · 足迹','MAINLAND CHINA'):bi('世界 · 足迹','WORLD / FOOTPRINTS')),H('h3','entry-name',region==='china'?bi('走过的 28 个省级地区','28 regions visited'):bi('记下的 '+world.length+' 站',world.length+' places logged')),H('p','entry-text',region==='china'?bi('还有三个地方没去过：宁夏、西藏、吉林。点一下圆点，或按名称打开。','Three places I haven’t been: Ningxia, Tibet and Jilin. Pick a dot or browse by name.'):bi('拖动地球换个方向，或从地点列表直接跳过去。','Drag the globe to explore, or choose a place to turn straight to it.')));
+  entry.replaceChildren(H('p','entry-kicker',region==='china'?bi('中国大陆 · 足迹','MAINLAND CHINA'):bi('世界 · 足迹','WORLD / FOOTPRINTS')),H('h3','entry-name',region==='china'?bi('记下了 '+mainland.length+' 处国内足迹',mainland.length+' mainland entries'):bi('国内外共 '+globeEntries.length+' 条足迹',globeEntries.length+' entries around the world')),H('p','entry-text',region==='china'?bi('走过 '+visitedRegionCount+' 个省级地区。可以点地图，也可以按省份找具体地点。','I’ve visited '+visitedRegionCount+' province-level regions. Pick a dot or browse by province.'):bi('拖动地球换个方向，或从地点列表直接跳过去。','Drag the globe to explore, or choose a place to turn straight to it.')));
  }else{
   const type=p.approx?bi('大致位置','APPROXIMATE LOCATION'):p.custom?bi('本机记录','LOCAL PIN'):p.done?bi('去过','VISITED'):bi('还没去过','NOT YET VISITED');
   const note=p.note?bi(...p.note):p.custom?bi('只有这个浏览器能看到这个点。','Only this browser can see this pin.'):p.regional?bi('按省级地区记录，圆点不代表去过图上对应的城市。','Logged by region. The dot does not imply a visit to a specific city.'):'';
@@ -90,19 +148,31 @@ function panel(){
  $('chinaBtn').setAttribute('aria-pressed',String(region==='china'));$('worldBtn').setAttribute('aria-pressed',String(region==='world'));
  $('figureNumber').textContent=region==='china'?bi('图一','FIG. 01'):bi('图二','FIG. 02');
  $('mapMode').textContent=region==='china'?bi('中国足迹','MAINLAND CHINA'):bi('世界足迹','WORLD');
- $('mapNote').textContent=region==='china'?bi('国内按中国大陆省级地区记录。港澳台及具体城市暂未单列。','Mainland China is logged by province-level region. Hong Kong, Macao, Taiwan and individual cities are not listed separately yet.'):bi('实心点是明确地点，空心环是国家级记录。点位之间不连线，不假设旅行顺序。','Solid dots mark named places. Rings are country-level entries. No routes or trip order are inferred.');
+ $('mapNote').textContent=region==='china'?bi('可以按省份查看城市、景点和地区。只有省级记录的地方用省级点位示意。','Browse cities, sights and areas by province. Region markers stand in where no individual places are listed.'):bi('实心点是具体地点，空心环表示大致位置。国内足迹也可切到「中国」按省份查看。','Solid dots mark specific places. Rings mark approximate locations. Switch to China to browse by province.');
  const legend=$('legend');legend.replaceChildren(H('i'),document.createTextNode(bi('去过','Visited')));
  if(region==='china')legend.append(H('i','off'),document.createTextNode(bi('还没去','Not yet')));
- else legend.append(H('i','off'),document.createTextNode(bi('大致位置','Approximate')));
+ legend.append(H('i','off'),document.createTextNode(bi('大致位置','Approximate')));
  if(local.length)legend.append(H('i','draft-dot'),document.createTextNode(bi('本机','Local')));
  const button=p=>{const b=H('button','',n(p));b.type='button';b.dataset.pin=p.id;b.addEventListener('click',()=>choose(p.id));return b;};
- const rendered=points(), marker=p=>p.zone||'local';
- $('places').replaceChildren(...(region==='china'?rendered.map(button):zones.map(([id,zh,en])=>{
-  const inZone=rendered.filter(p=>marker(p)===id); if(!inZone.length)return null;
-  const group=H('div','zone'), caption=H('p','zone-caption',bi(zh,en)), list=H('div','zone-list');
-  list.append(...inZone.map(button));group.append(caption,list);return group;
- }).filter(Boolean)));
- syncView();globe?.set(world.concat(local),lang);draw();detail();paintLocal();
+ const rendered=points();
+ const group=(title,entries)=>{
+  const block=H('div','zone'), caption=H('p','zone-caption',title), list=H('div','zone-list');
+  list.append(...entries.map(button));block.append(caption,list);return block;
+ };
+ const localPins=rendered.filter(p=>p.custom);
+ const groups=region==='china'?[
+  ...regions.filter(p=>p.done).map(p=>{
+   const places=rendered.filter(item=>item.province===p.id);
+   return group(n(p),places.length?places:[p]);
+  }),
+  group(bi('还没去','Not yet visited'),regions.filter(p=>!p.done)),
+  ...(localPins.length?[group(bi('本机','Local'),localPins)]:[])
+ ]:zones.flatMap(([id,zh,en])=>{
+  const places=rendered.filter(p=>(p.zone||'local')===id);
+  return places.length?[group(bi(zh,en),places)]:[];
+ });
+ $('places').replaceChildren(...groups);
+ syncView();globe?.set(globeEntries.concat(local),lang);draw();detail();paintLocal();
 }
 function syncView(){
  const isGlobe=region==='world'&&!$('draft').open&&!!globe;
@@ -126,13 +196,13 @@ function setLanguage(){
  $('regions').setAttribute('aria-label',bi('地图范围','Map views'));svg.setAttribute('aria-label',bi('足迹地图，也可用旁边的地点列表','Travel map with a browsable list of places'));
  $('selection').closest('aside').querySelector('details').setAttribute('aria-label',bi('地点索引','Place index'));
  $('globalCount').textContent=world.length;
- $('mainlandCount').textContent=regions.filter(p=>p.done).length;
+ $('mainlandCount').textContent=visitedRegionCount;
  $('globeTools').setAttribute('aria-label',bi('地球操作','Globe controls'));
  $('zoomIn').setAttribute('aria-label',bi('放大','Zoom in'));$('zoomOut').setAttribute('aria-label',bi('缩小','Zoom out'));
  $('globe').setAttribute('aria-label',bi('可旋转的足迹地球。用方向键旋转，按加减键缩放，地点列表可选择点位。','Rotatable travel globe. Arrow keys turn, plus and minus zoom. Choose a location from the list.'));
  $('pinStatus').textContent='';panel();
 }
-for(const r of ['china','world'])$(r+'Btn').addEventListener('click',()=>{if(r===region)return;region=r;selected=null;panel()});
+for(const r of ['china','world'])$(r+'Btn').addEventListener('click',()=>{if(r===region)return;region=r;if(!points().some(p=>p.id===selected))selected=null;panel();if(r==='world'&&selected)choose(selected)});
 $('language').addEventListener('click',()=>{
  lang=bi('en','zh');const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);setLanguage();
 });
