@@ -85,7 +85,7 @@
       ctx.fillStyle='#ffe0a1';ctx.fillRect(mx+left*k,my+up*k,Math.max(1.5,cameraW*k),Math.max(1.5,cameraH*k));
       ctx.fillStyle='#ddd3bc';ctx.font='10px monospace';ctx.fillText('WORLD',mx,my+100);
       const n=(Math.ceil(right)-Math.floor(left))*(Math.ceil(bottom)-Math.floor(up));
-      outputs.world.value=number(mapSize*mapSize);outputs.visible.value=number(n);outputs.outside.value=(100*(1-n/(mapSize*mapSize))).toFixed(1)+'%';
+      outputs.world.value=number(mapSize*mapSize);outputs.visible.value=number(n);outputs.outside.value=(100*(1-n/(mapSize*mapSize))).toFixed(mapSize>=1024?3:1)+'%';
     }
     function sync(){
       lab.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===mapSize)));
@@ -116,18 +116,14 @@
     pipeline.querySelector('.case-lead').textContent=t('地图不是一张大图片，而是数字组成的网格。JSON 提供贴图、瓦片尺寸与地图尺寸；C++ 根据编号寻找对应的像素瓦片，再按行列构建地图。','A map is a grid of numbers, not one giant image. JSON describes the texture, tile size and dimensions; C++ looks up tile IDs and places them by row and column.');
     const comic=document.createElement('div');comic.className='sky-comic';
     comic.innerHTML=`<article class="sky-panel"><div class="sky-comic-kicker">FRAME 01 / DATA</div><h3>${t('我是谁？','Who am I?')}</h3><div class="sky-panel-visual"><pre>{
-  "tileSize": 16,
-  "mapSize": {
-    "width": 4,
-    "height": 3
-  },
-  "layers": [{
-    "data": [
-      4, 5, 6, 7,
-      84, <span class="sky-hi">97</span>, 9, 82,
-      12, 13, 14, 15
-    ]
-  }]
+ "tileset": "tilesheet.png",
+ "tileSize": 16,
+ "mapSize": {"width":4,"height":3},
+ "layers": [{"data": [
+   4, 5, 6, 7,
+   84, <span class="sky-hi">97</span>, 9, 82,
+   12, 13, 14, 15
+ ]}]
 }</pre></div><p class="sky-speech"><i class="sky-character" aria-hidden="true"></i>${t('“我在 JSON 里只是一个编号：97。”','“In JSON, I’m just a number: 97.”')}</p></article>
     <article class="sky-panel"><div class="sky-comic-kicker">FRAME 02 / ATLAS</div><h3>${t('找到我的像素','Find my pixels')}</h3><div class="sky-panel-visual"><canvas data-comic="atlas" aria-label="${t('瓦片图集中的第97号瓦片','Tile 97 highlighted in the sprite atlas')}"></canvas></div><p class="sky-speech"><i class="sky-character" aria-hidden="true"></i>${t('“一行 12 格！97 ÷ 12，定位到第 8 行、第 1 列。”','“12 tiles per row. ID 97 points to row 8, column 1.”')}</p></article>
     <article class="sky-panel"><div class="sky-comic-kicker">FRAME 03 / MAP</div><h3>${t('去世界里的位置','Take my place')}</h3><div class="sky-panel-visual"><canvas data-comic="map" aria-label="${t('数据变为 4 × 3 像素地图','Data becomes a 4 by 3 pixel map')}"></canvas></div><p class="sky-speech"><i class="sky-character" aria-hidden="true"></i>${t('“我是 data[5]，地图坐标 (1,1)，像素位置 (16,16)！”','“I’m data[5]: grid (1,1), pixel (16,16)!”')}</p></article>`;
@@ -165,15 +161,15 @@
       <button data-fc aria-pressed="false">${t('启用剔除','Enable culling')}</button><output data-count>—</output></div></div>
       <p class="sky-frustum-caption">${t('上方为三维视锥的俯视截面教学图。完整三维视锥由近、远、左、右、上、下六个平面限定；真正的物体剔除通常还需利用包围盒或包围球进行相交测试。此处仅比较对象中心，不声称是原项目 OpenGL 源码。','This is a top-view teaching diagram of the 3D viewing frustum. A full 3D frustum has six planes (near, far, left, right, top, bottom); real object culling typically also tests bounding boxes or spheres. This diagram classifies centers only; it is not the original OpenGL implementation.')}</p>`;
     camera.append(fr);
-    const fc=fr.querySelector('canvas'),fW=600,fH=306,fctx=setupCanvas(fc,fW,fH);
+    const fc=fr.querySelector('canvas'),fW=600,fH=360,fctx=setupCanvas(fc,fW,fH);
     let angle=0,fov=58,fcull=false,fSeen=false,fRaf=0,fLast=0,fTime=0;
-    const dots=Array.from({length:28},(_,i)=>({x:155+(i*71%412),y:21+(i*53%264),r:8+(i%3)*2}));
+    const dots=Array.from({length:28},(_,i)=>({x:128+(i*71%420),y:24+(i*53%312),r:8+(i%3)*2}));
     function fDraw(){
       fctx.clearRect(0,0,fW,fH);
       fctx.lineWidth=1;fctx.strokeStyle='#a4ae9a36';
       for(let x=24;x<fW;x+=30){fctx.beginPath();fctx.moveTo(x,0);fctx.lineTo(x,fH);fctx.stroke();}
       for(let y=4;y<fH;y+=30){fctx.beginPath();fctx.moveTo(0,y);fctx.lineTo(fW,y);fctx.stroke();}
-      const cx=72,cy=fH/2,r=angle*Math.PI/180,spread=Math.tan(fov*Math.PI/360),near=34,far=400;
+      const cx=72,cy=fH/2,r=angle*Math.PI/180,spread=Math.tan(fov*Math.PI/360),near=34,far=300;
       const project=(forward,side)=>[cx+Math.cos(r)*forward-Math.sin(r)*side,cy+Math.sin(r)*forward+Math.cos(r)*side];
       const poly=[project(near,-spread*near),project(far,-spread*far),project(far,spread*far),project(near,spread*near)];
       fctx.beginPath();poly.forEach(([x,y],i)=>i?fctx.lineTo(x,y):fctx.moveTo(x,y));fctx.closePath();const gr=fctx.createLinearGradient(cx,cy,540,cy);gr.addColorStop(0,'#afc9aa20');gr.addColorStop(1,'#95cab047');fctx.fillStyle=gr;fctx.fill();fctx.strokeStyle='#9ccdaf';fctx.lineWidth=2;fctx.stroke();

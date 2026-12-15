@@ -66,3 +66,13 @@ body[data-project="skytiles"] .case-layout{margin-top:clamp(38px,6vw,80px)}
 @media(max-width:900px){.sky-comic{grid-template-columns:1fr}.sky-panel{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}.sky-panel .sky-comic-kicker,.sky-panel h3{grid-column:1}.sky-panel-visual{grid-column:2;grid-row:1/4;min-height:145px;height:auto}.sky-speech{grid-column:1;align-self:end}.sky-frustum-visual{grid-template-columns:1fr}.sky-frustum-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}}
 @media(max-width:500px){.sky-lab-top,.sky-lab-footer{padding:12px}.sky-commands{gap:5px}.sky-commands button{font-size:11px;padding:7px 8px;min-height:34px}.sky-readings{gap:6px}.sky-stat small{font-size:9px}.sky-stat output{font-size:.92rem}.sky-lab-note{font-size:11px}.sky-panel{padding:11px;gap:7px}.sky-panel-visual{min-height:135px}.sky-panel-visual pre{font-size:8px}.sky-speech{font-size:11px;padding:8px 5px;gap:5px}.sky-character{width:32px}.sky-panel h3{font-size:.98rem}.sky-step-control span{flex-basis:100%;order:1}}
 @media(prefers-reduced-motion:reduce){.sky-panel{transition:none}.sky-panel.active .sky-character{animation:none}}
+
+/* Keep comic controls in the same palette as the lab, and show the complete JSON sample. */
+.sky-step-control{--gold:#f4ce8e;--ink:#f5e9cf}
+.sky-panel-visual{height:178px}
+.sky-panel-visual pre{font:clamp(9px,.83vw,11px)/1.52 var(--mono);place-self:center;max-height:100%;max-width:100%;overflow:auto}
+.sky-panel.active .sky-hi{animation:sky-code-glow 1.8s ease-in-out infinite}
+@keyframes sky-code-glow{0%,100%{color:#ffe3a1}50%{color:#fff9d7;text-shadow:0 0 10px #f7c579}}
+@media(max-width:900px){.sky-panel-visual{height:178px}}
+@media(max-width:500px){.sky-panel{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto}.sky-panel .sky-comic-kicker,.sky-panel h3,.sky-panel-visual,.sky-speech{grid-column:1;grid-row:auto}.sky-panel-visual pre{font:11px/1.5 var(--mono)}.sky-panel-visual{height:178px}.sky-speech{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.sky-panel.active .sky-hi{animation:none}}
