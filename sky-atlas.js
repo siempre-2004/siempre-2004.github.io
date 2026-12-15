@@ -199,6 +199,21 @@
     const ref=document.createElement('details');ref.className='sky-reference';ref.innerHTML=`<summary>${t('补充观看：OpenGL 视锥剔除参考录像（12 秒）','Optional reference: OpenGL frustum culling (12 seconds)')}</summary><p>${t('用户提供的三维参考录像，用于补充理解视锥；不代表 SkyTiles 的真实实机运行。点击展开才会加载。','Provided 3D reference footage, not SkyTiles gameplay. Loads only when expanded.')}</p><div data-video-slot></div>`;camera.append(ref);
     listen(ref,'toggle',()=>{const slot=ref.querySelector('[data-video-slot]');if(ref.open&&!slot.firstChild){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.width=1192;v.height=656;v.src='../assets/skytiles/frustum-reference.mp4';slot.append(v);}else if(!ref.open){slot.querySelector('video')?.pause();}});
 
+    const footage=document.createElement('section');
+    footage.id='footage';
+    footage.style.cssText='margin:40px 0;scroll-margin-top:30px';
+    footage.innerHTML=`<h2 style="font:normal clamp(24px,3vw,36px) var(--serif)">${t('实机录像','Gameplay footage')}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:22px;margin-top:20px"></div>`;
+    for(const [src,title,caption] of [
+      ['skytiles/maps-clean',t('地图切换与重排 · 22 秒','Map changes · 22 s'),t('观察地图切换时瓦片密度的变化。后半段用暖棕色遮住了画面边缘。','Watch the tile density change. The edges are masked in brown in the second half.')],
+      ['sky-film/camera',t('相机移动与回正 · 10 秒','Camera movement · 10 s'),t('留意两侧露出的天空，观察地图如何回到视窗中央。','Follow the sky at the edges as the map returns to the centre.')]
+    ]){
+      const fig=document.createElement('figure');fig.style.cssText='margin:0;min-width:0';
+      fig.innerHTML=`<video controls playsinline preload="none" poster="../assets/skytiles/tile-world.png" aria-label="${title}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#312821;border-radius:10px" src="../assets/${src}.mp4"></video><figcaption style="margin-top:12px;line-height:1.7"><strong>${title}</strong><br><span style="color:var(--muted);font-size:13px">${caption}</span></figcaption>`;
+      footage.querySelector('div').append(fig);
+    }
+    document.querySelector('#overview').after(footage);
+    const jump=document.createElement('a');jump.href='#footage';jump.textContent=t('观看实机录像 ↓','Watch gameplay ↓');jump.style.cssText='display:inline-block;margin-top:18px;text-decoration:underline;text-underline-offset:5px';
+    lab.before(jump);
     const onAtlas=()=>{draw();comicDraw();};listen(atlas,'load',onAtlas);if(atlas.complete)onAtlas();
     cleanup=()=>{stop();cancelAnimationFrame(fRaf);clearInterval(comicTimer);listeners.forEach(fn=>fn());observers.forEach(o=>o.disconnect());};
   });
