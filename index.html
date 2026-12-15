@@ -295,13 +295,29 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 @keyframes starGlow{0%,100%{opacity:.34;filter:none}48%{opacity:1;filter:drop-shadow(0 0 3px #ffce68)}}
 #home #beichen-entry:is(:hover,:focus-visible) .beichen-light{animation:none;opacity:1;filter:drop-shadow(0 0 5px #ffc853)}
 #song-dragon .dj-dragon-cue{opacity:.48;border:0}
-#work #algo-link:before{content:"";position:absolute;top:-19px;left:13px;width:32px;height:32px;background:url('./assets/skytiles/tilesheet.png') -32px -256px/384px 352px no-repeat;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%}
-#work #algo-link.land:before{animation:landOnTitle 1.2s ease-out both}
-#work #algo-link:is(:hover,:focus-visible):before{animation:hopAgain .64s ease-out}
-@keyframes landOnTitle{0%{opacity:0;transform:translate(-26px,8px)}18%{opacity:1}42%{transform:translate(-12px,-22px) rotate(9deg)}76%{transform:scale(1.14,.82)}88%{transform:translateY(-4px)}100%{transform:none}}
-@keyframes hopAgain{40%{transform:translate(6px,-14px) rotate(8deg)}80%{transform:scale(1.1,.9)}}
 @media(max-width:650px){#work .work-bottom{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){#work #algo-link:before,#home #beichen-entry .beichen-light{animation:none!important}#work .project .project-image,#work .project .project-image .image-action{transition:none;translate:none;transform:none}}
+</style><style>
+body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:#b9d6cf}
+#work .project .project-links a{color:var(--muted)!important;font-weight:400;font-size:13px!important}
+#work .project .project-links a:first-child{color:var(--portal)!important;font-size:16px!important;font-weight:650}
+#work .project .project-links a:hover{color:var(--ink)!important}
+#work .project .project-image .image-action{color:#e0f6eb}
+#work .project .project-image:is(:hover,:focus-visible,:active) .image-action{background:#bde7dc}
+#home #beichen-entry .chart-script{font-size:12px;fill:currentColor}
+#home #beichen-entry .beichen-light{color:var(--portal);animation:polarLight 4s ease-in-out infinite}
+#home #beichen-entry:is(:hover,:focus-visible) .beichen-light{filter:drop-shadow(0 0 4px #82cfc7)}
+@keyframes polarLight{0%,100%{opacity:.42}50%{opacity:1;filter:drop-shadow(0 0 4px #86d7ce)}}
+.north-craft{opacity:0;animation:launchNorth 12s infinite}
+#beichen-entry:is(:hover,:focus-visible) .north-craft{animation:launchNow 1.9s both}
+@keyframes launchNorth{0%,70%{opacity:0;transform:scale(.2)}74%{opacity:1;transform:translate(10px,-12px) rotate(-36deg)}88%,100%{opacity:0;transform:translate(95px,-40px) rotate(4deg)}}
+@keyframes launchNow{0%{opacity:0;transform:scale(.25)}20%{opacity:1;transform:translate(12px,-13px) rotate(-36deg)}75%{opacity:1}100%{opacity:0;transform:translate(108px,-39px) rotate(8deg)}}
+#about #portrait-atlas .portrait-note{display:block;position:relative;width:fit-content;max-width:100%;margin:48px auto 12px;padding-left:36px;text-align:center;transform:none;font:500 clamp(16px,1.5vw,21px)/1.55 var(--serif)!important;color:var(--ink)!important}
+#portrait-atlas .portrait-note:before{content:"";position:absolute;left:42px;top:-22px;width:2px;height:2px;box-shadow:14px 0px #302834,16px 0px #302834,18px 0px #302834,20px 0px #302834,22px 0px #302834,24px 0px #302834,10px 2px #302834,12px 2px #302834,14px 2px #ffe6a4,16px 2px #ffe6a4,18px 2px #ffe6a4,20px 2px #ffe6a4,22px 2px #ffe6a4,24px 2px #ffe6a4,26px 2px #302834,28px 2px #302834,8px 4px #302834,10px 4px #ffe6a4,12px 4px #ffe6a4,14px 4px #ffe6a4,16px 4px #ffe6a4,18px 4px #ffe6a4,20px 4px #ffe6a4,22px 4px #ffe6a4,24px 4px #ffe6a4,26px 4px #ffe6a4,28px 4px #ffe6a4,30px 4px #302834,8px 6px #302834,10px 6px #deaa61,12px 6px #deaa61,14px 6px #deaa61,16px 6px #deaa61,18px 6px #deaa61,20px 6px #deaa61,22px 6px #deaa61,24px 6px #deaa61,26px 6px #deaa61,28px 6px #deaa61,30px 6px #302834,4px 8px #302834,6px 8px #302834,8px 8px #b94f60,10px 8px #b94f60,12px 8px #b94f60,14px 8px #b94f60,16px 8px #b94f60,18px 8px #b94f60,20px 8px #b94f60,22px 8px #b94f60,24px 8px #b94f60,26px 8px #b94f60,28px 8px #b94f60,30px 8px #b94f60,32px 8px #302834,34px 8px #302834,2px 10px #302834,4px 10px #deaa61,6px 10px #deaa61,8px 10px #deaa61,10px 10px #deaa61,12px 10px #deaa61,14px 10px #deaa61,16px 10px #deaa61,18px 10px #deaa61,20px 10px #deaa61,22px 10px #deaa61,24px 10px #deaa61,26px 10px #deaa61,28px 10px #deaa61,30px 10px #deaa61,32px 10px #deaa61,34px 10px #deaa61,36px 10px #302834,4px 12px #302834,6px 12px #302834,8px 12px #724330,10px 12px #724330,12px 12px #724330,14px 12px #724330,16px 12px #724330,18px 12px #724330,20px 12px #724330,22px 12px #724330,24px 12px #724330,26px 12px #724330,28px 12px #724330,30px 12px #302834,32px 12px #302834,42px 12px #302834,44px 12px #302834,46px 12px #302834,6px 14px #302834,8px 14px #724330,10px 14px #724330,12px 14px #ffcb9d,14px 14px #ffcb9d,16px 14px #ffcb9d,18px 14px #ffcb9d,20px 14px #ffcb9d,22px 14px #ffcb9d,24px 14px #ffcb9d,26px 14px #724330,28px 14px #302834,38px 14px #302834,40px 14px #302834,42px 14px #73987b,44px 14px #73987b,46px 14px #302834,6px 16px #302834,8px 16px #724330,10px 16px #ffcb9d,12px 16px #302834,14px 16px #ffcb9d,16px 16px #ffcb9d,18px 16px #ffcb9d,20px 16px #ffcb9d,22px 16px #302834,24px 16px #ffcb9d,26px 16px #724330,28px 16px #302834,34px 16px #302834,36px 16px #302834,38px 16px #73987b,40px 16px #73987b,42px 16px #73987b,44px 16px #73987b,46px 16px #302834,6px 18px #302834,8px 18px #724330,10px 18px #ffcb9d,12px 18px #ffcb9d,14px 18px #ffcb9d,16px 18px #e88a79,18px 18px #e88a79,20px 18px #ffcb9d,22px 18px #ffcb9d,24px 18px #ffcb9d,26px 18px #724330,28px 18px #302834,30px 18px #302834,32px 18px #302834,34px 18px #73987b,36px 18px #73987b,38px 18px #73987b,40px 18px #73987b,42px 18px #73987b,44px 18px #302834,46px 18px #302834,48px 18px #302834,6px 20px #302834,8px 20px #302834,10px 20px #ffcb9d,12px 20px #ffcb9d,14px 20px #ffcb9d,16px 20px #ffcb9d,18px 20px #ffcb9d,20px 20px #ffcb9d,22px 20px #ffcb9d,24px 20px #ffcb9d,26px 20px #302834,28px 20px #73987b,30px 20px #73987b,32px 20px #73987b,34px 20px #73987b,36px 20px #73987b,38px 20px #73987b,40px 20px #73987b,42px 20px #73987b,44px 20px #724330,46px 20px #724330,48px 20px #302834,4px 22px #302834,6px 22px #73987b,8px 22px #73987b,10px 22px #302834,12px 22px #302834,14px 22px #ffcb9d,16px 22px #ffcb9d,18px 22px #ffcb9d,20px 22px #ffcb9d,22px 22px #302834,24px 22px #302834,26px 22px #73987b,28px 22px #73987b,30px 22px #73987b,32px 22px #73987b,34px 22px #73987b,36px 22px #73987b,38px 22px #73987b,40px 22px #302834,42px 22px #302834,44px 22px #302834,2px 24px #302834,4px 24px #73987b,6px 24px #73987b,8px 24px #73987b,10px 24px #ffcb9d,12px 24px #ffcb9d,14px 24px #302834,16px 24px #302834,18px 24px #302834,20px 24px #73987b,22px 24px #73987b,24px 24px #73987b,26px 24px #ffcb9d,28px 24px #ffcb9d,30px 24px #302834,32px 24px #302834,34px 24px #302834,4px 26px #302834,6px 26px #302834,8px 26px #ffcb9d,10px 26px #ffcb9d,12px 26px #ffcb9d,14px 26px #ffcb9d,16px 26px #302834,18px 26px #302834,20px 26px #302834,22px 26px #ffcb9d,24px 26px #ffcb9d,26px 26px #ffcb9d,28px 26px #ffcb9d,30px 26px #302834,8px 28px #302834,10px 28px #302834,12px 28px #302834,24px 28px #302834,26px 28px #302834,28px 28px #302834;animation:nap 4s ease-in-out infinite;transform-origin:bottom}
+#portrait-atlas .portrait-note:after{content:"";position:absolute;left:0;top:3px;width:30px;height:36px;background:radial-gradient(ellipse at 49% 26%,#78253d 0 8%,transparent 9%),radial-gradient(ellipse at 55% 31%,#ee8590 0 21%,transparent 22%),radial-gradient(ellipse at 35% 30%,#c44c63 0 27%,transparent 28%),radial-gradient(ellipse at 63% 25%,#b43e57 0 26%,transparent 27%),radial-gradient(ellipse at 30% 65%,#799d78 0 15%,transparent 16%),radial-gradient(ellipse at 68% 74%,#729274 0 14%,transparent 15%),linear-gradient(83deg,transparent 46%,#77946b 47% 51%,transparent 52%);transition:transform .4s;transform-origin:bottom}
+#portrait-atlas:hover .portrait-note:after{transform:rotate(-14deg) scale(1.1)}
+@keyframes nap{50%{translate:0 -2px}}
+@media(prefers-reduced-motion:reduce){#home #beichen-entry .beichen-light,.north-craft,#beichen-entry:hover .north-craft,#portrait-atlas .portrait-note:before{animation:none!important}}
 </style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -336,11 +352,11 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
     </svg>
     <svg class="song-chart beichen-layer" viewBox="0 0 560 300" aria-label="星图">
       <a id="beichen-entry" href="https://qg9aomimvjwy.site.creght.cn/?lang=zh" aria-label="北辰 · 打开星星的回信">
-        <rect x="296" y="125" width="67" height="40" rx="18" fill="transparent"/>
+        <rect x="294" y="123" width="78" height="44" rx="18" fill="transparent"/>
         <g class="beichen-light" aria-hidden="true">
           <circle cx="315" cy="145" r="10" fill="none" stroke="currentColor" stroke-width=".65"/>
-          <circle cx="315" cy="145" r="5" fill="url(#gold-orb)"/>
-          <text class="chart-script" x="328" y="148">北辰</text>
+          <circle cx="315" cy="145" r="7.5" fill="#c5f3eb"/>
+          <text class="chart-script" x="331" y="149">北辰</text><g transform="translate(315 145)"><g class="north-craft"><path fill="#dff8ef" d="M-6 -2Q1 -7 10 0Q1 7 -6 2Z"/><path fill="#ce7469" d="M-2 -3L-7 -7 -6 -2M-2 3L-7 7 -6 2"/><circle cx="3" r="2" fill="#376478"/><path d="M-6 -1L-14 0 -6 1" fill="#ffc990"/></g></g>
         </g>
       </a>
     </svg>
@@ -458,7 +474,7 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <script src="./content.js?v=skytiles-motion-1" defer></script>
   <script src="./world.js?v=aef8efa0fcbe" defer></script>
-  <script src="./ambient.js?v=fox-trail-1" defer></script>
+  <script src="./ambient.js?v=rose-flight-1" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js?v=skytiles-motion-1" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
@@ -508,11 +524,6 @@ for(const band of document.querySelectorAll('.music-band')){
   window.addEventListener('portfolio-language',setDragonLanguage);
 })();
 </script>
-<script>
-if('IntersectionObserver' in window){
- const landing=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('land');landing.unobserve(e.target)}},{threshold:.7});
- landing.observe(document.getElementById('algo-link'));
-}
-</script></body>
+</body>
 </html>
 

@@ -357,8 +357,8 @@
   function visitSky(){
     const gem=Math.random()<.5, dir=Math.random()<.5?-1:1;
     const body=gem
-      ? '<path fill="#73b6ad" stroke="#f4e4b1" d="M0 -14 10 -3 6 7 0 14 -8 5 -10 -3Z"/><path fill="#d9f4d7" d="M0 -14 2 -3 -10 -3Z"/><path fill="#426e80" d="M2 -3 10 -3 0 14Z"/>'
-      : '<path fill="#805d50" stroke="#e8b077" d="M-12 -3 -6 -11 4 -10 12 -4 9 6 2 11 -8 7Z"/><path fill="#c5906e" d="M-6 -11 4 -10 0 -3 -12 -3Z"/><path fill="#56454a" d="M0 -3 9 6 2 11 -4 5Z"/>';
+? '<path fill="#f5edce" d="M-11 -6H11V6H-11Z"/><path stroke="#93665c" fill="none" d="M-11 -6L0 2 11 -6"/><circle r="2" fill="#c95865"/>'
+: '<path fill="#a3c1a4" d="M-12 5Q-4 -12 12 -5Q7 9 -12 5"/><path stroke="#466c56" d="M-12 5L9 -4"/>';
     const el=skySvg('<g><path fill="none" stroke="'+(gem?'#8bbcb5':'#d4a074')+'" opacity=".5" d="M-11 -1 Q-35 -5 -67 -1 M-15 3 Q-31 1 -46 4"/></g><g>'+body+'</g>');
     const core=el.lastElementChild;
     core.style.filter=gem?'drop-shadow(0 0 4px #bafbe6) drop-shadow(0 0 9px #58a99e)':'drop-shadow(0 0 3px #df9e65)';
@@ -374,7 +374,7 @@
       v.el.style.transform='translate('+v.x+'px,'+v.y+'px)';
       const angle=Math.atan2(height*2*v.drop*t,v.dir*(width+60))*180/Math.PI;
       v.el.firstElementChild.setAttribute('transform','rotate('+angle+')');
-      v.el.lastElementChild.setAttribute('transform','rotate('+(Math.sin(t*6)*18+v.dir*t*76)+') scale('+(v.gem?1.75:1)+')');
+      v.el.lastElementChild.setAttribute('transform','rotate('+(Math.sin(t*6)*18+v.dir*t*15)+') scale('+(v.gem?1.1:1)+')');
       if(t>=1){v.el.remove();visitor=null;nextVisit=time+rand(22,44);}
     }
     if(!burst)return;
