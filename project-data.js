@@ -1402,11 +1402,6 @@ window.PROJECT_DETAILS = [
       "zh": "基于 raylib 的 C++ 瓦片渲染原型。我实现不同规模的地图读取与切换、相机控制、可见性剔除和瓦片重排，用可操作的画面检查地图与视野之间的关系。",
       "en": "A C++ tile-rendering prototype built with raylib. I implement map loading and switching, camera controls, visibility culling, and tile redistribution to examine the relationship between a map and its view."
     },
-    "hero": "assets/skytiles-cover-2d.webp",
-    "heroCaption": {
-      "zh": "二维像素展示封面 · 瓦片地图与相机视野示意，运行画面见下方。",
-      "en": "2D pixel-art presentation cover · a tile map and camera-viewport illustration; runtime images follow below."
-    },
     "tags": [
       "C++",
       "raylib",
@@ -1455,39 +1450,7 @@ window.PROJECT_DETAILS = [
         "lead": {
           "zh": "JSON 保存地图与瓦片信息。程序读取后生成地图内容，再依据相机与可见范围决定绘制哪些瓦片。",
           "en": "JSON stores map and tile data. The program loads the map, then uses the camera and visible region to determine which tiles to draw."
-        },
-        "flow": {
-          "zh": [
-            "读取 JSON",
-            "构建瓦片地图",
-            "更新相机",
-            "判断可见范围",
-            "raylib 绘制"
-          ],
-          "en": [
-            "Read JSON",
-            "Build the tile map",
-            "Update the camera",
-            "Check visibility",
-            "Draw with raylib"
-          ]
-        },
-        "images": [
-          {
-            "src": "assets/projects/skytiles-map-original.webp",
-            "caption": {
-              "zh": "原始项目画面：大量二维瓦片与地图中的对象。",
-              "en": "Original project image: a dense 2D tile map and its objects."
-            }
-          },
-          {
-            "src": "assets/projects/skytiles-frustum-original.webp",
-            "caption": {
-              "zh": "原始视野演示画面：瓦片集中在当前可见范围。",
-              "en": "Original visibility demonstration: tiles within the current view."
-            }
-          }
-        ]
+        }
       },
       {
         "id": "camera",
@@ -1498,42 +1461,7 @@ window.PROJECT_DETAILS = [
         "lead": {
           "zh": "地图大小变化时，观察区域也需要重新约束。C 键切换范围锁定，锁定状态会跨地图切换保留，再按一次 C 才解除。",
           "en": "Changing map size also changes the relevant view constraints. C toggles camera-range locking; the lock persists across map switches until C is pressed again."
-        },
-        "comparisons": [
-          {
-            "title": {
-              "zh": "相机范围的两种观察状态",
-              "en": "Two views of the camera bounds"
-            },
-            "text": {
-              "zh": "原素材中按 C 前后的画面展示了相机范围操作，以及相机与地图位置之间的关系。",
-              "en": "These original before/after C-key captures document camera-range behavior."
-            },
-            "before": {
-              "src": "assets/projects/skytiles-before.webp",
-              "caption": {
-                "zh": "原始演示图 · 按 C 调整之前的地图与相机视图。",
-                "en": "Original demonstration image · map and camera before the C-key adjustment."
-              }
-            },
-            "after": {
-              "src": "assets/projects/skytiles-after.webp",
-              "caption": {
-                "zh": "原始演示图 · 按 C 调整后的地图与相机视图。",
-                "en": "Original demonstration image · map and camera after the C-key adjustment."
-              }
-            }
-          }
-        ],
-        "images": [
-          {
-            "src": "assets/projects/skytiles-camera-original.webp",
-            "caption": {
-              "zh": "原始相机局部视图，保留地图与背景的空间关系。",
-              "en": "Original local camera view, preserving the map’s relationship to the background."
-            }
-          }
-        ]
+        }
       },
       {
         "id": "controls",
@@ -1585,13 +1513,6 @@ window.PROJECT_DETAILS = [
       }
     ],
     "links": [
-      {
-        "url": "https://huskytiles.creght.site/",
-        "label": {
-          "zh": "打开项目网站",
-          "en": "Open project website"
-        }
-      },
       {
         "url": "https://github.com/siempre-2004/SkyTiles_VisualStudio",
         "label": {
@@ -2133,3 +2054,4 @@ window.PROJECT_DETAILS = [
     "videos": []
   }
 ];
+

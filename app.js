@@ -54,13 +54,10 @@
       <g transform="translate(255 242)" color="#e5c4a7"><g class="sheep-run"><g class="animal-step"><use href="#eco-sheep"/></g></g></g>
       <g transform="translate(225 146) scale(-.82 .82)" color="#accb90"><g class="sheep-graze"><use href="#eco-sheep"/></g></g>
       <g transform="translate(438 288) scale(.83)" color="#99c2c1"><use href="#eco-sheep"/></g></svg>`;
-    if(id==='skytiles')return `<svg class="live-cover sky-cover" viewBox="0 0 640 360" aria-hidden="true"><defs>
-      <clipPath id="sky-window"><rect x="28" y="98" width="584" height="238" rx="3"/></clipPath>
-      <clipPath id="sky-lens"><rect x="192" y="121" width="260" height="190"/></clipPath>
-      <g id="tile-pan"><g class="atlas-pan"><image href="./assets/projects/skytiles-map-original.webp" x="-92" y="12" width="844" height="628"/></g></g></defs>
-      <rect width="640" height="360" fill="#17262c"/><text x="29" y="48" class="scene-title">SkyTiles</text><text x="31" y="75" class="scene-sub">TILE RENDERING  /  CAMERA</text>
-      <g clip-path="url(#sky-window)"><use href="#tile-pan" opacity=".27"/><g clip-path="url(#sky-lens)"><use href="#tile-pan"/></g></g>
-      <path d="M192 144v-23h23m214 0h23v23m0 144v23h-23m-214 0h-23v-23" stroke="#ffe0a5" stroke-width="3" fill="none"/><path d="M317 216h10m-5-5v10" stroke="#fff6d5"/></svg>`;
+    if(id==='skytiles')return `<div class="sky-cover-new" aria-hidden="true">
+      <div class="sky-cover-title"><strong>SkyTiles</strong><small>TILE RENDERING / CAMERA</small></div>
+      <div class="sky-cover-map"><div class="sky-cover-world"></div><div class="sky-cover-lens"></div><span class="sky-cover-reticle">+</span></div>
+      <span class="sky-cover-note">CAM 01 <i></i> LIVE</span></div>`;
     if(id==='limbo')return '<svg class="cover-signal landing" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(370 375) scale(1 .30)"><circle class="landing-echo" r="35"/><circle r="17" opacity=".6"/></g></svg>';
     if(id==='arcade')return '<svg class="cover-signal circuit" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="arcade-cover-trace" d="M195 323h29l20-20h44l28-29v-23" /><use href="#arcade-cover-trace" pathLength="100"/><circle cx="195" cy="323" r="3"/><circle cx="316" cy="251" r="3"/></svg>';
     return '';
@@ -81,7 +78,9 @@
     motionPaused = event.detail.paused;
     grid.classList.toggle('motion-paused', motionPaused);
   });
+  const skyVisibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-playing',e.isIntersecting)),{threshold:.05}) : null;
   function renderProjects(){
+    skyVisibility?.disconnect();
     appearance?.disconnect();
     let additionalStarted=false;
     $('#project-grid').innerHTML=data.projects.filter(p=>filter==='all'||p.category===filter).map(p=>{
@@ -89,6 +88,7 @@
       if(p.additional)additionalStarted=true;
       return `${group}<article class="project ${p.additional?'supporting':'main-work'} ${p.featured?'featured':''}" data-project="${p.id}"><a class="project-image ${p.art?'mesh-art':''} ${p.cover?'project-cover':''}" href="${escape(p.caseStudy)}" aria-label="${escape(p.caseLabel?.[lang]||tr('viewProject'))}: ${escape(p.title[lang])}" ${p.art?'':'data-label="'+escape(p.title[lang])+'"'}>${['prairie','skytiles'].includes(p.id)?'':p.composition?window.renderProjectCover(p.composition,'./',p.alt[lang]):p.art?meshArt():`<img src="./${escape(p.image)}" alt="${escape(p.alt[lang])}" loading="lazy" width="900" height="600" style="object-position:${escape(p.imagePosition||'50% 50%')}"><span class="image-fade"></span>`}${coverSignal(p.id)}<span class="image-number">${p.n}</span><span class="image-action" aria-hidden="true">↗</span></a><div class="project-copy"><div class="project-meta"><span>${escape(p.type[lang])}</span>${p.featured?'<span>'+ (lang==='zh'?'重点项目':'FEATURED') +'</span>':''}</div><h3><a href="${escape(p.caseStudy)}">${escape(p.title[lang])}</a></h3><p class="project-description">${escape(p.description[lang])}</p><div class="tags">${tags(p)}</div><div class="project-links"><a href="${escape(p.caseStudy)}">${escape(p.caseLabel?.[lang]||tr('caseStudy'))} ↗</a>${p.originalSite?external(p.originalSite,p.originalLabel?.[lang]||tr('projectWebsite'),p.originalHint?.[lang]):''}${p.repo?external(p.repo,tr('code')):''}</div></div></article>`;}).join('');
     grid.querySelectorAll('.project').forEach(card => appearance?.observe(card));
+    grid.querySelectorAll('.sky-cover-new').forEach(cover=>skyVisibility?skyVisibility.observe(cover):cover.classList.add('is-playing'));
     $('#project-grid').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('photo-fallback'),{once:true}));
   }
   function applyLanguage(){
@@ -111,3 +111,4 @@
   applyLanguage();
   if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target);}},{threshold:.08});document.querySelectorAll('.section-heading,.about-copy,.about-visual,.contact-main').forEach(el=>{el.classList.add('reveal');observer.observe(el);});}
 })();
+
