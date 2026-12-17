@@ -1527,24 +1527,24 @@ window.PROJECT_DETAILS = [
     "id": "kingdoms",
     "slug": "four-kingdoms",
     "title": {
-      "zh": "Four Kingdoms · 四国",
+      "zh": "四国 · Four Kingdoms",
       "en": "Four Kingdoms"
     },
     "kicker": {
-      "zh": "桌游 / 规则与系统设计",
+      "zh": "策略桌游 / 玩法设计",
       "en": "BOARD GAME / RULES AND SYSTEM DESIGN"
     },
     "summary": {
-      "zh": "联盟带来捷径，也留下背叛的机会。",
+      "zh": "结盟后，敌军也能用你的港口。你还愿意开港吗？",
       "en": "An alliance opens a route—and an opportunity for betrayal."
     },
     "intro": {
-      "zh": "以四国竞争为背景的桌游项目。玩家调兵、守城、结盟和背叛，围绕地图、卡牌与传送港口做选择。设计的核心问题是：怎样让合作值得尝试，又保留选择的代价？",
+      "zh": "蜀、燕、宋、唐各守一座都城。想赢，就得攻下其余三座。可要是为了抢先过河，把守城的人都调走了，谁来守你的后方？",
       "en": "A board-game project about four competing kingdoms. Players deploy troops, defend cities, form alliances, and betray partners through a shared map, cards, and teleport ports. The design asks how to make cooperation appealing while retaining its costs."
     },
     "hero": "assets/projects/kingdoms-board-original.png",
     "heroCaption": {
-      "zh": "原始手绘地图与进攻、治疗、防御卡牌的组合展示；点击查看完整地图。",
+      "zh": "手绘棋盘和三种兵牌。点开可以看完整地图。",
       "en": "Original hand-drawn board and attack, heal, and defense cards, arranged for presentation. Open to inspect the complete board."
     },
     "tags": [
@@ -1555,31 +1555,31 @@ window.PROJECT_DETAILS = [
     "facts": [
       {
         "title": {
-          "zh": "设计重点",
+          "zh": "我关注的问题",
           "en": "FOCUS"
         },
         "text": {
-          "zh": "合作、利益交换与背叛",
+          "zh": "玩家为什么愿意结盟，又会在什么时候反悔？",
           "en": "Cooperation, shared benefits, and betrayal"
         }
       },
       {
         "title": {
-          "zh": "我的工作",
+          "zh": "我负责的部分",
           "en": "MY WORK"
         },
         "text": {
-          "zh": "玩法研究、测试反馈分析与个人报告撰写",
+          "zh": "研究玩法，整理试玩反馈，撰写个人报告",
           "en": "Game-design research, playtest analysis, and the individual report"
         }
       },
       {
         "title": {
-          "zh": "验证方式",
+          "zh": "试玩记录",
           "en": "METHOD"
         },
         "text": {
-          "zh": "五轮测试的观察、问卷与访谈记录",
+          "zh": "五轮试玩的现场观察、问卷和访谈",
           "en": "Observations, questionnaires, and interviews across five playtest iterations"
         }
       }
@@ -1588,37 +1588,37 @@ window.PROJECT_DETAILS = [
       {
         "id": "system",
         "title": {
-          "zh": "把玩家关系写进规则",
+          "zh": "一条河，怎么过？",
           "en": "Put player relationships into the rules"
         },
         "cards": [
           {
             "title": {
-              "zh": "地图与路线",
+              "zh": "先把兵调到岸边",
               "en": "Map and routes"
             },
             "text": {
-              "zh": "地形、关口和港口决定军队如何移动，也决定哪些位置值得争夺或共享。",
+              "zh": "每回合有三个行动点。调一支部队花一点，架桥再花一点。桥要等到下回合才能走，对岸的玩家有时间调兵拦你。",
               "en": "Terrain, passes, and ports shape movement and the value of contested or shared locations."
             }
           },
           {
             "title": {
-              "zh": "卡牌与战斗",
+              "zh": "两军相遇，停下来出牌",
               "en": "Cards and combat"
             },
             "text": {
-              "zh": "攻击、防御、治疗和指令卡提供不同选择，使战斗结果与资源使用相互影响。",
+              "zh": "进攻击败治疗，治疗克制防御，防御挡住进攻。同类牌才比点数。输掉的牌要弃掉，赢的牌留在手里，直到一方无牌可出。",
               "en": "Attack, defense, healing, and command cards link combat decisions to resource use."
             }
           },
           {
             "title": {
-              "zh": "联盟与传送",
+              "zh": "结盟后，谁能走港口？",
               "en": "Alliances and teleportation"
             },
             "text": {
-              "zh": "共享路线可以带来短期利益，也可能让盟友接近自己的腹地。合作和风险来自同一条规则。",
+              "zh": "盟军可以在己方领土上合兵，但双方的港口也会向敌军开放。签约前，最好看看自家港口离都城有多远。",
               "en": "Shared routes provide short-term benefits but may expose a player's territory. The same rule creates cooperation and risk."
             }
           }
@@ -1627,14 +1627,14 @@ window.PROJECT_DETAILS = [
           {
             "src": "assets/projects/kingdoms-board-original.png",
             "caption": {
-              "zh": "四国完整原始地图：保留手绘路线、据点、桥梁与港口。",
+              "zh": "手绘棋盘上的实线连着据点，河道把四国分开。",
               "en": "Complete original Four Kingdoms board, with hand-drawn routes, locations, bridges, and ports."
             }
           },
           {
             "src": "assets/projects/kingdoms-cards-original.png",
             "caption": {
-              "zh": "原始手绘卡牌：进攻、治疗、防御及对应的指令牌。",
+              "zh": "上桌用的兵牌和指令牌。",
               "en": "Original hand-drawn cards: attack, heal, defense, and their command cards."
             }
           }
@@ -1643,41 +1643,41 @@ window.PROJECT_DETAILS = [
       {
         "id": "iteration",
         "title": {
-          "zh": "规则怎样一步步改变",
+          "zh": "试玩后，我们改了三次结盟规则",
           "en": "How the rules changed"
         },
         "lead": {
-          "zh": "原项目记录保留了三轮围绕联盟的调整：先加入合作成本，再修改结盟时机，之后把背叛作为策略空间的一部分。",
+          "zh": "如果开局就能拉一个人入伙，另外两个人还有多少周旋的余地？我们先改结盟的代价，再调整时机。",
           "en": "The project records three alliance-related adjustments: introduce a cost, change the timing, then treat betrayal as part of the strategic space."
         },
         "cards": [
           {
             "title": {
-              "zh": "01 · 给联盟加上成本",
+              "zh": "结盟要拿什么交换？",
               "en": "01 · Give alliances a cost"
             },
             "text": {
-              "zh": "早期版本要求交换城市标记，并限制第一回合结盟，避免两名玩家一开始就联合压制其他人。",
+              "zh": "早期试玩时，双方得交换城池标记，而且第一回合不能结盟。我们想看看，这样能不能避免两家一开局就联手压制另外两家。",
               "en": "Early rules require city-token exchanges and prevent first-round alliances, limiting immediate two-player domination."
             }
           },
           {
             "title": {
-              "zh": "02 · 调整时机与风险",
+              "zh": "给各方留出四个回合",
               "en": "02 · Adjust timing and risk"
             },
             "text": {
-              "zh": "后续记录把结盟起点改为第五回合，并加入联盟港口，让共享通路带来便利，也带来防守压力。",
+              "zh": "后来，玩家要等到第五回合才能正式结盟。到这时大家已经走了几步，谁在河边屯兵，谁的后方空着，都看得更清楚。",
               "en": "Later rules move alliance formation to round five and add alliance ports, balancing access with defensive exposure."
             }
           },
           {
             "title": {
-              "zh": "03 · 保留背叛的选择",
+              "zh": "毁约要赔几座城？",
               "en": "03 · Keep betrayal possible"
             },
             "text": {
-              "zh": "观察到强弱关系会影响结盟意愿后，规则讨论转向中等实力玩家的合作，以及背叛所带来的短期利益和后续风险。",
+              "zh": "盟约还剩几轮，反悔的一方就得赔给盟友几座小城。如果只是在桌上口头答应互不侵犯，反悔就不用赔城。",
               "en": "As relative strength affects willingness to ally, the design shifts toward cooperation between mid-strength players and the benefits and risks of betrayal."
             }
           }
@@ -1686,21 +1686,21 @@ window.PROJECT_DETAILS = [
           {
             "src": "assets/projects/kingdoms-card-evolution.webp",
             "caption": {
-              "zh": "真实卡牌前后版本：由原始牌面与独立注释整理，保留手绘角色。",
+              "zh": "两版手绘卡牌对照，旁边标出了改动。",
               "en": "Documented card versions: original card artwork with separate annotations; hand-drawn characters are preserved."
             }
           },
           {
             "src": "assets/projects/kingdoms-command-iteration.webp",
             "caption": {
-              "zh": "指令反馈记录与规则调整示意；右侧示意不作为真实对局或独立版本截图。",
+              "zh": "指令牌的试玩反馈。右图是修改方案示意。",
               "en": "Command-feedback record and a rule-adjustment illustration; the illustration is not a recorded match or separate version."
             }
           },
           {
             "src": "assets/projects/kingdoms-movement-iteration.webp",
             "caption": {
-              "zh": "移动反馈与港口通路的过程图，由原始记录和地图标注整理。",
+              "zh": "行军路线和港口位置的调整记录。",
               "en": "Movement feedback and port-route process image, assembled from source records and map annotations."
             }
           }
@@ -1709,18 +1709,18 @@ window.PROJECT_DETAILS = [
       {
         "id": "reflection",
         "title": {
-          "zh": "这一项目练习了什么",
+          "zh": "我从试玩里学到了什么",
           "en": "What this project develops"
         },
         "lead": {
-          "zh": "把“合作是否可靠”拆成可玩的规则：玩家能得到什么、需要付出什么、什么时候值得背叛。地图、卡牌和联盟机制需要一起调整，单独改一条规则也可能改变整个局面。",
+          "zh": "整理访谈时，我发现，光问玩家愿不愿意结盟，很难弄清他们在犹豫什么。把当时的棋盘摆回来，问题就具体了。比如，盟友能帮我守住河岸，可开港以后，敌军离我的都城还有几步？",
           "en": "Turn the question of reliable cooperation into playable decisions: what a player gains, what it costs, and when betrayal becomes attractive. Maps, cards, and alliances need to be considered together because one rule can change the whole game."
         },
         "images": [
           {
             "src": "assets/projects/kingdoms-playtest.webp",
             "caption": {
-              "zh": "原始试玩照片：玩家操作团队制作的棋盘与标记。",
+              "zh": "一次试玩现场，大家在手绘棋盘上排兵布阵。",
               "en": "Original playtest photo: players using the team-built board and tokens."
             }
           }
@@ -1731,7 +1731,7 @@ window.PROJECT_DETAILS = [
       {
         "url": "https://hufourkingdoms.creght.site/",
         "label": {
-          "zh": "打开项目网站",
+          "zh": "查看原项目",
           "en": "Open project website"
         }
       }
