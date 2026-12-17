@@ -347,7 +347,7 @@ function modal(){
  if(s){box.innerHTML=s;if(!box.open)box.showModal()}else if(box.open)box.close()
 }
 function draw(){
- clearTimeout(timer);save();board();trail();orders();modal()
+ clearTimeout(timer);save();board();trail();orders();modal();boardLanguage()
  if(!box.open&&!G.setup&&!G.over&&G.turn!==G.h)timer=setTimeout(()=>{ai();draw()},460)
 }
 

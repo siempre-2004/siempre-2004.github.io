@@ -45,7 +45,7 @@ header{border-bottom:1px solid #dcc49440;margin-bottom:14px}header small{letter-
 button.go{background:linear-gradient(105deg,#f4d29d,#edd099);border-color:#e6c28c;color:#342719}
 @keyframes travel{to{stroke-dashoffset:-36}}@keyframes glow{50%{filter:brightness(1.18)}}
 @media(prefers-reduced-motion:no-preference){.trail{animation:travel 1.8s linear infinite}.playing .crest{animation:glow 3s ease infinite}.piece{transition:transform .15s}.dest .dot{animation:glow 1.8s ease infinite}}
-@media(max-width:600px){header{margin-bottom:8px}#orders{padding:12px}.tools{gap:4px}.tools>div{gap:5px}.tools button{font-size:13px;padding:3px 7px}}</style><script>if(self!==parent)document.documentElement.className='inpage'</script>
+@media(max-width:600px){header{margin-bottom:8px}#orders{padding:12px}.tools{gap:4px}.tools>div{gap:5px}.tools button{font-size:13px;padding:3px 7px}}html:lang(en) .crest,html:lang(en) .piece.cap{font:bold clamp(9px,1vw,13px) Georgia}html:lang(en) .card strong{font-size:10px}html:lang(en) #ink text{font-size:13px}html:lang(en) #ink text[y="33"]{font-size:18px}html:lang(en) #ink text[y="59"]{font-size:10px}html:lang(en) #orders .row{gap:5px}html:lang(en) #orders button{padding-inline:8px}html:lang(en) .tools .dim{font-size:11px}html:lang(en) .team small{font-size:11px}html:lang(en) #log{line-height:1.6}@media(min-width:651px) and (max-width:1040px){.inpage .teams{padding-right:220px}}@media(max-width:650px){html:lang(en) .team small{font-size:10px}html:lang(en) .team .crest{float:none}html:lang(en) .inpage .tools button{font-size:12px;padding:3px 5px}}</style><script>if(self!==parent)document.documentElement.className='inpage'</script>
 <style>.inpage body{background:#121914;min-height:0}.inpage body:before,.inpage header nav:first-child{display:none}
 .inpage main{width:100%;padding:12px 14px}
 .inpage header{padding:0;margin:0;border:0;position:absolute;right:14px;top:18px;z-index:8}
@@ -68,12 +68,12 @@ button.go{background:linear-gradient(105deg,#f4d29d,#edd099);border-color:#e6c28
 @media(max-width:1040px){.inpage #layout{display:block}.inpage aside{padding-top:18px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}.inpage header{position:static;float:right;margin:5px 0 0 5px}.inpage .teams{padding-right:118px}.inpage #stage{clear:both;max-height:540px}.inpage #board{min-width:730px}.inpage #orders h2{padding-top:0;border:none}}
 @media(max-width:650px){.inpage main{padding:8px}.inpage .teams{padding:0;clear:both}.inpage header{margin:0 0 6px}.inpage #stage{max-height:365px}.inpage aside{display:block}.inpage .team small{font-size:10px}.inpage .crest{width:25px;height:25px;font-size:14px}.inpage .tools button{padding:3px 6px}.inpage #log{max-height:100px}.inpage #orders{gap:7px}}
 </style>
-<main><header><nav><a href="../four-kingdoms.html">← 作品</a><h1>四国</h1><small>FOUR KINGDOMS</small></nav><nav><button data-act="help">规则</button><button data-act="new">新对局</button></nav></header>
+<main><header><nav><a href="../four-kingdoms.html">← 作品</a><h1>四国</h1><small>FOUR KINGDOMS</small></nav><nav><button id="switch-lang"></button><button data-act="help">规则</button><button data-act="new">新对局</button></nav></header>
 <div id="layout"><div><div class="teams" id="teams"></div>
 <div id="stage"><div id="board"><img style="left:0;top:0" src="shu.jpg" alt="蜀国高原"><img style="left:50%;top:0" src="yan.jpg" alt="燕国冰原"><img style="left:0;top:50%" src="tang.jpg" alt="唐国丘陵"><img style="left:50%;top:50%" src="song.jpg" alt="宋国平原"><svg id="ink" viewBox="0 0 1200 848"></svg><svg id="roads" viewBox="0 0 1200 848"></svg><div id="pieces"></div></div></div>
 <div class="tools"><div class="row"><button data-act="minus">−</button><button data-act="home">回本国</button><button data-act="plus">＋</button><button data-act="ids">编号</button><button id="art" data-act="art">看原画</button></div><span class="dim">方印 都城　圆棋 兵力　金杠 你的部队</span></div></div>
 <aside><div class="panel" id="orders"></div><div class="panel"><h3>军报</h3><div id="log" aria-live="polite"></div></div></aside></div>
-<dialog id="modal"></dialog></main><script src="match.js?v=2"></script><script>
+<dialog id="modal"></dialog></main><script>try{document.documentElement.dataset.preferred=localStorage.getItem('zh-portfolio-language')||'zh'}catch{}</script><script src="language.js?v=5"></script><script src="match.js?v=5"></script><script>
 if(parent!==self){
  const main=document.querySelector('main')
  new ResizeObserver(()=>parent.postMessage({boardHeight:main.getBoundingClientRect().height},location.origin)).observe(main)

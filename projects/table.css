@@ -32,3 +32,17 @@
 .fan i:last-child{transform:translate(44%,8%) rotate(15deg);background-position:50% 100%}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.fan:hover i:nth-child(2){transform:translateY(-15%) rotate(-3deg)}}
 @media(max-width:760px){#case-app .case-card{grid-template-columns:25px 1fr;gap:8px}#case-app .case-card p{grid-column:2}.hand-study{grid-template-columns:1fr;gap:30px}.fan{width:86%;margin:auto}#case-app .case-top .case-summary{line-height:1.65}.table-bar button{font-size:13px}#campaign{height:900px}}.table-area.wide{position:fixed;inset:0;z-index:10000;max-width:none;overflow:auto;background:#121914;padding:10px}.table-area:is(.wide,:fullscreen) .table-bar{position:sticky;bottom:0;background:#121914;color:#e9e4d6;padding:5px 12px}
+#case-app #reflection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:clamp(25px,4vw,70px);align-content:center;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,80px)}
+#case-app #reflection>*{grid-column:2}
+#case-app #reflection .case-gallery.single{grid-column:1;grid-row:1/7;align-self:center;display:block;width:100%;max-width:442px;margin:0 auto}
+#case-app #reflection .case-figure{width:100%;margin:0}
+#case-app #reflection .zoom-image{display:block;position:relative;width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:442/438;padding:0;background:transparent;overflow:hidden;border-radius:3px}
+#case-app #reflection .zoom-image img{display:block;position:static;inset:auto;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto;transform:none}
+#case-app #reflection .case-lead{align-self:start;margin-bottom:0}
+#case-app #reflection figcaption{line-height:1.7;padding-top:12px}
+#case-app .english-line{font:italic 21px/1.35 Georgia,serif;opacity:.75;letter-spacing:.01em;margin:14px 0 7px}
+#case-app .photo-en{display:block;font:italic 15px/1.5 Georgia,serif;opacity:.82}
+#case-app :is(#system,#reflection,#iteration):has(.english-line)>.eyebrow{display:none}
+#case-app #reflection .english-line{align-self:end}
+#case-app #reflection h2{align-self:start}
+@media(max-width:760px){#case-app #reflection{display:flex;flex-direction:column}#case-app #reflection .case-gallery.single{margin-top:24px}#case-app #reflection .english-line{align-self:start}}
