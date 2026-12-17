@@ -15,7 +15,7 @@ function mount(){
  const b=e.target.closest('button')
  if(!b||drag)return
  const {pick,drop,action}=b.dataset
- if(pick){if(pick!=='army')fight(+pick);else{sel='army';b.classList.add('selected');box.querySelector('[role=status]').textContent=guide()}return}
+ if(pick){if(pick!=='army'){fight(+pick);draw()}else{sel='army';b.classList.add('selected');box.querySelector('[role=status]').textContent=guide()}return}
  if(drop)move(+drop)
  if(action==='reset')reset()
  if(action==='build'&&pos===1&&!bridge&&ap>0){bridge=1;ap--}
