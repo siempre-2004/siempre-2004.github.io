@@ -11,13 +11,17 @@ const galleryPage=()=>{
  const frame=table.firstElementChild
  let bar=el('div','table-bar','<button type="button" id="learn">'+t('第一次玩？试试两回合渡河','Learn to cross the river')+' ↓</button><button id="widen" type="button">'+t('放大棋盘','Expand board')+' ⤢</button>')
  table.append(bar)
- bar.lastElementChild.onclick=()=>{if(table.requestFullscreen)table.requestFullscreen().catch(()=>frame.contentWindow.focus());else frame.contentWindow.location.href='./war/index.html'}
+ const expand=bar.lastElementChild
+ const resize=()=>{const wide=document.fullscreenElement===table||table.classList.contains('wide');expand.textContent=wide?t('收起棋盘','Collapse board'):t('放大棋盘 ⤢','Expand board ⤢')}
+ const fallback=()=>{table.classList.toggle('wide');resize()}
+ expand.onclick=()=>{if(document.fullscreenElement===table)document.exitFullscreen();else if(table.requestFullscreen)table.requestFullscreen().catch(fallback);else fallback()}
+ document.onfullscreenchange=resize
  const tut=document.getElementById('ford')
  if(tut){
  let fold=el('details','lesson','<summary>'+t('渡河练习','Crossing tutorial')+'</summary>')
  table.append(fold);fold.append(tut)
  bar.firstElementChild.onclick=()=>{fold.open=!fold.open;if(fold.open)fold.scrollIntoView({block:'start',behavior:'smooth'})}
- if(location.hash==='#ford')fold.open=true
+ if(location.hash==='#ford'){fold.open=true;fold.scrollIntoView()}
  }
  const archive=(section,label)=>{
  let gallery=section.querySelector('.case-gallery')
@@ -29,7 +33,7 @@ const galleryPage=()=>{
  const system=document.getElementById('system'),iteration=document.getElementById('iteration')
  const old=archive(system,t('翻看手绘棋盘和六张原牌','See the original board and six cards'))
  const hero=document.querySelector('.case-hero')
- if(hero)hero.remove()
+ if(hero)hero.hidden=true
  archive(iteration,t('查看三份原始记录 · 卡牌、问卷与路线','Open the three original design sheets'))
  iteration.querySelector('h2').textContent=t('开港以后，谁先过河？','Who crosses first when the ports open?')
  iteration.querySelector('.case-lead').textContent=t('原想让盟军走条近路，试玩时却发现，离港口最近的可能是敌军。于是，签约前还得往自家都城的方向看一眼。','The shortcut was meant for allies. But the nearest army might be an enemy. Before signing, take a look at the road back to your capital.')

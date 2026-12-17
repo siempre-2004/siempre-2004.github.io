@@ -1,4 +1,4 @@
-#case-app .case-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 22px;padding:clamp(12px,2vw,36px) 0 21px}
+#case-app .case-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 22px;padding-top:clamp(12px,2vw,36px);padding-bottom:21px}
 #case-app .case-top .tags,#case-app .case-top .eyebrow,#case-app .case-back,.case-hero{display:none}
 #case-app .case-top h1{font:400 clamp(37px,4.2vw,68px)/1.28 var(--serif);letter-spacing:.04em;margin:0}
 #case-app .case-top i{font:italic .54em/1.3 Georgia,serif;letter-spacing:-.04em;opacity:.67}
@@ -31,4 +31,4 @@
 .fan i:nth-child(2){z-index:1;transform:translateY(-6%)}
 .fan i:last-child{transform:translate(44%,8%) rotate(15deg);background-position:50% 100%}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.fan:hover i:nth-child(2){transform:translateY(-15%) rotate(-3deg)}}
-@media(max-width:760px){#case-app .case-card{grid-template-columns:25px 1fr;gap:8px}#case-app .case-card p{grid-column:2}.hand-study{grid-template-columns:1fr;gap:30px}.fan{width:86%;margin:auto}#case-app .case-top .case-summary{line-height:1.65}.table-bar button{font-size:13px}#campaign{height:900px}}
+@media(max-width:760px){#case-app .case-card{grid-template-columns:25px 1fr;gap:8px}#case-app .case-card p{grid-column:2}.hand-study{grid-template-columns:1fr;gap:30px}.fan{width:86%;margin:auto}#case-app .case-top .case-summary{line-height:1.65}.table-bar button{font-size:13px}#campaign{height:900px}}.table-area.wide{position:fixed;inset:0;z-index:10000;max-width:none;overflow:auto;background:#121914;padding:10px}.table-area:is(.wide,:fullscreen) .table-bar{position:sticky;bottom:0;background:#121914;color:#e9e4d6;padding:5px 12px}
