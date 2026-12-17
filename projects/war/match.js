@@ -22,7 +22,7 @@ function fresh(h){
  setup.forEach((row,k)=>{row.forEach((n,i)=>{let a=n+offsets[k];if(i===8)G.grain[k]=a;else add(k,a,i===0?10:i<3?5:2,0)})})
 }
 function add(k,a,v,last=G.r){let u={k,a,v,last,id:++G.id};G.units.push(u);return u}
-const army=k=>G.units.filter(u=>u.k===k),at=a=>G.units.filter(u=>u.a===a),unit=id=>G.units.find(u=>u.id===id),cap=k=>army(k).find(u=>u.v===10),power=k=>army(k).reduce((s,u)=>s+u.v,0),living=()=>names.map((_,k)=>k).filter(k=>cap(k)),log=s=>{G.log.unshift(s);G.log.length=30<G.log.length?30:G.log.length}
+const army=k=>G.units.filter(u=>u.k===k),at=a=>G.units.filter(u=>u.a===a),unit=id=>G.units.find(u=>u.id===id),cap=k=>army(k).find(u=>u.v===10),power=k=>army(k).reduce((s,u)=>s+(u.hp??u.v),0),living=()=>names.map((_,k)=>k).filter(k=>cap(k)),log=s=>{G.log.unshift(s);G.log.length=30<G.log.length?30:G.log.length}
 const ally=(a,b)=>a!==b&&G.pact&&G.pact.p.includes(a)&&G.pact.p.includes(b),friend=(a,b)=>a===b||ally(a,b),pal=k=>G.pact?.p.includes(k)?G.pact.p.find(x=>x!==k):null
 const tiles=['..g..','rbrbr','...r.','.rb.b','g..bg','bgr.r','rrbg.','..gbb','g brrb'.replace(' ','')]
 const tile=()=>tiles[(G.r-1)%9][Math.floor((G.r-1)/9)%5],allow=(a,k)=>tile()==='r'&&P[a].k===k||tile()==='b'&&P[a].k!==k?3:2
@@ -45,7 +45,7 @@ function end(){
  if(G.b||G.over)return
  selected=null;options=[]
  do{
- G.turn=(G.turn+1)%4
+ G.turn=(G.turn+1)%4;G.path=null
  if(G.turn===G.first){
  G.r++
  for(let b of Object.values(G.bridges))if(b.due===G.r){b.open=!b.open;b.lock=G.r+1;delete b.due}
@@ -87,7 +87,7 @@ function build(id){
 }
 function march(u,m){
  const {j,pass}=m,k=u.k
- G.ap--;u.last=G.r
+ G.ap--;u.last=G.r;G.path=[u.a,j]
  if(pass){
  G.passes[j]=(G.passes[j]??(at(j).length?2:1))-1
  log(names[k]+'军攻关 '+j+(G.passes[j]?'，守军又挡住一回合':'，关口已破'));return
@@ -220,6 +220,7 @@ function ai(){
  if(partner!=null&&(living().length===2||G.r>6&&G.r%5===0&&pick(3)===0))dissolve(k)
  let foes=living().filter(x=>!friend(x,k))
  if(!foes.length){end();return}
+ let home=distances(cap(k).a),threat=G.units.filter(u=>!friend(k,u.k)&&P[u.a].k===k&&home[u.a]<=3)
  let goals=foes.map(x=>[x,distances(cap(x).a)])
  function dist(a){return Math.min(...goals.map(([x,d])=>d[a]+(promiseTo(k,x)?6:0)))}
  let choices=[]
@@ -232,6 +233,16 @@ function ai(){
  let j=m.j,v=at(j).reduce((s,x)=>s+x.v,0)
  let score=10*(dist(u.a)-dist(j))-dist(j)*.35+Math.random()*3+u.v/2
  if(m.enemy)score+=v===10?25:5+u.v-v
+ if(G.r<=4){
+ if(at(j).some(w=>w.v===10))continue
+ if(P[j].k!==k)score-=G.r<3?23:8
+ if(m.jump)score-=25
+ if(Object.keys(water).some(id=>id.split('-').includes(String(j))))score+=6
+ if(home[u.a]<=1&&home[j]>1)score-=10
+ }
+ if(threat.length&&m.enemy&&P[j].k===k)score+=45
+ if(threat.length&&home[j]<home[u.a]&&home[j]<=2)score+=10
+ if(P[j].s==='d'&&G.r<4)score-=10
  if(m.pass)score+=3
  if(G.grain.some((a,i)=>a===j&&!friend(k,i)))score+=9
  choices.push([score,()=>march(u,m)])
@@ -239,6 +250,30 @@ function ai(){
  choices.sort((a,b)=>b[0]-a[0])
  if(choices.length&&choices[0][0]>-5)choices[0][1]()
  else end()
+}
+function ink(){
+ const d=[]
+ for(let a=0;a<P.length;a++){
+ let p=P[a]
+ for(let j of links[a])if(j>a&&!(key(a,j) in water)){
+ let t=P[j]
+ d.push('<path d="M'+p.x+' '+p.y+'L'+t.x+' '+t.y+'" stroke="#fcebc8" stroke-width="5" opacity=".8"/><path d="M'+p.x+' '+p.y+'L'+t.x+' '+t.y+'" stroke="'+colors[p.k]+'" stroke-width="2.2" opacity=".81"/>')
+ }}
+ for(let [i,p] of P.entries()){
+ let special={m:'关',p:'港',d:'渡'}[p.s]
+ d.push('<g transform="translate('+p.x+' '+p.y+')"><circle r="'+(special?14:10)+'" fill="#faefd4" stroke="'+colors[p.k]+'" stroke-width="2.4"/>'+(special?'<text text-anchor="middle" y="5" fill="#382716" font-size="15" font-weight="bold">'+special+'</text>':'<circle r="4" fill="'+colors[p.k]+'"/>')+'</g>')
+ }
+ for(let [i,x,y] of [[0,19,13],[1,1122,49],[2,622,454],[3,575,761]]){
+ d.push('<g transform="translate('+x+' '+y+')"><rect width="42" height="79" rx="5" fill="'+colors[i]+'" stroke="#ffe6b4" stroke-width="2"/><rect x="4" y="4" width="34" height="71" rx="2" fill="none" stroke="#faeac199"/><text text-anchor="middle" x="21" y="33" fill="#ffefc8" font-size="26" font-family="serif">'+names[i]+'</text><text text-anchor="middle" x="21" y="59" font-size="14" fill="#ffefc8">'+grounds[i]+'</text></g>')
+ }
+ $('ink').innerHTML=d.join('')
+}
+function trail(){
+ let s=''
+ if(G.path){let [a,b]=G.path.map(i=>P[i])
+ s='<path class="trail" d="M'+a.x+' '+a.y+' Q'+(a.x+b.x)/2+' '+((a.y+b.y)/2-24)+' '+b.x+' '+b.y+'" fill="none" stroke="#fffada" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 11"/>'
+ }
+ $('roads').insertAdjacentHTML('beforeend',s)
 }
 const $=id=>document.getElementById(id),box=$('modal'),storeKey='four-board-1'
 let zoom=1,ids=false,popup='',msg='',tick
@@ -266,18 +301,18 @@ function orders(){
  const k=G.h,u=unit(selected),human=G.turn===k
  let status=G.setup?'开局布阵':G.over||('第 '+G.r+' 回合 · '+names[G.turn]+'国')
  let html='<h2>'+status+'</h2>'
- if(G.setup)html+='<small>选择你的国家，另外三国由电脑执掌。</small><div class="row">'+names.map((n,i)=>btn('country'+i,n,i===k?'on':'')).join('')+'</div><p>可以直接开局，也可以拖动本国棋子调整位置。方印是都城，开局后不能移动。</p>'+btn('start','掷骰开局 →','go')
+ if(G.setup)html+='<small>选择你的国家，另外三国由电脑执掌。</small><div class="row">'+names.map((n,i)=>btn('country'+i,n,i===k?'on':'')).join('')+'</div><p>可以直接开局，也可以拖动本国棋子调整位置。方印是都城，开局后不能移动。先护住都城，抢占桥头，第五回合再谈结盟。</p>'+btn('start','掷骰开局 →','go')
  else if(G.over)html+=btn('new','再来一局','go')
  else{
  html+='<div class="row space"><b class="warm">'+('●'.repeat(G.ap)+'○'.repeat(3-G.ap))+'　'+G.ap+' / 3 AP</b><small>'+({'r':'本土走三步',b:'境外走三步',g:'粮仓补兵，休整一回合','.':'普通行军 · 两步'}[tile()])+'</small></div>'
- if(human)html+='<p>'+(G.ap?(u?'已选 '+u.a+' 号据点 · '+u.v+' 兵，亮圈可走，红圈交战。':'拖动带白尖的棋子，或点选部队再点亮圈。'):'本回合已无行动点。')+'</p>'+btn('end','结束回合 →','go')
+ if(human)html+='<p>'+(G.ap?(u?'已选 '+u.a+' 号据点 · '+u.v+' 兵，亮圈可走，红圈交战。':'拖动带金杠的棋子，或点选部队再点亮圈。'):'本回合已无行动点。')+'</p>'+btn('end','结束回合 →','go')
  else html+='<small>电脑正在行动…</small>'
  if(human&&works(k).length)html+='<div class="line">河岸工事 · 1 AP</div>'+works(k).map(([id,b])=>btn('bridge'+id,(b.open?'拆桥 ':'架桥 ')+id)).join('')
  let t=G.pact
  html+='<div class="line">'+(t?t.p.map(i=>names[i]).join('、')+'结盟 · 还剩 '+(t.end-G.r)+' 回合':G.r<5?'第五回合开放结盟':'暂无盟约')+'</div>'
  if(human&&pal(k)!=null)html+=btn('betray','毁约 · 赔 '+Math.ceil((t.end-G.r)/9)+' 座小城','bad')
  if(human&&G.r>=5&&t&&!t.p.includes(k))for(let x of living().filter(x=>x!==k&&!t.p.includes(x)&&!promiseTo(k,x)))html+=btn('promise'+x,'与'+names[x]+'口头约定互不侵犯')
- if(G.truce.some(t=>t.p.includes(k)))html+='<small>口头约定不强制执行，违背也不赔城。</small>'
+ if(human&&pal(k)!=null)html+='<small>盟军在本土同点合兵，胜后由'+names[G.pact.leader]+'国统领。双方港口现已开放。</small>';if(G.truce.some(t=>t.p.includes(k)))html+='<small>口头约定不强制执行，违背也不赔城。</small>'
  }
  if(msg)html+='<span class="warm">'+msg+'</span>'
  if(u)html+='<div class="row">'+at(u.a).filter(v=>v.k===k).map(v=>btn('choose'+v.id,v.v+' 兵',v.id===selected?'on':'')).join('')+btn('clear','取消')+'</div>'
@@ -303,7 +338,7 @@ function fightUI(){
 }
 function modal(){
  let s=''
- if(popup==='help')s='<h2>四国行军录</h2><p>掷骰定先手，顺时针轮流行动。每回合 3 点，每枚棋走一次，每次最多两步，遇敌停下。按规则书回合表循环，红格本土、蓝格境外可走三步。绿格不行动，粮仓优先补小城，失守就无法再补兵。</p><p>河岸有部队才能花 1 点架桥或拆桥，下回合生效，生效当回合不能反向施工。山关要先攻一回合，有守兵再多一回合。码头间可换船，码头不交战。结盟双方的港口对各国开放，小城可通行。换船后停步。</p><p>第五回合起可签一份正式盟约。每轮九回合。盟军不能互攻，可在双方领土同点合兵，由签约时较强一方接收联合战果。背叛每剩一轮赔一座小城，不足时交出现有小城。其余两国可口头约定互不侵犯。</p><p>都城、大城、小城分别出 10、5、2 张牌。至少五兵有资格拿指令，双方都够则掷骰决定。蜀唐防御、燕治疗、宋进攻。指令每场只能用一次。胜牌留下，败牌弃掉，同类比点数。</p><h3>网页对局的约定</h3><p>采用预设阵形，开局可换位。结盟顺序按兵力显示，玩家先选，放弃后电脑自行缔约。电脑接受你的出牌张数，不限时。48 张兵牌按三类、各 1–4 点等量洗牌，角标为本局点数。同点双弃，双方耗尽则守方以一兵守住。三类指令都按规则书的治疗示例保护侧翼。都城守军按余牌续战。俘获都城接收其战果并获两枚大城，超出堆叠上限的部队就近安置。</p>'+btn('close','回到棋盘','go')
+ if(popup==='help')s='<h2>四国行军录</h2><p>攻下其他三座都城即可获胜。金杠标记己方棋子。点「看原画」可以对照手绘路线。</p><p>掷骰定先手，顺时针轮流行动。每回合 3 点，每枚棋走一次，每次最多两步，遇敌停下。按规则书回合表循环，红格本土、蓝格境外可走三步。绿格不行动，粮仓优先补小城，失守就无法再补兵。</p><p>河岸有部队才能花 1 点架桥或拆桥，下回合生效，生效当回合不能反向施工。山关要先攻一回合，有守兵再多一回合。码头间可换船，码头不交战。结盟双方的港口对各国开放，小城可通行。换船后停步。</p><p>第五回合起可签一份正式盟约。每轮九回合。盟军不能互攻，可在双方领土同点合兵，由签约时较强一方接收联合战果。背叛每剩一轮赔一座小城，不足时交出现有小城。其余两国可口头约定互不侵犯。</p><p>都城、大城、小城分别出 10、5、2 张牌。至少五兵有资格拿指令，双方都够则掷骰决定。蜀唐防御、燕治疗、宋进攻。指令每场只能用一次。胜牌留下，败牌弃掉，同类比点数。</p><h3>网页对局的约定</h3><p>采用预设阵形，开局可换位。电脑前四回合守家、争桥，暂不攻都。结盟顺序按兵力显示，玩家先选，放弃后电脑自行缔约。电脑接受你的出牌张数，不限时。48 张兵牌按三类、各 1–4 点等量洗牌，角标为本局点数。同点双弃，双方耗尽则守方以一兵守住。三类指令都按规则书的治疗示例保护侧翼。都城守军按余牌续战。俘获都城接收其战果并获两枚大城，超出堆叠上限的部队就近安置。</p>'+btn('close','回到棋盘','go')
  else if(popup==='new')s='<h2>重新布阵？</h2><p>这会替换当前浏览器中的棋局。</p>'+btn('restart','新对局','go')+' '+btn('close','继续当前对局')
  else if(popup==='betray')s='<h2>与'+names[pal(G.h)]+'决裂？</h2><p>按剩余盟期交出 '+Math.min(army(G.h).filter(u=>u.v===2).length,Math.ceil((G.pact.end-G.r)/9))+' 座小城，双方港口关闭。</p>'+btn('break','确认毁约','bad')+' '+btn('close','维持盟约')
  else if(G.result)s='<h2>'+G.result.msg+'</h2><p>最后一轮 · 攻方在左，守方在右</p>'+report(G.result.last)+'<p>'+btn('continue','返回棋盘','go')+'</p>'
@@ -312,7 +347,7 @@ function modal(){
  if(s){box.innerHTML=s;if(!box.open)box.showModal()}else if(box.open)box.close()
 }
 function draw(){
- clearTimeout(timer);save();board();orders();modal()
+ clearTimeout(timer);save();board();trail();orders();modal()
  if(!box.open&&!G.setup&&!G.over&&G.turn!==G.h)timer=setTimeout(()=>{ai();draw()},460)
 }
 
@@ -361,6 +396,7 @@ function act(a){
  else if(a==='undo')G.b.chosen=[]
  else if(a==='play')clash()
  else if(a==='auto'){let b=G.b;while(G.b){b.mode=1;b.use=false;b.chosen=[b.hands[b.human][0].id];clash()}}
+ else if(a==='art')$('art').textContent=$('board').classList.toggle('original')?'看沙盘':'看原画'
  else if(a==='ids')ids=!ids
  else if(a==='home')locate(cap(G.h)?.a??offsets[G.h])
  else if(a==='plus'||a==='minus'){
@@ -373,7 +409,7 @@ function act(a){
 }
 let ignore=0
 document.addEventListener('click',e=>{
- if(e.detail&&performance.now()<ignore)return
+ if(e.detail&&performance.now()<ignore&&e.target.closest("[data-card],[data-node]"))return
  let a=e.target.closest('[data-act]'),c=e.target.closest('[data-card]'),p=e.target.closest('[data-node]'),u=e.target.closest('[data-unit]')
  if(a){act(a.dataset.act);return}
  if(c){choose(+c.dataset.card);draw();return}
@@ -438,5 +474,5 @@ function release(e){
 document.addEventListener('pointerup',release);document.addEventListener('pointercancel',release)
 box.oncancel=e=>{e.preventDefault();if(popup)act('close');else if(G.result)act('continue')}
 try{G=JSON.parse(localStorage.getItem(storeKey))}catch{}
-if(!G)fresh(0)
+ink();if(!G)fresh(0)
 draw();locate(cap(G.h)?.a??offsets[G.h])

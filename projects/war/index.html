@@ -19,10 +19,36 @@ dialog{background:#16322d;color:inherit;border:1px solid #96876a;border-radius:1
 #ghost.card{width:80px;height:110px}.rack{padding:12px;border:1px dashed #ecd9a0;border-radius:8px;background:#102720;text-align:center}.rack.over{outline:2px solid #e7c581}.recap{font-size:14px;color:#f9daa7;max-height:145px;overflow:auto}.clock{font:16px monospace;color:#ffda94}
 @media(max-width:950px){#layout{grid-template-columns:1fr;gap:0}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}#stage{max-height:57dvh}#board{min-width:850px}.teams{gap:4px}.team{gap:5px;padding:5px}.team small{font-size:11px}.crest{width:30px;height:30px;font-size:16px}header{padding:10px 0}h1{font-size:22px}nav button{padding:5px 8px}.panel{padding:12px}#orders{gap:6px}#board .piece{touch-action:none}}
 @media(max-width:600px){aside{display:block}.team{display:block;position:relative}.team .crest{float:left;margin-right:4px}.team small{display:block;clear:both}.team b{font-size:12px}.team{font-size:12px}#stage{max-height:48dvh}.tools{font-size:13px}.tools .dim{display:none}.row{gap:6px}.panel{margin-bottom:6px}.card{width:62px}.card strong{font-size:10px}header small{display:none}}
-</style>
+body{background:#101e1b radial-gradient(ellipse at 55% 10%,#253b32,transparent 90%);min-height:100vh}
+body:before{background:repeating-linear-gradient(108deg,#e5cda703 0 1px,transparent 1px 5px)}
+h1{font-weight:600;letter-spacing:.18em;color:#fae7c9}
+header{border-bottom:1px solid #dcc49440;margin-bottom:14px}header small{letter-spacing:.18em;font:12px Georgia;color:#ddbf92}
+.team,.panel,button{border-radius:4px}.team{background:#162823;border-color:#c9b08938}.playing{background:linear-gradient(110deg,#5b4e31,#1b322a);border-color:#dbbe8a}
+#stage{border:4px double #ac8b5b;border-radius:5px;background:#e7d5a8;box-shadow:0 8px 22px #020e0a66,0 0 0 3px #342e22}
+#board:not(.original)>img{opacity:.63;filter:saturate(.7) sepia(.28) contrast(.94)}
+#board:not(.original):before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#ffefca30,#83633714 80%,#5b421d56),repeating-linear-gradient(65deg,transparent 0 3px,#664e2210 4px);box-shadow:inset 0 0 35px #55371473;pointer-events:none;z-index:-1}
+#ink{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1}
+#board.original #ink{display:none}
+.piece,.crest{background:radial-gradient(circle at 35% 16%,#ffffff40,transparent 60%),linear-gradient(150deg,transparent 45%,#0005),var(--c);box-shadow:inset 0 0 0 1px #24150b88,0 2px 0 #6c4c24,0 3px 0 #3e2b18,0 5px 7px #32211399;text-shadow:0 1px 2px #231606;border:3px double #fff0c3}
+.piece{font-size:max(13px,1.65cqw);width:3cqw;height:3cqw}
+.piece.cap{border:2px solid #ffebbb;outline:1px solid #433123;box-shadow:0 0 0 3px #ad7b38,0 4px 0 2px #522905,0 6px 9px #3a230988;line-height:1}
+.piece.cap em{top:-9px;right:-10px}
+.piece.own:after{border:0;background:#ffeab0;width:38%;height:12%;border-radius:3px;bottom:6%}
+.piece:hover{transform:translateY(-3px)}
+.grain{border:1px solid #634926;background:#faf1d2;box-shadow:0 2px #94673b;transform:rotate(-6deg);font-size:14px}
+.pin.dest{outline:2px solid #fbffda;box-shadow:0 0 0 4px #196045,0 0 16px 5px #feffb5}
+.pin.dest.hit{box-shadow:0 0 0 4px #ad3315,0 0 16px 5px #fff495}
+#orders{background:linear-gradient(150deg,#243d34,#152923);border:1px solid #a18e665e;padding:18px}
+#orders h2{padding-bottom:10px;border-bottom:1px solid #fcdaa040;color:#ffe1a8}
+#orders p{font-size:14px;line-height:1.8}
+#log div{border-color:#dbc5a71f;font-size:13px}
+button.go{background:linear-gradient(105deg,#f4d29d,#edd099);border-color:#e6c28c;color:#342719}
+@keyframes travel{to{stroke-dashoffset:-36}}@keyframes glow{50%{filter:brightness(1.18)}}
+@media(prefers-reduced-motion:no-preference){.trail{animation:travel 1.8s linear infinite}.playing .crest{animation:glow 3s ease infinite}.piece{transition:transform .15s}.dest .dot{animation:glow 1.8s ease infinite}}
+@media(max-width:600px){header{margin-bottom:8px}#orders{padding:12px}.tools{gap:4px}.tools>div{gap:5px}.tools button{font-size:13px;padding:3px 7px}}</style>
 <main><header><nav><a href="../four-kingdoms.html">← 作品</a><h1>四国</h1><small>FOUR KINGDOMS</small></nav><nav><button data-act="help">规则</button><button data-act="new">新对局</button></nav></header>
 <div id="layout"><div><div class="teams" id="teams"></div>
-<div id="stage"><div id="board"><img style="left:0;top:0" src="shu.jpg" alt="蜀国高原"><img style="left:50%;top:0" src="yan.jpg" alt="燕国冰原"><img style="left:0;top:50%" src="tang.jpg" alt="唐国丘陵"><img style="left:50%;top:50%" src="song.jpg" alt="宋国平原"><svg id="roads" viewBox="0 0 1200 848"></svg><div id="pieces"></div></div></div>
-<div class="tools"><div class="row"><button data-act="minus">−</button><button data-act="home">回本国</button><button data-act="plus">＋</button><button data-act="ids">编号</button></div><span class="dim">方印 都城　圆棋 兵力　白尖 你的部队</span></div></div>
+<div id="stage"><div id="board"><img style="left:0;top:0" src="shu.jpg" alt="蜀国高原"><img style="left:50%;top:0" src="yan.jpg" alt="燕国冰原"><img style="left:0;top:50%" src="tang.jpg" alt="唐国丘陵"><img style="left:50%;top:50%" src="song.jpg" alt="宋国平原"><svg id="ink" viewBox="0 0 1200 848"></svg><svg id="roads" viewBox="0 0 1200 848"></svg><div id="pieces"></div></div></div>
+<div class="tools"><div class="row"><button data-act="minus">−</button><button data-act="home">回本国</button><button data-act="plus">＋</button><button data-act="ids">编号</button><button id="art" data-act="art">看原画</button></div><span class="dim">方印 都城　圆棋 兵力　金杠 你的部队</span></div></div>
 <aside><div class="panel" id="orders"></div><div class="panel"><h3>军报</h3><div id="log" aria-live="polite"></div></div></aside></div>
-<dialog id="modal"></dialog></main><script src="match.js?v=1"></script></html>
+<dialog id="modal"></dialog></main><script src="match.js?v=2"></script></html>
