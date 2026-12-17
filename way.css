@@ -1,0 +1,19 @@
+body button.language:is(#case-language,#language){display:inline-flex;align-items:center;flex:none;gap:1px;padding:3px;border:1px solid #93ccbf88;border-radius:24px;color:#e1f5ef;background:#132521;font:600 13px/28px system-ui;letter-spacing:0;cursor:pointer}
+.language span{padding:0 8px;border-radius:19px}
+.language .currentLang,#orbit-sentinel .osPoster button{background:#b6ebdc;color:#10211f}
+.language:hover,.language:focus-visible{box-shadow:0 0 16px #92ffdf44}
+#navCue{position:fixed;z-index:99999;background:#d4f3ea;color:#122b26;padding:9px 14px;font:500 13px/1.4 system-ui;border-radius:7px;pointer-events:none;box-shadow:0 6px 30px #0005}
+#navCue:before{content:'';position:absolute;top:-4px;left:var(--tip);width:9px;height:9px;transform:rotate(45deg);background:inherit}
+#orbit-sentinel{scroll-margin-top:8vh;margin-bottom:5vw}
+.osPoster{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,6vw,102px);border-radius:10px;color:white;background:radial-gradient(1px 1px at 22% 32%,white,transparent) 0 0/103px 59px,radial-gradient(1px 1px at 62% 73%,#aaffee,transparent) 0 0/71px 91px,linear-gradient(110deg,#08131e,#1c3850)}
+.osPoster:before,.osPoster:after{content:'';position:absolute;z-index:-1;border-radius:50%}
+.osPoster:before{width:42%;aspect-ratio:1;right:-2%;top:15%;background:radial-gradient(circle at 71% 72%,#061324 34%,#235473 61%,#8dded3 72%,#fff3c7 74%);box-shadow:-8px -6px 50px #77ded96b}
+.osPoster:after{width:64%;height:34%;top:41%;right:-13%;border:1px solid #ffeabd99;transform:rotate(-26deg);box-shadow:0 6px #f7c19030}
+#orbit-sentinel h2{font:normal clamp(32px,6vw,104px)/1.1 Georgia;margin:20px 0;color:white}
+.osPoster small{letter-spacing:.18em;color:#b6ebdc}
+.osPoster button{padding:14px 24px;border-radius:30px;margin-top:24px;cursor:pointer;font-weight:600}
+.osBar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px 0;font-size:14px;color:#bfd0ca}
+.osBar span{margin-right:auto}
+.osBar button,.osBar a,.project-links a.orbitLink{color:#aff1df;cursor:pointer}
+#orbit-sentinel iframe{display:block;width:100%;height:min(70vh,65vw);border:0;background:#091320}
+@media(max-width:650px){.language span{padding:0 5px}.osPoster:before,.osPoster:after{opacity:.45}.osPoster p{max-width:70%}}

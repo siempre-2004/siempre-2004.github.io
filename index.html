@@ -339,7 +339,7 @@ body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media dialog figcaption{padding:0 16px 12px}
 @media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:20px}}
 @media(prefers-reduced-motion:no-preference){#dj-media section button:is(:hover,:focus-visible) img{scale:1.025}}
-</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{content-visibility:auto;contain-intrinsic-size:auto 380px}</style></head>
+</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{content-visibility:auto;contain-intrinsic-size:auto 380px}</style><link rel="stylesheet" href="./way.css"></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -554,6 +554,6 @@ if('IntersectionObserver' in window){
  new MutationObserver(deferArt).observe(root,{childList:true});deferArt()
  }
 }
-</script></body>
+</script><script defer src="./way.js"></script></body>
 </html>
 
