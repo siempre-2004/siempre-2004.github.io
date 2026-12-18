@@ -1,0 +1,22 @@
+#orbit-sentinel .osPoster{background:radial-gradient(1px 1px at 24% 70%,#cdf,transparent) 0 0/87px 47px,radial-gradient(ellipse at 70% 40%,#181633,#060610 68%);text-align:center;padding:clamp(44px,7vw,112px) 12px}
+#orbit-sentinel .osPoster:before{width:34px;height:34px;top:20%;right:14%;background:radial-gradient(circle,#fff6ab,#eb933a 55%,#451827);box-shadow:0 0 28px #ffa84188}
+#orbit-sentinel .osPoster:after{width:10px;height:10px;right:calc(14% + 12px);top:calc(20% + 12px);background:#67ebff;box-shadow:0 0 16px cyan;border:none;animation:satellite 6s linear infinite}
+@keyframes satellite{to{transform:rotate(360deg) translateX(40px)}from{transform:rotate(0deg) translateX(40px)}}
+#orbit-sentinel h2{font:800 clamp(24px,4vw,66px)/1.2 system-ui;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 0 25px #7df6e644}
+#orbit-sentinel .osPoster button,.krActions button{background:#69e6b7;border-radius:3px;color:#081321;padding:11px 19px;font-weight:650}
+.osBar kbd{display:inline-block;border:1px solid currentColor;border-bottom-width:3px;border-radius:5px;padding:3px 14px}
+.osBar kbd.lit{color:#06131d;background:#83eaff;box-shadow:0 0 14px #78efff88}
+.krLab{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:clamp(12px,2vw,30px);background:#101822;color:#effaf8;align-items:center;margin-block:24px;font:14px/1.65 monospace}
+.krLab button{cursor:pointer;color:inherit}
+.krLab .krTarget{width:100%;display:block;background:none;border:0}
+.krTarget svg{width:100%;display:block}
+.krCells{display:grid;grid-template-columns:repeat(10,1fr);gap:5px 2px;margin:10px auto;width:62%}
+.krCells i{height:9px;background:#bc93ed}.krCells i.empty{background:#494952}
+.krActions{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.krActions button{background:none;padding:8px 3px}
+.krActions button:first-child{color:#7af1ca}
+.krLab pre{font:clamp(11px,1vw,14px)/1.75 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#acbaca}
+.krLab .active,.krLab a{color:#88f5d2}
+@media(pointer:fine){.touchBoost{display:none}}
+@media(max-width:740px){.krLab{grid-template-columns:1fr}.krTarget svg{max-height:150px}#orbit-sentinel .osPoster:before,#orbit-sentinel .osPoster:after{top:10%;right:12%}}
+@media(prefers-reduced-motion:reduce){#orbit-sentinel .osPoster:after{animation:none}}
