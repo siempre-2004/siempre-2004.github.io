@@ -128,13 +128,14 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 .dj-scroll{display:block;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .dj-scroll:focus-visible{outline:1px solid #719583;outline-offset:5px}
 .dj-scroll-window{
-  display:block;position:relative;overflow:hidden;height:clamp(154px,17.5vw,245px);
+  display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:3.75;min-height:clamp(146px,42vw,220px);
   touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
   mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 1.6%,#000 98.4%,rgba(0,0,0,.3))
 }
 .dj-scroll-window img{
   position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;
-  transform:translateX(-40%);pointer-events:none;
+  min-width:110%;object-fit:cover;object-position:50% 56%;
+  transform:translateX(-50%);pointer-events:none;
   opacity:1;mask-image:linear-gradient(rgba(0,0,0,.28),#000 4%,#000 96%,rgba(0,0,0,.28))
 }
 .dj-scroll-window.is-dragging{cursor:grabbing}
@@ -156,7 +157,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
   .dj-scroll:is(:hover,:focus-visible) .dj-scroll-cue{translate:3px -2px}
   @keyframes devlog-tap{0%,12%{transform:scale(1);opacity:.95}74%,100%{transform:scale(3.1);opacity:0}}
 }
-@media(max-width:600px){.dj-scroll-window{height:clamp(115px,35vw,154px)}}
+[data-theme=dark] .dj-scroll-window img{filter:saturate(.77) contrast(1.13) brightness(.84)}
 </style>
 
 <style id="song-chart-dusk">
@@ -573,7 +574,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
       <div class="dj-river" id="song-dragon">
         <a class="dj-scroll" id="song-scroll" href="./dongjing-devlog/en.html" aria-label="Open The Dream of Dongjing development journal">
           <span class="dj-scroll-window">
-            <img src="./assets/gallery/qianli-jiangshan.webp" width="11520" height="461" alt="Wang Ximeng, A Thousand Li of Rivers and Mountains" loading="lazy" decoding="async" draggable="false">
+            <img src="./assets/gallery/bianjing-study.webp" width="2172" height="724" alt="Pencil sketch of the main street leading to the gate in Bianjing" loading="lazy" decoding="async" draggable="false">
           </span>
           <span class="dj-scroll-cue">Open the devlog ↗</span>
         </a>
@@ -599,7 +600,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   <script src="./app.js?v=english1" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
   <script defer src="./fox-guide.js?v=1"></script>
-  <script src="./dongjing.js?v=panorama1" defer></script>
+  <script src="./dongjing.js?v=bianjing1" defer></script>
 <script>
 for(const band of document.querySelectorAll('.music-band')){
   band.addEventListener('toggle',()=>{
@@ -639,7 +640,7 @@ for(const band of document.querySelectorAll('.music-band')){
     portal.href=en?'./dongjing-devlog/en.html':'./dongjing-devlog/';
     portal.setAttribute('aria-label',en?'Open The Dream of Dongjing development journal':'打开《东京梦华录》开发手记');
     portal.querySelector('.dj-scroll-cue').textContent=en?'Open the devlog ↗':'点击查看开发手记 ↗';
-    portal.querySelector('img').alt=en?'Wang Ximeng, A Thousand Li of Rivers and Mountains':'北宋王希孟《千里江山图》';
+    portal.querySelector('img').alt=en?'Pencil sketch of the main street leading to the gate in Bianjing':'汴京主街速写，沿街的木铺和远处的城门';
   }
   setScrollLanguage();
   window.addEventListener('portfolio-language',setScrollLanguage);

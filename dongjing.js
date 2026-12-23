@@ -1,7 +1,5 @@
 'use strict';
-// Wang Ximeng, A Thousand Li of Rivers and Mountains, Palace Museum, Beijing.
-// Public-domain reproduction, resampled for the web:
-// https://upload.wikimedia.org/wikipedia/commons/3/37/Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._%28Complete%2C_51%2C3x1191%2C5_cm%29._1113._Palace_museum%2C_Beijing.jpg
+// Bianjing street study based on the in-game views in The Dream of Dongjing.
 (() => {
   const link = document.querySelector('.dj-scroll');
   const frame = link?.querySelector('.dj-scroll-window');
@@ -10,7 +8,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = document.querySelector('#ambient')?.dataset.motion === 'paused';
   let visible = false, request = 0, last = 0, resume = 0;
-  let center = .40, direction = -1, span = 1, half = 0;
+  let center = .5, direction = -1, span = 1, half = 0;
   let drag = null, moved = false;
   const paint = value => {
     center = Math.max(half, Math.min(1 - half, value));
@@ -18,17 +16,16 @@
   };
   function resize() {
     span = Math.max(1, image.getBoundingClientRect().width);
-    half = Math.min(.5, frame.clientWidth / (2 * span));
+    half = Math.min(.5, frame.getBoundingClientRect().width / (2 * span));
     paint(center);
   }
   function advance(now) {
     const dt = Math.min(64, now - last) / 1000;
     last = now;
     if (now > resume) {
-      // Keep the automatic passage within the landscape. Dragging also reveals the inscriptions.
-      if (center <= half + .048) direction = 1;
-      else if (center >= 1 - half - .018) direction = -1;
-      paint(center + direction * dt * .00165);
+      if (center <= half) direction = 1;
+      else if (center >= 1 - half) direction = -1;
+      paint(center + direction * dt * .0024);
     }
     request = requestAnimationFrame(advance);
   }
