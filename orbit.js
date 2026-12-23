@@ -49,7 +49,7 @@ function sync(){
  bar.before(f);window.dispatchEvent(new Event('play-surface'));s.scrollIntoView({block:'center'});f.focus({preventScroll:true});
  function control(label){const el=document.createElement('button');el.textContent=label;bar.append(el);return el}
  const boost=control(en?'Boost':'加速'),quit=control(en?'Exit demo':'退出演示');
- let speed=false,angle=0,x=540,y=300,score=0,hp=3,shots=[],foes=[],last=0,next=0,t=0;
+ let speed=false,spin=0,angle=0,x=540,y=300,score=0,hp=3,shots=[],foes=[],last=0,next=0,t=0;
  const key=bar.querySelector('kbd');
  function accelerate(on){speed=on;key.classList.toggle('lit',on)}
  boost.className='touchBoost';
@@ -84,15 +84,15 @@ function sync(){
  const dt=Math.min(.04,(now-last)/1000);last=now;
  if(!hp){accelerate(false);return}
  requestAnimationFrame(frame);
- t+=dt;angle+=dt*(speed?3.6:1.05);x=540+55*Math.cos(angle);y=300+55*Math.sin(angle);
+ t+=dt;spin+=dt*(speed?1.55:.54);angle+=dt*(speed?3.6:1.05);x=540+55*Math.cos(angle);y=300+55*Math.sin(angle);
  c.clearRect(0,0,1080,600);
  for(let i=1;i<42;i++)dot(i*193%1080,i*i*41%600,i%3*.55,'#a0a8ca66');
  function glow(x,y,r,col){
  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(x,y,r,g)}
  glow(540,300,149,'#ed8d3044');
- c.save();c.translate(540,300);c.rotate(.04*Math.sin(t));c.drawImage(core,-54,-54,108,108);
+ c.save();c.translate(540,300);c.rotate(spin);c.drawImage(core,-54,-54,108,108);
  c.strokeStyle='#cb813c';c.beginPath();c.moveTo(0,-46);c.lineTo(0,-98);c.stroke();
- c.rotate(angle);c.shadowColor='#3fffff';c.shadowBlur=16;c.lineWidth=3;c.strokeStyle='#74fff9';c.beginPath();c.arc(0,0,55,-.49,.49);c.stroke();
+ c.rotate(angle-spin);c.shadowColor='#3fffff';c.shadowBlur=16;c.lineWidth=3;c.strokeStyle='#74fff9';c.beginPath();c.arc(0,0,55,-.49,.49);c.stroke();
  c.lineWidth=1;c.strokeStyle='#fff';c.setLineDash([1,3]);c.beginPath();c.arc(0,0,51,-.55,.55);c.stroke();
  c.restore();
  for(let j=1;j<(speed?29:7);j++)dot(55*Math.cos(angle-.46-j*.036)+540,55*Math.sin(angle-.46-j*.036)+300,2-j*.06,'#69efffaa');
@@ -109,8 +109,8 @@ function sync(){
  glow(o.x,o.y,58,o.color+'77');c.save();c.translate(o.x,o.y);c.rotate(a);c.shadowBlur=11;c.shadowColor=o.color;
  if(o.color==='#ff9f32'){c.fillStyle='#b38838';c.beginPath();c.moveTo(24,0);c.lineTo(-14,10);c.lineTo(-14,-10);c.fill();dot(-15,0,8,'#fb6923');for(let k=0;k<12;k++)dot(-19-Math.random()*30,Math.random()*14-7,Math.random()*2,'#ffc259')}
  else{dot(0,0,12,o.color);c.strokeStyle='#80edf9';c.beginPath();c.arc(0,0,19,2.66,3.66);c.stroke();for(let i=0;i<6;i++)dot(-23-i*4,Math.sin(t*3+i)*2,1,'#fefad977')}c.restore();return true});
- c.fillStyle='#e4fff9';c.font='26px system-ui';c.fillText((en?'Hits ':'击落 ')+score,30,49);
- for(let i=0;i<3;i++){c.fillStyle=i<hp?'#fa506a':'#432637';c.fillRect(834+i*73,31,69,10)}
+ c.fillStyle='#e4fff9';c.font='26px system-ui';c.fillText((en?'Hits ':'击落 ')+score,62,61);
+ for(let i=0;i<3;i++){c.fillStyle=i<hp?'#fa506a':'#432637';c.fillRect(800+i*73,45,69,10)}
  if(!hp){c.fillStyle='#071522dc';c.fillRect(0,0,1080,600);c.fillStyle='white';c.textAlign='center';c.font='38px system-ui';c.fillText((en?'Hits ':'击落 ')+score+(en?'   ·   Click to retry':'   ·   点击再来一次'),540,315);c.textAlign='left'}
  }
  requestAnimationFrame(frame)

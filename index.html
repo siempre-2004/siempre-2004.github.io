@@ -272,14 +272,14 @@ html[data-theme=dark] body,body[data-theme=dark]{--portal:#f5d99f;--wash:#f6c975
 #contact .contact-orb b{font:600 14px/1.5 var(--sans);text-align:center}
 #contact .contact-orb span{font-size:38px}
 #home #beichen-entry .beichen-light{opacity:.77}
-#beichen-entry circle:first-child{transform-origin:315px 145px;animation:northInvite 4s ease-in-out infinite}
+#beichen-entry .beichen-light>circle:first-child{transform-origin:315px 145px;animation:northInvite 4s ease-in-out infinite}
 @keyframes northInvite{50%{transform:scale(1.35);filter:drop-shadow(0 0 3px #edbb60);opacity:.5}}
 #beichen-entry .invite{fill:currentColor;font:9px var(--sans);opacity:.82}
 #song-dragon .dj-dragon-cue{opacity:.78;transform:none;font-size:12px}
 #song-dragon a:is(:hover,:focus-visible) .dj-dragon-cue{opacity:1;text-shadow:0 0 12px #dbaa54}
 body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 @media(max-width:650px){#contact .contact-main{flex-wrap:wrap;gap:20px}#contact .contact-orb{flex-direction:row-reverse;gap:16px;padding:10px 16px}#contact .contact-orb span{font-size:26px}#work .work-bottom a{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){#beichen-entry circle:first-child{animation:none}}
+@media(prefers-reduced-motion:reduce){#beichen-entry .beichen-light>circle:first-child{animation:none}}
 </style><style>
 #work .project-links a,#about a[href^="http"],.music-performance a{border:0!important;text-decoration:none!important;box-shadow:none;transition:translate .22s,color .22s}
 #work .project-links a:hover,#about a[href^="http"]:hover{translate:2px -2px;color:var(--ink)!important}
@@ -341,7 +341,17 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media dialog figcaption{padding:0 16px 12px}
 @media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:20px}}
 @media(prefers-reduced-motion:no-preference){#dj-media section button:is(:hover,:focus-visible) img{scale:1.025}}
-</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{contain:layout paint}</style><link rel="stylesheet" href="./way.css?v=linen1"></head>
+</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{contain:layout paint}</style><link rel="stylesheet" href="./way.css?v=linen1"><style>
+#home #beichen-entry .north-air{pointer-events:none;color:var(--portal)}
+#home #beichen-entry .north-air *{pointer-events:none}
+.north-wave{transform-origin:315px 145px;opacity:0;animation:northWave 4s ease-out infinite}
+@keyframes northWave{0%,24%{opacity:0;transform:scale(1)}40%{opacity:.55}89%,100%{opacity:0;transform:scale(2.65)}}
+.north-hint{opacity:.32;transition:opacity .3s,transform .3s}
+#beichen-entry:is(:hover,:focus-visible) .north-hint{opacity:1;transform:translate(1px,-1px)}
+#beichen-entry:is(:hover,:focus-visible) .north-air circle:first-child{transform-origin:315px 145px;transform:scale(1.25)}
+@media(min-width:901px){#home .hero.wrap .level-view{width:min(90%,576px);justify-self:center}}
+@media(prefers-reduced-motion:reduce){.north-wave{animation:none}.north-hint{transition:none}}
+</style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -374,8 +384,10 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
       <g class="chart-script" lang="zh-CN"><text x="54" y="65">北斗</text></g>
     </svg>
     <svg class="song-chart beichen-layer" viewBox="0 0 560 300" aria-label="星图">
+      <defs><radialGradient id="north-fall"><stop stop-color="#ffe2ac" stop-opacity=".45"/><stop offset=".48" stop-color="#f5d597" stop-opacity=".13"/><stop offset="1" stop-color="#efce95" stop-opacity="0"/></radialGradient></defs>
       <a id="beichen-entry" href="https://qg9aomimvjwy.site.creght.cn/?lang=zh" aria-label="北辰 · 打开星星的回信">
         <rect x="294" y="123" width="78" height="44" rx="18" fill="transparent"/>
+        <g aria-hidden="true" class="north-air"><circle cx="315" cy="145" r="29" fill="url(#north-fall)"/><circle class="north-wave" cx="315" cy="145" r="10" stroke="currentColor" stroke-width=".55" fill="none"/><path class="north-hint" d="M362 147l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-linecap="round"/></g>
         <g class="beichen-light" aria-hidden="true">
           <circle cx="315" cy="145" r="10" fill="none" stroke="currentColor" stroke-width=".65"/>
           <circle cx="315" cy="145" r="7.5" fill="currentColor"/>
