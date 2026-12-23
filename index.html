@@ -127,7 +127,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 #in-progress{z-index:5}
 .dj-scroll{display:block;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .dj-scroll:focus-visible{outline:none}
-.dj-scroll:focus-visible .dj-scroll-cue{outline:2px solid currentColor;outline-offset:3px}
+.dj-scroll:focus-visible .dj-scroll-cue{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 .dj-scroll-window{
   display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:3.58;min-height:clamp(146px,42vw,220px);
   touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
@@ -574,7 +574,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
         <div class="dj-introduction"><p  data-i18n="djIntro">A semi-sandbox RPG set in Bianjing in 1119. You see the Northern Song capital through the eyes of an ordinary resident, with room to wander between story events. I’m connecting the streets and character interactions into a playable demo.</p><p class="dj-tools" data-i18n="currentType">UE5.8 · C++ / Blueprint · Blender</p></div>
       </div>
       <div class="dj-river" id="song-dragon">
-        <a class="dj-scroll" id="song-scroll" href="./dongjing-devlog/en.html" aria-label="Open The Dream of Dongjing development journal">
+        <a class="dj-scroll" id="song-scroll" href="./dongjing-devlog/en.html?v=0be5435" aria-label="Open The Dream of Dongjing development journal">
           <span class="dj-scroll-window">
             <img src="./assets/gallery/bianjing-study.webp" width="2172" height="724" alt="Pencil sketch of the main street leading to the gate in Bianjing" loading="lazy" decoding="async" draggable="false">
           </span>
@@ -639,7 +639,7 @@ for(const band of document.querySelectorAll('.music-band')){
   const portal=document.querySelector('.dj-scroll');
   function setScrollLanguage(){
     const en=document.documentElement.lang==='en';
-    portal.href=en?'./dongjing-devlog/en.html':'./dongjing-devlog/';
+    portal.href=en?'./dongjing-devlog/en.html?v=0be5435':'./dongjing-devlog/?v=0be5435';
     portal.setAttribute('aria-label',en?'Open The Dream of Dongjing development journal':'打开《东京梦华录》开发手记');
     portal.querySelector('.dj-scroll-cue').textContent=en?'Open the devlog ↗':'点击查看开发手记 ↗';
     portal.querySelector('img').alt=en?'Pencil sketch of the main street leading to the gate in Bianjing':'汴京主街速写，沿街的木铺和远处的城门';
