@@ -355,6 +355,17 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home #work .work-bottom:has(#algo-link){gap:6px clamp(24px,3.5vw,54px)}
 #home #work .work-bottom:has(#algo-link) a{font:400 14px/1.6 Georgia,"Songti SC",STSong,serif!important;letter-spacing:.01em;gap:6px;min-height:44px;color:var(--portal)!important}
 #home #work .work-bottom:has(#algo-link) a:hover{color:var(--ink)!important}
+</style><style id="folio-light">
+#home .level-plate{opacity:.78;transition:opacity .5s ease,transform .32s ease}
+#home .level-plate:is(:hover,:focus-visible,:active){opacity:1}
+#work .project .project-links a:first-child{--foil:linear-gradient(112deg,#61371b,#94611f 36%,#54311c 63%,#935023 85%,#61371b);background-size:185% 100%;transition:background-position .6s,translate .24s}
+[data-theme=dark] #work .project .project-links a:first-child{--foil:linear-gradient(112deg,#ffeabe,#e6ad62 32%,#fff6d9 54%,#eca877 80%,#ffeabe)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ @media (forced-colors:none){
+ #work .project .project-links a:first-child{background-image:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+ #work .project .project-links a:first-child:is(:hover,:focus-visible,:active){background-position:100% 0}
+ }}
+@media(prefers-reduced-motion:reduce){#home .level-plate,#work .project .project-links a:first-child{transition:none}}
 </style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>

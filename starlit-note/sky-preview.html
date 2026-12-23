@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星星的回信 · 夜色预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4eddd;background:#091317;font:16px/1.7 Georgia,"Songti SC",STSong,serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+header,main{width:min(91%,1320px);margin:auto;display:flex;align-items:center}
+header{height:80px;border-bottom:1px solid #def3ec30;gap:22px;font-size:14px}i{margin-right:auto;font-size:20px}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:0;background:none;padding:0}a:hover,button:hover{color:#ffcf89}
+main{min-height:calc(100svh - 80px);padding-block:5vh;justify-content:space-around}
+article{text-align:center;width:54%}h1,h2{font-weight:400;line-height:1.3;margin:0;letter-spacing:.1em}h1{font-size:clamp(36px,5vw,76px)}em{color:#d4d5cb}
+#heart{width:min(98%,540px);aspect-ratio:1.45;display:block;margin:auto}p{color:#d2dfda}
+aside{width:42%;padding:30px 32px;border:1px solid #ebf5eb24;border-radius:20px;background:linear-gradient(155deg,#24363b80,#091413c9);box-shadow:0 20px 80px #020f141a}h2{font-size:30px}
+blockquote{margin:30px 0 22vh;padding-left:15px;border-left:2px solid #b2e9d0}
+footer{border-top:1px solid #ffffff24;padding-top:20px;display:flex;justify-content:space-between;align-items:center;color:#acd5c5}
+small{color:#bac7ca}
+@media(max-width:760px){header{gap:12px;font-size:13px;height:62px}i{font-size:16px}main{display:block}article,aside{width:100%}aside{padding:22px;margin-top:32px}blockquote{margin:20px 0 40px}h2{font-size:24px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><i>✧　Love Code</i><a href="../?lang=zh#home">返回作品集</a><button id="compare">对比静态背景</button><button id="motion">暂停</button></header>
+<main><article><h1>星星的回信</h1><em>C’est un jour où tu me manques.</em><canvas id="heart" aria-hidden="true"></canvas><p>或许，我只是还没遇到我喜欢的那个人。</p></article>
+<aside><h2>写给星星</h2><blockquote>如果把今天留下一小段，你会选哪个瞬间？</blockquote>
+<footer><small>背景效果预览</small><a href="https://qg9aomimvjwy.site.creght.cn/?lang=zh">进入聊天 ↗</a></footer></aside></main>
+<script>
+const el=id=>document.getElementById(id),sky=el('sky'),heart=el('heart'),c=sky.getContext('2d'),h=heart.getContext('2d');
+let W,H,R,x=0,y=0,X=0,Y=0,t=0,last=0,id,still=false,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const {sin,cos,PI}=Math;
+let seed=196;function rand(){return (seed=seed*16807%2147483647)/2147483647}
+const stars=Array.from({length:570},()=>[rand(),rand(),rand(),rand()*6.28]);
+const dust=Array.from({length:4400},()=>{
+ const a=rand()*2*PI,b=rand()*2*PI,r=1-.92*rand()**3;
+ return [16*sin(a)**3*r,(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))*r,5*sin(b)*Math.sqrt(1-r*r),b,rand()]
+});
+function fog(cx,cy,rx,ry,rgb){
+ c.save();c.translate(cx,cy);c.rotate(-.32);c.scale(rx,ry);
+ let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,rgb);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+}
+function background(){
+ c.fillStyle=still?'#142528':'#081319';c.fillRect(0,0,W,H);
+ fog(W*.25,H*.53,W*.61,H*.86,'#29615099');fog(W*.89,0,W*.58,H*.7,'#49456573');
+ if(still)return;
+ fog(W*(.35+.13*sin(t*.16))+x*48,H*.44+y*40,W*.5,H*.21,'#55c5aa40');
+ fog(W*.46,H*(.66+.12*cos(.22*t)),W*.54,H*.22,'#9774fe32');
+ for(let [a,b,z,q] of stars){
+ let u=((a*(W+100)+x*z*34+t*z*2.5+W+100)%(W+100))-50,v=b*H+y*z*24+5*sin(q+t*.24);
+ c.globalAlpha=(.43+.3*cos(q+t*.72))*(u>W*.55?.38:1);
+ c.fillStyle=z>.87?'#ffdfa7':'#c1efe6';let d=.6+1.65*z*z;c.fillRect(u,v,d,d);
+ if(z>.979){c.fillRect(u-3,v+.75,8,.6);c.fillRect(u+.75,v-3,.6,8)}
+ }
+ const k=(t+1)%12/2.4;
+ if(k<1){let u=W*(.66-.53*k),v=H*(.04+.31*k);let trail=c.createLinearGradient(u,v,u+W*.13,v-H*.076);trail.addColorStop(0,'#ffe8be');trail.addColorStop(1,'#9cfadd00');c.strokeStyle=trail;c.globalAlpha=sin(PI*k);c.beginPath();c.moveTo(u,v);c.lineTo(u+W*.13,v-H*.076);c.stroke()}
+ c.globalAlpha=1
+}
+function draw(){
+ background();h.clearRect(0,0,heart.width,heart.height);
+ const angle=.26*sin(t*.47)+x*.28,s=R*(1+.022*sin(t*2.7));
+ for(const [a,b,z,q,j] of dust){
+ const u=a*cos(angle)+z*sin(angle),v=b+z*y*.22;
+ h.fillStyle=u<-6?'#ddf4c2':u<4?'#8be6d2':u<10?'#9dcde9':'#b7a0ff';
+ h.globalAlpha=.39+.22*cos(q+t)+.23*j;
+ h.fillRect(heart.width*.5+s*u+sin(q+t)*j*5,heart.height*.45-s*v+cos(q+t)*j*5,1+j*2,1+j*2)
+ }
+}
+function resize(){
+ const d=Math.min(devicePixelRatio,1.5);W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;c.setTransform(d,0,0,d,0,0);
+ heart.width=heart.clientWidth*2;heart.height=heart.clientHeight*2;R=heart.height/35;draw()
+}
+function loop(now){if(now-last>=40){t+=Math.min(.08,(now-last)/1000);last=now;x+=(X-x)*.08;y+=(Y-y)*.08;draw()}id=requestAnimationFrame(loop)}
+function sync(){cancelAnimationFrame(id);el('motion').textContent=paused?'播放':'暂停';if(!paused&&!document.hidden)id=requestAnimationFrame(loop)}
+el('motion').onclick=()=>{paused=!paused;sync()};
+el('compare').onclick=()=>{still=!still;el('compare').textContent=still?'查看动态星空':'对比静态背景';draw()};
+addEventListener('pointermove',e=>{X=e.clientX/W*2-1;Y=e.clientY/H*2-1});
+addEventListener('resize',resize);document.addEventListener('visibilitychange',sync);resize();sync()
+</script></html>
