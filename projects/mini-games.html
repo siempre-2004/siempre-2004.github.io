@@ -4,7 +4,30 @@
 .osBar a:is(:hover,:focus-visible,:active),.osBar a.sent{transform:translateY(-2px);background:#e8decb;color:#201d17!important}
 .osBar a:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;font-size:13px;background:#f0e7d5;color:#29251f;padding:7px 12px;border-radius:5px;opacity:0;pointer-events:none}
 .osBar a:is(:hover,:focus-visible,.sent):after{opacity:1}
-#orbit-sentinel canvas{max-height:78svh;object-fit:contain;max-width:140.4svh;margin:auto;aspect-ratio:1.8}
+#orbit-sentinel canvas{
+ display:block;width:100%;height:auto;max-width:135svh;margin:auto;aspect-ratio:1.8;
+ background:#060610;touch-action:none;user-select:none;cursor:pointer;
+}
+#orbit-sentinel .osPoster{background-color:#070710;background-image:radial-gradient(1px 1px at 22% 32%,#edf8ffbb,transparent),radial-gradient(1px 1px at 62% 73%,#b2fffe9c,transparent),linear-gradient(115deg,#070712,#171d39);background-size:103px 59px,71px 91px,100% 100%}
+#orbit-sentinel .osPoster p{max-width:min(45ch,62%);margin:0;color:#cdd6df;font-size:clamp(14px,1.19vw,18px);line-height:1.6}
+#orbit-sentinel .osPoster[hidden]{display:none}
+#orbit-sentinel .osControls{display:flex;align-items:center;gap:9px}
+#orbit-sentinel .osControls button{
+ font:inherit;color:var(--ink);padding:8px 12px;min-height:42px;border-radius:6px;
+ border:1px solid var(--line);background:transparent;touch-action:manipulation;
+}
+#orbit-sentinel .osControls .touchBoost{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#orbit-sentinel .osControls button:is(:hover,:focus-visible,.lit):enabled,#orbit-sentinel .osBar kbd.lit{background:#d7e9d9;color:#1c332e}
+#orbit-sentinel .osControls button:disabled{opacity:.45;cursor:default}
+#orbit-sentinel .osBar kbd{padding:2px 5px;border:1px solid var(--line);border-radius:4px}
+#orbit-sentinel .osBar{gap:12px 18px}
+#orbit-sentinel .osBar span{line-height:1.85}
+@media(max-width:700px){
+ #orbit-sentinel .osPoster p{max-width:86%}
+ #orbit-sentinel .osBar{font-size:13px}
+ #orbit-sentinel .osControls{order:-1;width:100%}
+ #orbit-sentinel .osControls button{flex-grow:1;padding:6px 8px}
+}
 </style><style>
 #orbit-sentinel canvas,#orbit-sentinel .osPoster{
  border:0;box-shadow:none;border-radius:0;
@@ -26,4 +49,7 @@
     
     <section class="case-resources"><h2>Code & project resources</h2><div class="project-links"><a href="https://github.com/siempre-2004" target="_blank" rel="noopener noreferrer">More code projects ↗</a></div></section></div></div>
     <section class="case-next wrap"><div><div class="eyebrow">Explore the next project</div><a class="case-next-title" href="./mesh-editing.html">Curve-guided Mesh Editing <span aria-hidden="true">↗</span></a></div><a class="button dark" href="../index.html#work">Back to all work <span aria-hidden="true">↗</span></a></section></main>
-    <footer class="footer wrap"><span>© 2026 胡哲瀚 · Zhehan Hu</span><span>GAME DESIGN · GAMEPLAY · TECHNICAL PROTOTYPING</span><a href="mailto:huzhehanhuzhehan@gmail.com">Email ↗</a></footer></div><dialog id="image-dialog" class="image-dialog" aria-labelledby="lightbox-caption"><div class="lightbox-toolbar"><span id="lightbox-count"></span><button type="button" id="lightbox-close" aria-label="Close image">×</button></div><img id="lightbox-image" alt=""><p id="lightbox-caption"></p><div class="lightbox-nav"><button id="lightbox-prev" type="button" aria-label="Previous image">←</button><button id="lightbox-next" type="button" aria-label="Next image">→</button></div></dialog><script src="../covers.js?v=e9cef81536c8" defer></script><script src="../project-data.js?v=7d10e9a30721" defer></script><script defer src="../mini-lab.js?v=3"></script><script src="../project.js?v=english1" defer></script><script src="../ambient.js?v=fit6" defer></script><script defer src="../fox-trail.js?v=1"></script><script defer src="../fox-perch.js?v=1"></script><script defer src="../fox-guide.js?v=1"></script><script defer src="../orbit.js?v=5"></script></body></html>
+    <footer class="footer wrap"><span>© 2026 胡哲瀚 · Zhehan Hu</span><span>GAME DESIGN · GAMEPLAY · TECHNICAL PROTOTYPING</span><a href="mailto:huzhehanhuzhehan@gmail.com">Email ↗</a></footer></div><dialog id="image-dialog" class="image-dialog" aria-labelledby="lightbox-caption"><div class="lightbox-toolbar"><span id="lightbox-count"></span><button type="button" id="lightbox-close" aria-label="Close image">×</button></div><img id="lightbox-image" alt=""><p id="lightbox-caption"></p><div class="lightbox-nav"><button id="lightbox-prev" type="button" aria-label="Previous image">←</button><button id="lightbox-next" type="button" aria-label="Next image">→</button></div></dialog><script src="../covers.js?v=e9cef81536c8" defer></script><script src="../project-data.js?v=7d10e9a30721" defer></script><script defer src="../mini-lab.js?v=3"></script><script src="../project.js?v=english1" defer></script><script src="../ambient.js?v=fit6" defer></script><script defer src="../fox-trail.js?v=1"></script><script defer src="../fox-perch.js?v=1"></script><script defer src="../fox-guide.js?v=1"></script><script defer src="../way.js?v=turret1"></script>
+<script defer src="../sentinel-art.js?v=turret1"></script>
+<script defer src="../sentinel-sim.js?v=turret1"></script>
+<script defer src="../orbit.js?v=turret1"></script></body></html>
