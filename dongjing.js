@@ -9,25 +9,54 @@
   let width = 1, height = 1, pointer = null;
   const dragon = new Image();
   dragon.onload = draw;
-  dragon.src = './assets/gallery/song-dragon.webp';
+  dragon.src = './assets/gallery/jade-river-dragon.webp';
+
+  // Positions in the scroll artwork. Lights pick out the ridge, river and antlers.
+  const lights = [[192,363],[389,360],[473,315],[630,421],[864,325],
+    [929,283],[1011,357],[1270,436],[1411,308],[1477,252],
+    [1574,364],[1745,314],[1832,239],[1979,331]];
+  let gleam = 0;
   function draw() {
     context.clearRect(0, 0, width, height);
-    if (!dragon.naturalWidth) return;
-    const size = Math.min(width * .97 / dragon.naturalWidth, height * .81 / dragon.naturalHeight);
-    const span = dragon.naturalWidth * size, tall = dragon.naturalHeight * size;
-    const left = (width-span)/2, top = (height-tall)/2;
-    const slices = Math.max(32,Math.ceil(span/5));
-    for (let i=0; i<slices; i++) {
-      const u=i/slices, x=left+span*u;
-      const sway = Math.sin(u*9-time*.9)*height*.035*(1-u*.62);
-      const lift = pointer ? -height*.032*Math.exp(-Math.pow((x-pointer.x)/(width*.14),2)) : 0;
-      const sourceX = Math.round(u*dragon.naturalWidth);
-      const sourceEnd = Math.round((i+1)/slices*dragon.naturalWidth);
-      context.globalAlpha = .34+.66*Math.min(1,u*7);
-      context.drawImage(dragon,sourceX,0,sourceEnd-sourceX,dragon.naturalHeight,
-        x,top+sway+lift,span/slices+.3,tall);
+    if (!dragon.naturalWidth || !width || !height) return;
+    // The painted part of the transparent scroll occupies rows 221–481.
+    // Move the artwork as one layer so the brush lines remain continuous.
+    const scale = Math.min(width * .985 / 2172, height * .77 / 261);
+    const x = (width - 2172*scale)/2 + Math.sin(time*.48)*width*.004;
+    const y = height*.445 - 351*scale + Math.sin(time*.78)*height*.022;
+    context.save();
+    context.translate(x,y);
+    context.scale(scale,scale);
+    context.drawImage(dragon,0,0);
+    const u = pointer ? (pointer.x-x)/scale : -800;
+    gleam += ((pointer?1:0)-gleam)*.16;
+    if (gleam>.01 && pointer) {
+      const sun = context.createRadialGradient(u,352,1,u,352,270);
+      sun.addColorStop(0,'rgba(255,234,169,'+(.26*gleam)+')');
+      sun.addColorStop(1,'rgba(255,234,169,0)');
+      context.globalCompositeOperation='source-atop';
+      context.fillStyle=sun;
+      context.fillRect(u-270,200,540,300);
+      context.globalCompositeOperation='source-over';
     }
-    context.globalAlpha = 1;
+    context.fillStyle='#fff1be';
+    lights.forEach(([px,py],i)=>{
+      const phase=time*.95-i*.78;
+      const strength=Math.pow(Math.max(0,Math.cos(phase)),5);
+      const flare=Math.max(strength,Math.max(0,1-Math.abs(px-u)/180));
+      if(flare<.04)return;
+      const size=Math.max(7,3.1/scale)*flare;
+      const cy=py-3+Math.sin(time*1.15+i)*4;
+      context.globalAlpha=.85*flare;
+      context.beginPath();
+      context.moveTo(px,cy-size);
+      context.quadraticCurveTo(px,cy,px+size,cy);
+      context.quadraticCurveTo(px,cy,px,cy+size);
+      context.quadraticCurveTo(px,cy,px-size,cy);
+      context.quadraticCurveTo(px,cy,px,cy-size);
+      context.fill();
+    });
+    context.restore();
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
@@ -56,7 +85,7 @@
   }).observe(canvas);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
   canvas.addEventListener('pointermove', event => {
-    if (paused || reduced.matches || event.pointerType === 'touch') return;
+    if (!visible || paused || reduced.matches || event.pointerType === 'touch') return;
     const bounds = canvas.getBoundingClientRect();
     pointer = {x: event.clientX - bounds.left, y: event.clientY - bounds.top};
   });
