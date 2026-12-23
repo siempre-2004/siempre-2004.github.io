@@ -8,7 +8,27 @@
 <title>走过的地方 · 胡哲瀚</title>
 <link rel="stylesheet" href="./atlas.css?v=3">
 <script defer src="./land.js?v=1"></script><script defer src="./globe.js?v=1"></script><script defer src="./atlas.js?v=4"></script>
-</head>
+<script defer src="./flight.js"></script>
+<style>
+.intro{display:block;position:relative;padding:clamp(30px,4vw,64px);border:none;border-radius:0}
+.intro::before{opacity:.18;mask-image:linear-gradient(90deg,transparent,#000 40%,transparent 92%)}
+.intro::after{background:linear-gradient(90deg,#0c1926de,transparent 80%)}
+.intro>div{position:relative;width:53%}
+.intro h1,.section-head h2,.atlas-summary dd,.mast{font-family:"Iowan Old Style","Baskerville",Georgia,"Songti SC",STSong,serif;font-weight:400;letter-spacing:-.023em}
+.intro h1{font-size:clamp(42px,5.7vw,84px);line-height:1.12}
+html[data-lang=zh] .intro h1{font-size:clamp(36px,4.7vw,70px);letter-spacing:.065em}
+.intro .deck{font:400 clamp(15px,1.3vw,19px)/1.75 Georgia,"Songti SC",STSong,serif;max-width:30em;margin:1em 0}
+.mast{font-style:italic;letter-spacing:.075em}
+.intro .atlas-summary{width:fit-content;margin-top:26px;background:none;backdrop-filter:none;padding:0;border:none}
+.atlas-summary dt{white-space:normal;font-size:10px;letter-spacing:.035em}
+.atlas-summary dd{font-size:30px;font-variant-numeric:oldstyle-nums}
+#flight{position:absolute;right:0;top:0;width:49%;height:100%;pointer-events:none;z-index:-1}
+@media(max-width:760px){
+.intro{padding:25px 20px}.intro>div{width:100%}
+#flight{position:relative;display:block;height:clamp(210px,65vw,315px);width:100%;margin:0 auto}
+.intro .atlas-summary{margin:0 auto}.atlas-summary div{flex:1}
+}
+</style></head>
 <body id="top">
 <header class="top shell">
 <a class="back" id="back" href="../#about" data-t="back">← 返回作品集</a>
@@ -22,7 +42,7 @@
 <p class="deck" data-t="deck">我是哲瀚。除了做游戏，我也喜欢到处走走。去过的地方想慢慢记下来，从小玩过的乐器和运动也一起留在这里。</p>
 <a class="jump" href="#atlas" data-t="jump">打开足迹地图 ↓</a>
 </div>
-<dl class="atlas-summary"><div><dt data-t="globalLog">海外记录</dt><dd id="globalCount">23</dd></div><div><dt data-t="mainlandLog">走过的内地省级地区</dt><dd id="mainlandCount">28</dd></div></dl>
+<canvas id="flight" aria-hidden="true"></canvas><dl class="atlas-summary"><div><dt data-t="globalLog">海外记录</dt><dd id="globalCount">23</dd></div><div><dt data-t="mainlandLog">走过的内地省级地区</dt><dd id="mainlandCount">28</dd></div></dl>
 </section>
 <section class="folio" id="atlas" aria-labelledby="map-title">
 <header class="section-head">
