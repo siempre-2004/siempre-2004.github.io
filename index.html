@@ -63,7 +63,7 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 <style>
 #playground .music-portrait{margin:0;min-width:0;text-align:center}
 #playground .music-portrait .study-scan{width:100%;margin:0}
-#playground .music-portrait figcaption{margin:.45rem 0 0;color:var(--muted);font:italic clamp(.9rem,1.2vw,1.12rem)/1.4 var(--serif);letter-spacing:.035em}
+
 @media(min-width:641px){#work #playground{grid-template-columns:minmax(0,2fr) minmax(0,.85fr)}}
 @media(max-width:640px){#playground .music-portrait{width:clamp(120px,34vw,185px);justify-self:center}}
 #playground .study-scan{opacity:.78;overflow:hidden}
@@ -235,8 +235,8 @@ header .theme-toggle[data-theme-toggle] svg{width:13px;height:13px;opacity:.72;t
 header .theme-toggle[data-theme-toggle]:is(:hover,:focus-visible) svg{opacity:1}
 header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .music-portrait .portrait-portal{position:relative}
-.music-portrait .portrait-orbit-track{position:absolute;inset:6% 6% 4%;border:1px solid rgba(144,121,79,.16);border-radius:50%;transform:rotate(-24deg);pointer-events:none}
-[data-theme=dark] .music-portrait .portrait-orbit-track{border-color:rgba(207,189,145,.13)}
+
+
 #portrait-valentine{pointer-events:none;display:grid;place-items:center;position:absolute;z-index:3;top:17%;left:9%;width:44px;height:44px;border-radius:50%;color:#6e624b;text-decoration:none}
 #portrait-valentine .wisp{position:relative;width:23px;height:26px;display:block;color:#796133;opacity:.85;filter:drop-shadow(0 0 3px currentColor)}
 #portrait-valentine .wisp::before{content:"";position:absolute;left:8px;top:9px;width:8px;height:8px;border-radius:65% 30% 68% 35%;transform:rotate(-35deg);background:radial-gradient(circle at 40% 38%,#fffbd9,currentColor 70%);box-shadow:0 0 9px currentColor}
@@ -246,8 +246,8 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
 @media(prefers-reduced-motion:no-preference){
  #portrait-valentine .wisp{animation:wisp-hover 7s ease-in-out -2s infinite alternate}
  @keyframes wisp-hover{0%{transform:translate(-3px,4px) rotate(-9deg);opacity:.36}60%{opacity:.96}100%{transform:translate(3px,-5px) rotate(8deg);opacity:.68}}
- #playground:has(#motion-toggle[aria-pressed="true"]) :is(.study-scan,.bust-wire,.wisp){animation-play-state:paused}
- #playground:has(#motion-toggle[aria-pressed="true"]) .study-scan::after{animation-play-state:paused}
+ body:has(#motion-toggle[aria-pressed="true"]) :is(.study-scan,.bust-wire,.wisp){animation-play-state:paused}
+ body:has(#motion-toggle[aria-pressed="true"]) .study-scan::after{animation-play-state:paused}
  #portrait-valentine:is(:hover,:focus-visible,.is-opening) .wisp{animation:none;opacity:1}
 }
 @media(max-width:640px){#portrait-valentine{left:-4%;top:12%}}
@@ -394,6 +394,19 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #work .project .project-links a:first-child{font:500 14px/1.6 Georgia,"Songti SC",STSong,serif!important}
 #home [data-project="mini"] .project-image:has(.orbit-preview) img{opacity:0}
 #home [data-project="mini"] .orbit-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style><style>
+#playground .scene-controls{margin:4px 0 0}
+#playground #play{display:inline-flex;align-items:center;gap:12px;padding:6px 12px;background:transparent;color:var(--portal);border:0;border-radius:0;box-shadow:none;font:500 15px/1.5 Georgia,"Songti SC",STSong,serif;letter-spacing:.05em;transform:none}
+#playground #play .play-icon{width:27px;height:32px;transition:transform .4s,filter .4s}
+#playground.is-playing #play .play-icon{rotate:180deg}
+#playground #play:after{content:"";width:36px;height:1px;background:linear-gradient(90deg,currentColor,transparent);transform-origin:left;transition:transform .4s}
+#playground #play:is(:hover,:focus-visible){color:var(--ink)}
+#playground #play:is(:hover,:focus-visible) .play-icon{transform:translateX(3px);filter:drop-shadow(0 0 6px var(--portal))}
+#playground #play:is(:hover,:focus-visible):after{transform:scaleX(1.4)}
+#playground #play:active{opacity:.72}
+.footer #motion-toggle{font-size:12px;min-height:40px}
+html:lang(zh) #work .project .project-links a:first-child{font-weight:600!important}
+@media(prefers-reduced-motion:reduce){#playground #play .play-icon,#playground #play:after{transition:none}}
 </style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -509,10 +522,10 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
         <canvas id="world" tabindex="0" role="application" aria-label="Interactive geometric world. Press Play, then use arrow keys or W A S D to collect five green crystals. You can also click or tap a destination." aria-describedby="scene-hint"></canvas>
 
         <div class="scene-hud" id="scene-hud" hidden><span class="hud-icon" aria-hidden="true">◆</span><span id="world-level">等级 1</span><span id="score">0 / 5</span><span class="hud-label" data-i18n="fragments">能量碎片</span><button id="restart" type="button" data-i18n="restart">重新开始 ↻</button></div>
-        <div class="scene-controls"><button class="play-button" id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="play">进入这个世界</span></button><button class="mesh-toggle" id="mesh-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▧</span><span data-i18n="wireframe">线框模式</span></button><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button></div>
+        <div class="scene-controls"><button class="play-button" id="play" type="button"><svg class="play-icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M16 1 29 10 29 26 16 35 3 26 3 10Z" opacity=".5"/><path d="M3 10 16 5 29 10 16 31 3 10Z" opacity=".32"/><path d="M13 12 22 18 13 24Z" fill="currentColor" stroke="none"/></svg><span data-i18n="play">进入这个世界</span></button></div>
         <figcaption id="scene-caption"><span id="scene-hint" data-i18n="sceneHint">移动鼠标，看看地形如何回应你。</span><span class="coordinates" aria-hidden="true" id="coordinates">x 0.00 · y 0.00</span></figcaption>
         <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
-      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" loading="lazy" decoding="async" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="lazy" decoding="async" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span></a><span class="portrait-orbit-track" aria-hidden="true"></span><span id="portrait-valentine" aria-hidden="true"><span class="wisp" aria-hidden="true"></span></span></div><figcaption lang="en">Drum &amp; Piano</figcaption></figure></div>
+      </figure><figure class="music-portrait"><div class="portrait-portal"><a id="portrait-talk" href="./ai-notes/"><span class="study-scan"><img class="bust-stone" loading="lazy" decoding="async" src="./assets/gallery/zhehan-stone.webp" alt="" width="850" height="850"><img class="bust-wire" src="./assets/gallery/zhehan-scan.webp" width="720" height="720" loading="lazy" decoding="async" alt="胡哲瀚的半身像，一半是石雕，一半是扫描网格"></span></a><span id="portrait-valentine" aria-hidden="true"><span class="wisp" aria-hidden="true"></span></span></div></figure></div>
       <details class="music-band music-keys"><summary><svg aria-hidden="true" focusable="false" class="score-rule score-piano" height="34" width="100%"><g class="score-lines"><line x1="0" x2="100%" y1="10" y2="10"/><line x1="0" x2="100%" y1="13.5" y2="13.5"/><line x1="0" x2="100%" y1="17" y2="17"/><line x1="0" x2="100%" y1="20.5" y2="20.5"/><line x1="0" x2="100%" y1="24" y2="24"/></g><svg class="score-phrase" x="4%" y="0" width="40" height="34" style="--beat:-8s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 5 22.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 22.25v-12l17 -3.5v12" fill="none"/><path d="M8 10.25l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="16%" y="0" width="40" height="34" style="--beat:-7.08s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="28%" y="0" width="40" height="34" style="--beat:-6.16s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 22 15.25)"/><path d="M7.8 18.75v-12l17 -3.5v12" fill="none"/><path d="M8 6.75l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="40%" y="0" width="40" height="34" style="--beat:-5.24s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="15.25" rx="3.2" ry="2" transform="rotate(-19 5 15.25)"/><ellipse cx="22" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 22 18.75)"/><path d="M7.8 15.25v-12l17 3.5v12" fill="none"/><path d="M8 3.25l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="52%" y="0" width="40" height="34" style="--beat:-4.32s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 5 20.5)"/><ellipse cx="22" cy="17" rx="3.2" ry="2" transform="rotate(-19 22 17)"/><path d="M7.8 20.5v-12l17 -3.5v12" fill="none"/><path d="M8 8.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="64%" y="0" width="40" height="34" style="--beat:-3.3999999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="17" rx="3.2" ry="2" transform="rotate(-19 5 17)"/><ellipse cx="22" cy="20.5" rx="3.2" ry="2" transform="rotate(-19 22 20.5)"/><path d="M7.8 17v-12l17 3.5v12" fill="none"/><path d="M8 5l17 3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="76%" y="0" width="40" height="34" style="--beat:-2.4799999999999995s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="13.5" rx="3.2" ry="2" transform="rotate(-19 5 13.5)"/><ellipse cx="22" cy="10" rx="3.2" ry="2" transform="rotate(-19 22 10)"/><path d="M7.8 13.5v-12l17 -3.5v12" fill="none"/><path d="M8 1.5l17 -3.5" stroke-width="2.6"/></g></svg><svg class="score-phrase" x="88%" y="0" width="40" height="34" style="--beat:-1.5599999999999996s" viewBox="0 0 40 34"><g><ellipse cx="5" cy="18.75" rx="3.2" ry="2" transform="rotate(-19 5 18.75)"/><ellipse cx="22" cy="22.25" rx="3.2" ry="2" transform="rotate(-19 22 22.25)"/><path d="M7.8 18.75v-12l17 3.5v12" fill="none"/><path d="M8 6.75l17 3.5" stroke-width="2.6"/></g></svg></svg><span class="track-name"><span aria-hidden="true">♪</span> 晴天 · Jay Chou</span></summary><div class="music-performance" data-player="https://www.youtube-nocookie.com/embed/kEyKwTciQ-8"><a href="https://www.youtube.com/watch?v=kEyKwTciQ-8" target="_blank" rel="noopener">Yudan730 · Piano cover ↗</a></div></details><div class="work-bottom"><a href="./study-room/#lc-1" id="algo-link">算法与雅思 ↗</a><a href="./ai-notes/" id="math-link">数学与 AI ↗</a><a href="https://qg87xcqxnlaq.site.creght.cn/#home" target="_blank" rel="noopener noreferrer"><span id="papers-label">论文与英语</span> ↗</a></div>
     </section>
 
@@ -546,9 +559,9 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — 下一个关卡</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">通关很久以后，<br>你还会想起<em>谁</em>？</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">想聊聊游戏，或者有个点子想一起试试？<br>给我写封邮件吧。</p></div></section>
   </main>
-  <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
+  <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <script src="./content.js?v=nordic17" defer></script>
-  <script src="./world.js?v=ochre7" defer></script>
+  <script src="./world.js?v=facets8" defer></script>
   <script src="./ambient.js?v=ochre7" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js?v=skytiles-motion-1" defer></script>

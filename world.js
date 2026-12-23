@@ -6,7 +6,7 @@
   const $=id=>document.getElementById(id);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let dark=document.documentElement.dataset.theme==='dark';
-  let strings=window.PORTFOLIO.translations.en,playing=false,wireframe=false,paused=reduced.matches;
+  let strings=window.PORTFOLIO.translations.en,playing=false,surfaceTime=0,paused=reduced.matches;
   let width=600,height=425,scale=52,yaw=.66,time=0,lastTime=0,raf=0,visible=true;
   let pointer={x:0,z:0,active:false},goal=null,score=0,finished=false,messageTimer=null;
   const keys=new Set(),ripples=[],particles=[],trail=[];
@@ -128,12 +128,20 @@
       sides.push([vertices[i*(N+1)+N],vertices[(i+1)*(N+1)+N]]);
     }
     ctx.globalAlpha=.27;for(const [a,b]of sides)path([a.p,b.p,project(b.x,-.35,b.z),project(a.x,-.35,a.z)],dark?'#222e25':'#dce4ce',dark?'#8aab7435':'#a9b79a35',.5);
+    // Five seconds of solid terrain, a diagonal sweep, then a wireframe hold.
+    const cycle=playing||reduced.matches?0:surfaceTime;
+    const sweep=Math.min(cycle-5,14-cycle);
     for(const {f}of ordered){
       const a=vertices[f[0]],b=vertices[f[1]],c=vertices[f[2]],avg=(a.y+b.y+c.y)/3;
       const rim=3.8-Math.max(Math.abs(a.x+b.x+c.x),Math.abs(a.z+b.z+c.z))/3;
       ctx.globalAlpha=.28+.72*Math.min(1,rim/.88);
       const light=dark?clamp(22+avg*7+(a.y-c.y)*13,17,34):clamp(88-avg*5+(a.y-c.y)*11,77,93),sat=dark?11:clamp(16+avg*12,13,36);
-      path([a.p,b.p,c.p],wireframe?(dark?'#101310c4':'#f5f5efc4'):`hsl(${dark?125:83} ${sat}% ${light}%)`,dark?(wireframe?'#a2c47b88':'#94ab8550'):(wireframe?'#778c6260':'#74896240'),.6);
+      const p=clamp((sweep-(a.x+b.x+c.x+11.4)/15)/1.15,0,1);
+      const mix=p*p*(3-2*p);
+      const tone=light+((dark?7:96)-light)*mix;
+      const fill=`hsl(${dark?125:83} ${sat}% ${tone}% / ${1-.24*mix})`;
+      const stroke=dark?`rgba(160,189,132,${.31+.31*mix})`:`rgba(111,136,86,${.25+.22*mix})`;
+      path([a.p,b.p,c.p],fill,stroke,.6+.18*mix);
     }
     ctx.globalAlpha=1;
     // A green path across the surface echoes curve-guided geometric editing.
@@ -159,7 +167,7 @@
     $('world-mode').textContent=playing?strings.playMode:strings.surfaceMode;
     $('scene-hint').textContent=playing?strings.playHint:strings.sceneHint;
     $('motion-toggle').setAttribute('aria-label',paused?strings.resume:strings.pause);
-    $('motion-toggle').setAttribute('aria-pressed',String(paused));$('motion-toggle').textContent=paused?'▶':'Ⅱ';
+    $('motion-toggle').setAttribute('aria-pressed',String(paused));$('motion-toggle').textContent=paused?strings.resume:strings.pause;
     window.dispatchEvent(new CustomEvent('portfolio-motion',{detail:{paused,playing}}));
   }
   function burst(x,z,notify=true){
@@ -180,6 +188,7 @@
   }
   function update(dt){
     time+=dt;
+    if(!playing&&!reduced.matches)surfaceTime=(surfaceTime+dt)%14;
     climateAge+=dt;
     if(climateAge>=14)advanceWeather();
     if(playing&&finished){
@@ -246,14 +255,14 @@
   function setPlaying(value){
     playing=value;goal=null;keys.clear();player.moving=false;pointer.active=false;
     $('playground').classList.toggle('is-playing',playing);$('scene-hud').hidden=!playing;
-    $('play').querySelector('.play-icon').textContent=playing?'↶':'▶';
+
     if(playing){paused=false;restart();canvas.focus({preventScroll:true});}else{$('scene-message').classList.remove('visible');paused=reduced.matches;}
     updateText();draw();run();
   }
   $('conditions').addEventListener('click',()=>{advanceWeather();draw();});
   $('play').addEventListener('click',()=>setPlaying(!playing));
   $('restart').addEventListener('click',()=>{restart();canvas.focus({preventScroll:true});if(paused){paused=false;updateText();run();}});
-  $('mesh-toggle').addEventListener('click',()=>{wireframe=!wireframe;$('mesh-toggle').setAttribute('aria-pressed',String(wireframe));draw();});
+
   $('motion-toggle').addEventListener('click',()=>{paused=!paused;keys.clear();updateText();if(paused&&raf){cancelAnimationFrame(raf);raf=0;}run();});
   window.addEventListener('portfolio-language',e=>{strings=e.detail.strings;updateText();$('scene-message').classList.remove('visible');});
   window.addEventListener('portfolio-theme',()=>{dark=document.documentElement.dataset.theme==='dark';draw();});
