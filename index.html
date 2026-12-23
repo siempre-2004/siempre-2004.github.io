@@ -287,7 +287,7 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 #work .work-bottom{gap:12px clamp(24px,5vw,78px);padding-top:42px;justify-content:flex-start}
 #work .work-bottom a:hover,#portrait-talk:hover .talk-label{background:none;color:var(--ink)!important}
 #work .project .project-image{cursor:pointer;transition:translate .32s ease,box-shadow .32s ease}
-#work .project .project-image .image-action{display:grid!important;z-index:5;place-items:center;opacity:1;background:#14201de8;color:#fff2cb;box-shadow:0 2px 12px #0003;transition:transform .3s,background .3s,color .3s}
+#work .project .project-image .image-action{display:grid!important;z-index:5;place-items:center;opacity:1;background:#1c1c19ed;color:#fff2cb;box-shadow:0 2px 12px #0003;transition:transform .3s,background .3s,color .3s}
 #work .project .project-image:is(:hover,:focus-visible){translate:0 -4px;box-shadow:0 12px 30px #0003,0 0 0 1px #dfbf7888}
 #work .project .project-image:is(:hover,:focus-visible,:active) .image-action{transform:translate(3px,-3px) scale(1.14);background:#f6d999;color:#19201a}
 #work .project .project-image:active{translate:0 1px}
@@ -298,16 +298,18 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 @media(max-width:650px){#work .work-bottom{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){#work #algo-link:before,#home #beichen-entry .beichen-light{animation:none!important}#work .project .project-image,#work .project .project-image .image-action{transition:none;translate:none;transform:none}}
 </style><style>
-body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:#b9d6cf}
+body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:#e1d3b7}
 #work .project .project-links a{color:var(--muted)!important;font-weight:400;font-size:13px!important}
 #work .project .project-links a:first-child{color:var(--portal)!important;font-size:16px!important;font-weight:650}
 #work .project .project-links a:hover{color:var(--ink)!important}
-#work .project .project-image .image-action{color:#e0f6eb}
-#work .project .project-image:is(:hover,:focus-visible,:active) .image-action{background:#bde7dc}
+#work .project .project-image .image-action{color:#f6efdf}
+#work .project .project-image:is(:hover,:focus-visible,:active) .image-action{background:#e8ddc7;color:#25241e}
+#home .level-view::before{display:none}
+#home .hero.wrap{--signal:var(--portal)!important}
 #home #beichen-entry .chart-script{font-size:12px;fill:currentColor}
 #home #beichen-entry .beichen-light{color:var(--portal);animation:polarLight 4s ease-in-out infinite}
-#home #beichen-entry:is(:hover,:focus-visible) .beichen-light{filter:drop-shadow(0 0 4px #82cfc7)}
-@keyframes polarLight{0%,100%{opacity:.42}50%{opacity:1;filter:drop-shadow(0 0 4px #86d7ce)}}
+#home #beichen-entry:is(:hover,:focus-visible) .beichen-light{filter:drop-shadow(0 0 4px #efce95)}
+@keyframes polarLight{0%,100%{opacity:.42}50%{opacity:1;filter:drop-shadow(0 0 4px #e8c98f)}}
 .north-craft{opacity:0;animation:launchNorth 12s infinite}
 #beichen-entry:is(:hover,:focus-visible) .north-craft{animation:launchNow 1.9s both}
 @keyframes launchNorth{0%,70%{opacity:0;transform:scale(.2)}74%{opacity:1;transform:translate(10px,-12px) rotate(-36deg)}88%,100%{opacity:0;transform:translate(95px,-40px) rotate(4deg)}}
@@ -339,7 +341,7 @@ body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media dialog figcaption{padding:0 16px 12px}
 @media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:20px}}
 @media(prefers-reduced-motion:no-preference){#dj-media section button:is(:hover,:focus-visible) img{scale:1.025}}
-</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{content-visibility:auto;contain-intrinsic-size:auto 380px}</style><link rel="stylesheet" href="./way.css"></head>
+</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{content-visibility:auto;contain-intrinsic-size:auto 380px}</style><link rel="stylesheet" href="./way.css?v=linen1"></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -376,8 +378,8 @@ body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:
         <rect x="294" y="123" width="78" height="44" rx="18" fill="transparent"/>
         <g class="beichen-light" aria-hidden="true">
           <circle cx="315" cy="145" r="10" fill="none" stroke="currentColor" stroke-width=".65"/>
-          <circle cx="315" cy="145" r="7.5" fill="#c5f3eb"/>
-          <text class="chart-script" x="331" y="149">北辰</text><g transform="translate(315 145)"><g class="north-craft"><path fill="#dff8ef" d="M-6 -2Q1 -7 10 0Q1 7 -6 2Z"/><path fill="#ce7469" d="M-2 -3L-7 -7 -6 -2M-2 3L-7 7 -6 2"/><circle cx="3" r="2" fill="#376478"/><path d="M-6 -1L-14 0 -6 1" fill="#ffc990"/></g></g>
+          <circle cx="315" cy="145" r="7.5" fill="currentColor"/>
+          <text class="chart-script" x="331" y="149">北辰</text><g transform="translate(315 145)"><g class="north-craft"><path fill="#f8eed8" d="M-6 -2Q1 -7 10 0Q1 7 -6 2Z"/><path fill="#ce7469" d="M-2 -3L-7 -7 -6 -2M-2 3L-7 7 -6 2"/><circle cx="3" r="2" fill="#376478"/><path d="M-6 -1L-14 0 -6 1" fill="#ffc990"/></g></g>
         </g>
       </a>
     </svg>
@@ -427,10 +429,7 @@ body{--portal:#335c57}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 
       <figure class="level-view">
         <a class="level-plate" href="./projects/echoes-of-silence.html" aria-label="Echoes of Silence"><img src="./assets/projects/echoes-floating-letters.jpg" width="1082" height="1014" fetchpriority="high" alt="">
-          <svg viewBox="0 0 600 268" preserveAspectRatio="none" aria-hidden="true">
-            <path class="sight-rays" d="M10 9 279 119 M593 6 368 115 M20 261 275 152 M598 258 369 150"/>
-            <path class="sight-focus" d="M294 119v-10h12m34 0h12v10m0 28v10h-12m-34 0h-12v-10"/>
-          </svg></a>
+          </a>
         <figcaption><a href="./projects/echoes-of-silence.html"><i>Echoes of Silence</i><span data-i18n="levelView">走廊里的信件</span><span aria-hidden="true">↗</span></a></figcaption>
       </figure>
       <div class="hero-footer"><span data-i18n="heroFoot">关卡设计 / 玩法实现 / 技术实验</span><span><span data-i18n="portfolio">作品集 / 2026</span> <span class="asterisk" aria-hidden="true">✳</span></span></div>
