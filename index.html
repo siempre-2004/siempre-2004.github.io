@@ -341,7 +341,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media dialog figcaption{padding:0 16px 12px}
 @media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:20px}}
 @media(prefers-reduced-motion:no-preference){#dj-media section button:is(:hover,:focus-visible) img{scale:1.025}}
-</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{content-visibility:auto;contain-intrinsic-size:auto 380px}</style><link rel="stylesheet" href="./way.css?v=linen1"></head>
+</style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{contain:layout paint}</style><link rel="stylesheet" href="./way.css?v=linen1"></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -494,7 +494,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <script src="./content.js?v=nordic17" defer></script>
   <script src="./world.js?v=aef8efa0fcbe" defer></script>
-  <script src="./ambient.js?v=rose-flight-1" defer></script>
+  <script src="./ambient.js?v=fit6" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js?v=skytiles-motion-1" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
@@ -548,7 +548,7 @@ for(const band of document.querySelectorAll('.music-band')){
 if('IntersectionObserver' in window){
  const root=document.getElementById('project-grid')
  if(root){
- const observer=new IntersectionObserver(list=>list.forEach(item=>{if(item.isIntersecting){item.target.style.removeProperty('--board-art');observer.unobserve(item.target)}}),{rootMargin:'850px'})
+ const observer=new IntersectionObserver(list=>list.forEach(item=>{if(item.isIntersecting){item.target.style.removeProperty('--board-art');observer.unobserve(item.target)}}),{rootMargin:'1550px'})
  function deferArt(){observer.disconnect();root.querySelectorAll('.kingdoms-cover').forEach(node=>{node.style.setProperty('--board-art','none');observer.observe(node)})}
  new MutationObserver(deferArt).observe(root,{childList:true});deferArt()
  }

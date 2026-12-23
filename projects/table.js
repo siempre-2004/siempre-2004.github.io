@@ -5,14 +5,20 @@ const galleryPage=()=>{
  const el=(tag,cls,html)=>{let node=document.createElement(tag);node.className=cls;node.innerHTML=html;return node}
  top.querySelector('h1').innerHTML=t('四国 <i>Four Kingdoms</i>','Four Kingdoms <i>四国</i>')
  top.querySelector('.case-summary').textContent=t('你守一国，另外三国由电脑执掌。拖动棋子布阵，掷骰开局。','Choose a kingdom, drag your pieces into place and roll to begin. The other three seats are played by the computer.')
- const table=el('div','wrap table-area','<iframe id="campaign" title="四国 · 手绘棋盘 Four Kingdoms" src="./war/index.html?inline=5&lang='+(en?'en':'zh')+'" allow="fullscreen"></iframe>')
+ const table=el('div','wrap table-area','<iframe id="campaign" title="四国 · 手绘棋盘 Four Kingdoms" src="./war/index.html?inline=6&lang='+(en?'en':'zh')+'" allow="fullscreen"></iframe>')
  table.id='tabletop'
  top.after(table)
  const frame=table.firstElementChild
+ const sizeBoard=()=>frame.contentWindow?.postMessage({availableHeight:Math.floor(window.visualViewport?.height||innerHeight)},location.origin)
+ frame.onload=sizeBoard
+ const watch=new ResizeObserver(()=>{if(frame.isConnected)sizeBoard();else watch.disconnect()})
+ watch.observe(document.documentElement)
+ window.addEventListener('resize',sizeBoard,{signal:(window.boardWatch?.abort(),window.boardWatch=new AbortController()).signal})
+ frame.addEventListener('load',()=>{if(location.hash==='#tabletop')table.scrollIntoView({block:'start'})})
  let bar=el('div','table-bar','<button type="button" id="learn">'+t('第一次玩？试试两回合渡河','Learn to cross the river')+' ↓</button><button id="widen" type="button">'+t('放大棋盘','Expand board')+' ⤢</button>')
  table.append(bar)
  const expand=bar.lastElementChild
- const resize=()=>{const wide=document.fullscreenElement===table||table.classList.contains('wide');expand.textContent=wide?t('收起棋盘','Collapse board'):t('放大棋盘 ⤢','Expand board ⤢')}
+ const resize=()=>{sizeBoard();const wide=document.fullscreenElement===table||table.classList.contains('wide');expand.textContent=wide?t('收起棋盘','Collapse board'):t('放大棋盘 ⤢','Expand board ⤢')}
  const fallback=()=>{table.classList.toggle('wide');resize()}
  expand.onclick=()=>{if(document.fullscreenElement===table)document.exitFullscreen();else if(table.requestFullscreen)table.requestFullscreen().catch(fallback);else fallback()}
  document.onfullscreenchange=resize

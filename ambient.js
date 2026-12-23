@@ -21,7 +21,7 @@
   }
   function resize() {
     width = innerWidth; height = innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     motes.length = 0;
@@ -275,8 +275,20 @@
     for (let i=sparks.length-1;i>=0;i--) {const p=sparks[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<=0)sparks.splice(i,1);}
     for (let i=rings.length-1;i>=0;i--) {rings[i].life-=dt*1.5;if(rings[i].life<=0)rings.splice(i,1);}
   }
+  let covered=false;
+  const coverWatch=new IntersectionObserver(items=>{
+    for(const item of items)if(item.target.isConnected){
+      covered=item.isIntersecting;
+      canvas.style.visibility=covered?'hidden':'';
+      if(!covered)run();
+    }
+  });
+  function watchPlay(){const game=document.querySelector('#campaign,#orbit-sentinel canvas');coverWatch.disconnect();covered=false;canvas.style.visibility='';if(game)coverWatch.observe(game);run()}
+  window.addEventListener('portfolio-language',()=>queueMicrotask(watchPlay));
+  window.addEventListener('play-surface',watchPlay);
+  if(document.querySelector('#campaign,#orbit-sentinel'))watchPlay();
   function frame(now) {
-    raf=0; if(paused || document.hidden || reduced.matches)return;
+    raf=0; if(covered||paused || document.hidden || reduced.matches)return;
     const elapsed=now-last;
     if(elapsed>=1000/30){update(Math.min(elapsed/1000,.05));paint();last=now;}
     raf=requestAnimationFrame(frame);

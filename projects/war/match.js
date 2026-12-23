@@ -398,11 +398,11 @@ function act(a){
  else if(a==='auto'){let b=G.b;while(G.b){b.mode=1;b.use=false;b.chosen=[b.hands[b.human][0].id];clash()}}
  else if(a==='art')$('art').textContent=$('board').classList.toggle('original')?'看沙盘':'看原画'
  else if(a==='ids')ids=!ids
- else if(a==='home')locate(cap(G.h)?.a??offsets[G.h])
+ else if(a==='home'){if(zoom===1){zoom=2;applyZoom()}locate(cap(G.h)?.a??offsets[G.h])}
  else if(a==='plus'||a==='minus'){
  let stage=$('stage'),b=$('board'),x=(stage.scrollLeft+stage.clientWidth/2)/b.clientWidth,y=(stage.scrollTop+stage.clientHeight/2)/b.clientHeight
  zoom=Math.max(1,Math.min(3,zoom+(a==='plus'?.35:-.35)))
- b.style.width=Math.max(stage.clientWidth,innerWidth<951?850:740)*zoom+'px'
+ applyZoom()
  stage.scrollLeft=x*b.clientWidth-stage.clientWidth/2;stage.scrollTop=y*b.clientHeight-stage.clientHeight/2
  }
  draw()
@@ -475,4 +475,26 @@ document.addEventListener('pointerup',release);document.addEventListener('pointe
 box.oncancel=e=>{e.preventDefault();if(popup)act('close');else if(G.result)act('continue')}
 try{G=JSON.parse(localStorage.getItem(storeKey))}catch{}
 ink();if(!G)fresh(0)
-draw();locate(cap(G.h)?.a??offsets[G.h])
+draw()
+function applyZoom(){
+ $('stage').classList.toggle('zoomed',zoom>1)
+ $('board').style.width=(zoom*100)+'%'
+}
+const fitButton=document.createElement('button')
+fitButton.textContent=new URLSearchParams(location.search).get('lang')==='en'?'Fit':'全图'
+fitButton.onclick=()=>{zoom=1;applyZoom();$('stage').scrollTo(0,0)}
+document.querySelector('[data-act=minus]').before(fitButton)
+let available=self===parent?innerHeight:Math.min(innerHeight,800)
+function fit(){
+ const stage=$('stage'), tools=document.querySelector('.tools')
+ const overhead=stage.getBoundingClientRect().top+scrollY+tools.offsetHeight+36
+ const width=Math.floor(Math.max(160,available-overhead)*1200/848)
+ stage.style.setProperty('--fit',width+'px')
+}
+window.addEventListener('message',e=>{
+ if(e.source===parent&&e.origin===location.origin&&Number.isFinite(e.data?.availableHeight)){available=e.data.availableHeight;fit()}
+})
+window.addEventListener('resize',()=>{if(parent===self)available=innerHeight;fit()})
+const sizeWatch=new ResizeObserver(fit)
+for(const el of document.querySelectorAll('.teams,header,.tools'))sizeWatch.observe(el)
+fit();applyZoom()
