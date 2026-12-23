@@ -366,7 +366,20 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
  #work .project .project-links a:first-child:is(:hover,:focus-visible,:active){background-position:100% 0}
  }}
 @media(prefers-reduced-motion:reduce){#home .level-plate,#work .project .project-links a:first-child{transition:none}}
-</style></head>
+</style><style>
+#home .song-chart{transform-origin:56.25% 48.33%;transition:opacity .55s ease}
+#home .song-chart.beichen-layer{opacity:.69}
+#home #beichen-entry .beichen-light{animation:none;opacity:.86;filter:none}
+#home #beichen-entry .north-air{opacity:.46}
+#home #beichen-entry .beichen-light>circle:first-child{animation:none;opacity:.63}
+#home #beichen-entry:is(:hover,:focus-visible) .beichen-light{opacity:1;filter:drop-shadow(0 0 2px #edcb89)}
+#home .song-chart.beichen-layer:has(a:is(:hover,:focus-visible)){opacity:1}
+#home.under-portrait .song-chart{opacity:.065;animation:none}
+#home.under-portrait .beichen-layer:not(:focus-within){opacity:0;visibility:hidden}
+#home [data-project="mini"] .project-image{isolation:isolate}
+.orbit-net{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+[data-project="mini"] .image-action{z-index:2}
+</style><script defer src="./orbital-mesh.js"></script></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
