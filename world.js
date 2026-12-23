@@ -40,10 +40,10 @@
   }
   function atmosphere(){
     if(climateIndex===0){
-      const x=width*.76, y=height*.15, r=Math.max(9,scale*.29);
+      const x=width*.76, y=height*.15, r=Math.max(9,scale*.185);
       const halo=ctx.createRadialGradient(x,y,0,x,y,r*3.8);
-      halo.addColorStop(0,'#ffe7a699');halo.addColorStop(1,'#ffce5700');
-      ellipse(x,y,r*3.8,r*3.8,halo);ellipse(x,y,r,r,'#efc770');
+      halo.addColorStop(0,'#dcc89a39');halo.addColorStop(1,'#ffce5700');
+      ellipse(x,y,r*3.8,r*3.8,halo);ellipse(x,y,r,r,'#d6c59aaa');
       return;
     }
     const acid=climateIndex===2, ink=acid?(dark?'#c4fa7299':'#699528aa'):(dark?'#a0d6ed99':'#507f9e99');
@@ -81,7 +81,7 @@
   function resize(){
     const box=canvas.getBoundingClientRect();width=Math.max(1,box.width);height=Math.max(1,box.height);
     const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    scale=Math.min(width/10.6,height/6.5);draw();
+    scale=Math.min(width/11.35,height/6.95);draw();
   }
   function drawCube(x,y,z,size,lift=0){
     const a=project(x-size,y+lift,z-size),b=project(x+size,y+lift,z-size),c=project(x+size,y+lift,z+size),d=project(x-size,y+lift,z+size);
@@ -127,12 +127,15 @@
       sides.push([vertices[N*(N+1)+i],vertices[N*(N+1)+i+1]]);
       sides.push([vertices[i*(N+1)+N],vertices[(i+1)*(N+1)+N]]);
     }
-    for(const [a,b]of sides)path([a.p,b.p,project(b.x,-.35,b.z),project(a.x,-.35,a.z)],dark?'#222e25':'#dce4ce',dark?'#8aab7435':'#a9b79a35',.5);
+    ctx.globalAlpha=.27;for(const [a,b]of sides)path([a.p,b.p,project(b.x,-.35,b.z),project(a.x,-.35,a.z)],dark?'#222e25':'#dce4ce',dark?'#8aab7435':'#a9b79a35',.5);
     for(const {f}of ordered){
       const a=vertices[f[0]],b=vertices[f[1]],c=vertices[f[2]],avg=(a.y+b.y+c.y)/3;
+      const rim=3.8-Math.max(Math.abs(a.x+b.x+c.x),Math.abs(a.z+b.z+c.z))/3;
+      ctx.globalAlpha=.28+.72*Math.min(1,rim/.88);
       const light=dark?clamp(22+avg*7+(a.y-c.y)*13,17,34):clamp(88-avg*5+(a.y-c.y)*11,77,93),sat=dark?11:clamp(16+avg*12,13,36);
       path([a.p,b.p,c.p],wireframe?(dark?'#101310c4':'#f5f5efc4'):`hsl(${dark?125:83} ${sat}% ${light}%)`,dark?(wireframe?'#a2c47b88':'#94ab8550'):(wireframe?'#778c6260':'#74896240'),.6);
     }
+    ctx.globalAlpha=1;
     // A green path across the surface echoes curve-guided geometric editing.
     const curve=[];for(let i=0;i<=80;i++){const z=-3.8+7.6*i/80,x=Math.sin(z*.8)*.65;curve.push(project(x,elevation(x,z)+.012,z));}
     line(curve,dark?'#b8dc86b0':'#8cad60a6',1.25);
@@ -142,9 +145,9 @@
     const objects=crystals.filter(c=>!c.collected).map(c=>({depth:c.x*Math.sin(yaw)+c.z*Math.cos(yaw),draw:()=>drawCrystal(c)}));
     objects.push({depth:player.x*Math.sin(yaw)+player.z*Math.cos(yaw),draw:drawPlayer});objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw());
     for(const p of particles){const q=project(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size);}ctx.globalAlpha=1;
-    const pole=project(-3.8,elevation(-3.8,3.8),3.8),poleTop=project(-3.8,elevation(-3.8,3.8)+.7,3.8);
+    ctx.globalAlpha=.7;const pole=project(-3.8,elevation(-3.8,3.8),3.8),poleTop=project(-3.8,elevation(-3.8,3.8)+.7,3.8);
     line([pole,poleTop],'#71815f',1);path([poleTop,[poleTop[0]+scale*.35,poleTop[1]+3],[poleTop[0],poleTop[1]+scale*.19]],'#b3d67b');
-    atmosphere();
+    ctx.globalAlpha=1;atmosphere();
   }
   function message(text,duration=3300){
     clearTimeout(messageTimer);$('scene-message').innerHTML=text;$('scene-message').classList.add('visible');

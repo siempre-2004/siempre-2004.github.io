@@ -60,16 +60,16 @@
     const X=ox+a*s,Y=oy+b*s,d=Math.hypot(X-spotX,Y-spotY),q=Math.exp(-d*d/(s*s*1150));
     return [X+(X-spotX)*q*.13,Y+(Y-spotY)*q*.13,q]
    });
-   c.lineWidth=isPhoto?.58:.65;
+   c.lineWidth=isPhoto?.58:.85;
    for(const ids of tri){
     const [a,b,d]=ids.map(j=>nodes[j]),light=(a[2]+b[2]+d[2])/3;
     c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.closePath();
-    c.globalAlpha=(active?.19:.055)+light*(active?.55:.27);
+    c.globalAlpha=(isPhoto?(active?.19:.055):(active?.38:.26))+light*(active?.55:.32);
     c.strokeStyle='#e3f2c3';c.stroke();
-    c.globalAlpha=light*(active?.14:.055);c.fillStyle='#bbf59a';c.fill()
+    c.globalAlpha=light*(active?.14:.055);c.fillStyle=isPhoto?'#bbf59a':'#d8edbf';c.fill()
    }
    for(const [a,b,q] of nodes){
-    if(q<.32)continue;c.globalAlpha=q*.91;c.fillStyle='#fff3b3';c.beginPath();c.arc(a,b,.45+q*.86,0,Math.PI*2);c.fill()
+    if(isPhoto&&q<.32)continue;c.globalAlpha=Math.min(1,q*.91+(isPhoto?0:.37));c.fillStyle='#fff3b3';c.beginPath();c.arc(a,b,.45+q*.86,0,Math.PI*2);c.fill()
    }
    c.globalAlpha=1
   }

@@ -300,7 +300,7 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 </style><style>
 body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:#e1d3b7}
 #work .project .project-links a{color:var(--muted)!important;font-weight:400;font-size:13px!important}
-#work .project .project-links a:first-child{color:var(--portal)!important;font-size:16px!important;font-weight:650}
+#work .project .project-links a:first-child{color:var(--portal)!important;font-size:14px!important;font-weight:500}
 #work .project .project-links a:hover{color:var(--ink)!important}
 #work .project .project-image .image-action{color:#f6efdf}
 #work .project .project-image:is(:hover,:focus-visible,:active) .image-action{background:#e8ddc7;color:#25241e}
@@ -359,7 +359,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home .level-plate{opacity:.78;transition:opacity .5s ease,transform .32s ease}
 #home .level-plate:is(:hover,:focus-visible,:active){opacity:1}
 #work .project .project-links a:first-child{--foil:linear-gradient(112deg,#61371b,#94611f 36%,#54311c 63%,#935023 85%,#61371b);background-size:185% 100%;transition:background-position .6s,translate .24s}
-[data-theme=dark] #work .project .project-links a:first-child{--foil:linear-gradient(112deg,#ffeabe,#e6ad62 32%,#fff6d9 54%,#eca877 80%,#ffeabe)}
+[data-theme=dark] #work .project .project-links a:first-child{--foil:linear-gradient(112deg,#c2b397,#d1b993 32%,#e1d3b6 54%,#bea686 80%,#c2b397)}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
  @media (forced-colors:none){
  #work .project .project-links a:first-child{background-image:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
@@ -377,17 +377,24 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home.under-portrait .song-chart{opacity:.065;animation:none}
 #home.under-portrait .beichen-layer:not(:focus-within){opacity:0;visibility:hidden}
 #home [data-project="mini"] .project-image{isolation:isolate}
-.orbit-net{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+
 [data-project="mini"] .image-action{z-index:2}
-</style><script defer src="./orbital-mesh.js"></script><style>
+</style><script defer src="./orbital-mesh.js?v=ochre7"></script><style>
 #playground #portrait-talk .study-scan:after{display:none}
-#playground #portrait-talk .bust-wire{animation:none;opacity:.32}
+#playground #portrait-talk .bust-wire{animation:none;opacity:.82}
 #portrait-talk .study-scan,#portrait-atlas .portrait-frame{isolation:isolate}
 .face-trace{position:absolute;pointer-events:none;z-index:2;display:block}
 #home #work .work-bottom:has(#math-link){display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px clamp(20px,3vw,45px)}
 #home #work .work-bottom:has(#math-link) a{white-space:nowrap;font-size:13px!important}
 @media(max-width:500px){#home #work .work-bottom:has(#math-link){gap:0 12px}}
-</style><script defer src="./face-trace.js"></script></head>
+</style><script defer src="./face-trace.js?v=ochre7"></script><style>
+#playground:not(.is-playing) #world-mode{visibility:hidden}
+#playground #portrait-talk .bust-wire{mask-image:linear-gradient(110deg,transparent 18%,#0008 34%,#000 56%,#000a 90%)}
+#playground #portrait-talk .study-scan{opacity:.91}
+#work .project .project-links a:first-child{font:500 14px/1.6 Georgia,"Songti SC",STSong,serif!important}
+#home [data-project="mini"] .project-image:has(.orbit-preview) img{opacity:0}
+#home [data-project="mini"] .orbit-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">跳到精选作品</a>
@@ -500,7 +507,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
       <div class="study-room" id="playground"><figure class="playground" aria-labelledby="scene-caption">
         <div class="scene-top"><span><i class="live-dot" aria-hidden="true"></i><span data-i18n="liveWorld">一个实时运行的小世界</span></span><button type="button" id="conditions" title="☀ → ☂ → ☣">晴天 · 顺风</button><span id="world-mode" data-i18n="surfaceMode">01 / 曲面实验</span></div>
         <canvas id="world" tabindex="0" role="application" aria-label="Interactive geometric world. Press Play, then use arrow keys or W A S D to collect five green crystals. You can also click or tap a destination." aria-describedby="scene-hint"></canvas>
-        <div class="scene-sticker" aria-hidden="true"><span data-i18n="sticker">一个<br><em>可玩的世界</em></span><svg viewBox="0 0 60 40"><path d="M4 4Q25 36 55 25M44 18L56 25L46 34"/></svg></div>
+
         <div class="scene-hud" id="scene-hud" hidden><span class="hud-icon" aria-hidden="true">◆</span><span id="world-level">等级 1</span><span id="score">0 / 5</span><span class="hud-label" data-i18n="fragments">能量碎片</span><button id="restart" type="button" data-i18n="restart">重新开始 ↻</button></div>
         <div class="scene-controls"><button class="play-button" id="play" type="button"><span class="play-icon" aria-hidden="true">▶</span><span data-i18n="play">进入这个世界</span></button><button class="mesh-toggle" id="mesh-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▧</span><span data-i18n="wireframe">线框模式</span></button><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button></div>
         <figcaption id="scene-caption"><span id="scene-hint" data-i18n="sceneHint">移动鼠标，看看地形如何回应你。</span><span class="coordinates" aria-hidden="true" id="coordinates">x 0.00 · y 0.00</span></figcaption>
@@ -541,8 +548,8 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">由好奇心驱动。欢迎亲手探索。</span><a href="#home"><span data-i18n="backTop">回到顶部</span> ↑</a></footer>
   <script src="./content.js?v=nordic17" defer></script>
-  <script src="./world.js?v=aef8efa0fcbe" defer></script>
-  <script src="./ambient.js?v=fit6" defer></script>
+  <script src="./world.js?v=ochre7" defer></script>
+  <script src="./ambient.js?v=ochre7" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./app.js?v=skytiles-motion-1" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>

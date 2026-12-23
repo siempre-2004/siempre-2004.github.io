@@ -355,7 +355,7 @@
     cometFrame=requestAnimationFrame(drawComet);
   }
   // One passing object at a time, timed in visible, unpaused scene seconds.
-  let visitor=null, nextVisit=rand(6,11), burst=null;
+  let visitor=null, nextVisit=rand(4,8), burst=null;
   const mouseSky=matchMedia('(any-pointer:fine)');
   function skySvg(content){
     const el=document.createElementNS(ns,'svg');
@@ -369,11 +369,13 @@
   function visitSky(){
     const gem=Math.random()<.5, dir=Math.random()<.5?-1:1;
     const body=gem
-? '<path fill="#f5edce" d="M-11 -6H11V6H-11Z"/><path stroke="#93665c" fill="none" d="M-11 -6L0 2 11 -6"/><circle r="2" fill="#c95865"/>'
-: '<path fill="#a3c1a4" d="M-12 5Q-4 -12 12 -5Q7 9 -12 5"/><path stroke="#466c56" d="M-12 5L9 -4"/>';
-    const el=skySvg('<g><path fill="none" stroke="'+(gem?'#8bbcb5':'#d4a074')+'" opacity=".5" d="M-11 -1 Q-35 -5 -67 -1 M-15 3 Q-31 1 -46 4"/></g><g>'+body+'</g>');
+? '<path fill="#487869" stroke="#c2e5cf" stroke-width=".7" d="M0 -15L10 -3 7 6 0 15 -9 4 -10 -4Z"/><path fill="#8fc9ae" d="M0 -15L4 -3 0 15 -5 -2Z"/><path fill="#e1f8d2" d="M0 -15L-5 -2 -10 -4Z"/><path fill="#62948e" d="M0 -15L10 -3 4 -3Z"/><path fill="#acdaca" d="M10 -3L7 6 0 15 4 -3Z"/><path stroke="#fff9d9" opacity=".82" fill="none" d="M-10 -4L-5 -2 4 -3 10 -3M0 -15L-5 -2 0 15"/>'
+: '<path fill="#695044" stroke="#c98c5d" stroke-width=".7" d="M-13 -3L-8 -11 2 -13 11 -7 14 2 7 11 -3 12 -11 6Z"/><path fill="#b27950" d="M-13 -3L-8 -11 2 -13 -2 -6Z"/><path fill="#846654" d="M-2 -6L2 -13 11 -7 7 -3Z"/><path fill="#463931" d="M-11 6L-3 12 7 11 14 2 2 5Z"/><path fill="#392f2c" d="M-7 0L-4 -4 0 -3 1 1 -4 3ZM4 -6L8 -7 9 -4 5 -3Z"/><path fill="none" stroke="#ecaa62" d="M-12 3L-6 7 -2 6 2 10M13 2L8 3 5 7"/>';
+    const tail=gem?'<path fill="none" stroke="#a2cfb4" opacity=".48" stroke-width=".8" d="M-7 -1 Q-30 -4 -61 1M-9 2 Q-25 1 -39 5"/>':
+    '<path fill="#d8823940" d="M-5 -9Q-26 -6 -72 3Q-30 1 -6 9Z"/><path fill="#f6ad5e88" d="M-8 -5L-45 2 -7 5Z"/>'+Array.from({length:17},(_,i)=>'<circle fill="#ffc071" opacity="'+rand(.23,.8)+'" cx="'+(-11-i*3.8)+'" cy="'+rand(-7,7)+'" r="'+rand(.4,1.4)+'"/>').join('');
+    const el=skySvg('<g>'+tail+'</g><g>'+body+'</g>');
     const core=el.lastElementChild;
-    core.style.filter=gem?'drop-shadow(0 0 4px #bafbe6) drop-shadow(0 0 9px #58a99e)':'drop-shadow(0 0 3px #df9e65)';
+    core.style.filter=gem?'drop-shadow(0 0 5px #91e2b980)':'drop-shadow(0 0 3px #df9e65)';
     visitor={el,gem,dir,start:time,duration:rand(6,8),y0:rand(.14,.42),drop:rand(.13,.27),x:0,y:0};
   }
   function paintSky(){
@@ -386,8 +388,8 @@
       v.el.style.transform='translate('+v.x+'px,'+v.y+'px)';
       const angle=Math.atan2(height*2*v.drop*t,v.dir*(width+60))*180/Math.PI;
       v.el.firstElementChild.setAttribute('transform','rotate('+angle+')');
-      v.el.lastElementChild.setAttribute('transform','rotate('+(Math.sin(t*6)*18+v.dir*t*15)+') scale('+(v.gem?1.1:1)+')');
-      if(t>=1){v.el.remove();visitor=null;nextVisit=time+rand(22,44);}
+      v.el.lastElementChild.setAttribute('transform','rotate('+(v.dir*t*(v.gem?135:315))+') scale('+(v.gem?1.1:1)+')');
+      if(t>=1){v.el.remove();visitor=null;nextVisit=time+rand(10,18);}
     }
     if(!burst)return;
     const t=time-burst.start;
@@ -406,9 +408,9 @@
     if(length<4)return;
     const along=Math.max(0,Math.min(1,((v.x-a.x)*dx+(v.y-a.y)*dy)/length));
     if(Math.hypot(v.x-a.x-along*dx,v.y-a.y-along*dy)>(v.gem?32:20))return;
-    v.el.remove();visitor=null;nextVisit=time+rand(22,44);
+    v.el.remove();visitor=null;nextVisit=time+rand(10,18);
     const parts=[],colors=v.gem?['#95e8ce','#ecd4a2','#c0b0e5']:['#e8b06e','#f5ddac','#c88969'];
-    const count=v.gem?32:18, el=skySvg('');
+    const count=v.gem?17:21, el=skySvg('');
     el.style.transform='translate('+v.x+'px,'+v.y+'px)';
     const normal=Math.atan2(dy,dx)+Math.PI/2;
     for(let i=0;i<count;i++){
@@ -416,9 +418,9 @@
       const angle=half?normal+i*Math.PI:2*Math.PI*i/count+rand(-.06,.06);
       const speed=half?85:(i%2?rand(68,100):rand(121,157));
       const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',half?'M-8 -6 3 -8 8 0 -6 4Z': 'M-3.8 0 0 -1.2 2 0 0 1.2Z');
+      path.setAttribute('d',half?'M-8 -6 3 -8 8 0 -6 4Z':v.gem?'M-5 0 0 -2 4 0 -1 2Z':'M-2 0 0 -1.5 2 1Z');
       path.setAttribute('fill',half?'#ba886a':colors[i%3]);el.append(path);
-      parts.push({el:path,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-10,angle:angle*180/Math.PI,spin:half?110:12,life:rand(.75,1.35)});
+      parts.push({el:path,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-10,angle:angle*180/Math.PI,spin:half?110:rand(-210,210),life:rand(.75,1.35)});
     }
     burst={el,parts,start:time};
   }
@@ -434,7 +436,7 @@
     if(samples.length>1&&!cometFrame)cometFrame=requestAnimationFrame(drawComet);
   }
   function motion(value) {
-    if (value) {resetDepth();clearComet();visitor?.el.remove();burst?.el.remove();visitor=null;burst=null;nextVisit=time+rand(6,11);}
+    if (value) {resetDepth();clearComet();visitor?.el.remove();burst?.el.remove();visitor=null;burst=null;nextVisit=time+rand(4,8);}
     paused=value;measured=false;canvas.dataset.motion=paused?'paused':'running';
     if(paused&&raf){cancelAnimationFrame(raf);raf=0;}
     paint();run();
