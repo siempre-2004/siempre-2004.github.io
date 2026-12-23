@@ -30,6 +30,27 @@
  facet(a,d,e,i%2?'#ffe065':'#fff49c');facet(a,e,ring(i-.5,47),'#ffce50');
  for(let j=1;j<6;j++){g.beginPath();g.arc((a[0]+b[0])*.5+(d[0]-(a[0]+b[0])*.5)*j/6,(a[1]+b[1])*.5+(d[1]-(a[1]+b[1])*.5)*j/6,1.4,0,7);g.fillStyle='#ffb44d';g.fill()}
  }
+ // Cache a tilted dust lane and two spiral arms behind the playable cover.
+ let galaxy;
+ function starfield(){
+  const layer=document.createElement('canvas');layer.width=1440;layer.height=1080;
+  const brush=layer.getContext('2d');brush.translate(720,540);brush.rotate(-.44);
+  let seed=243;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  const colors=['#b5cef6','#fff5d7','#81a4c5','#ead7fb'];
+  for(let i=0;i<4900;i++){
+   const r=rand()*780,angle=r*.0049+(i%2)*Math.PI+(rand()+rand()-1)*.84;
+   const x=i<900?(rand()-.5)*1680:r*Math.cos(angle);
+   const y=i<900?(rand()-.5)*1540:r*.47*Math.sin(angle)+(rand()+rand()-1)*85;
+   if(i%38===0){
+    const mist=brush.createRadialGradient(x,y,0,x,y,140);
+    mist.addColorStop(0,i%4?'#6071ba15':'#90558810');mist.addColorStop(1,'transparent');
+    brush.fillStyle=mist;brush.fillRect(x-140,y-140,280,280)
+   }
+   brush.fillStyle=colors[i%4];brush.globalAlpha=.19+.68*rand();const size=.65+2.2*rand()**6;
+   brush.fillRect(x,y,size,size);brush.globalAlpha=1
+  }
+  return layer
+ }
  let orbit=0;
  function draw(){
   if(!canvas.width||!canvas.height)return;
@@ -39,7 +60,13 @@
    function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
    function glow(x,y,r,col){
  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(x,y,r,g)}
-  for(let i=1;i<72;i++)dot(i*193%1080,i*i*41%720-60,.45+i%3*.5,'#a0a8ca55');
+  galaxy??=starfield();
+  c.save();c.translate(540,300);c.rotate(.12*Math.sin(t*.09));c.drawImage(galaxy,-720,-540);c.restore();
+  for(let i=1;i<56;i++){
+   const x=i*211%1080,y=i*i*43%720-60;
+   c.globalAlpha=.5+.39*Math.sin(t*1.44+i);
+   dot(x,y,1.8,'#efe4cf');if(i%6===0){c.fillRect(x-5,y-.5,10,1);c.fillRect(x-.5,y-5,1,10)}
+  }c.globalAlpha=1;
   c.save();c.translate(540,300);c.scale(1.27,1.27);c.translate(-540,-300);
    glow(540,300,149,'#ed8d3044');
  c.save();c.translate(540,300);c.rotate(spin);c.drawImage(core,-54,-54,108,108);

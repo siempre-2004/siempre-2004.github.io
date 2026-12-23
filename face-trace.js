@@ -93,5 +93,5 @@
   document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);size()
  }
  attach('#portrait-talk .study-scan',stone,false);
- attach('#portrait-atlas .portrait-frame',photo,true)
+
 })();

@@ -195,9 +195,9 @@
   }
   function drawShower(){
     if(!orbs.length)return;
-    const cycle=Math.floor(time/9), phase=time%9;
+    const cycle=Math.floor(time/16), phase=time%16;
     for(let i=0;i<5;i++){
-      const t=(phase-i*.26)/1.65;
+      const t=(phase-i*.48)/3.45;
       if(t<=0||t>=1)continue;
       const start=(.09+((cycle*.173+i*.117)%.53))*width;
       const x=start+t*width*.36,y=height*(.02+i*.055+t*.31);
@@ -266,7 +266,7 @@
       else foxClock += dt;
     }
     for (const p of motes) {
-      p.x += Math.sin(time*.18+p.phase)*dt*3; p.y -= p.speed*dt;
+      p.x += Math.sin(time*.18+p.phase)*dt*3; p.y -= p.speed*dt*.6;
       const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);
       if (d<100 && d>1) { const push=(1-d/100)*dt*14; p.x+=dx/d*push; p.y+=dy/d*push; }
       if (p.y < -8) {p.y=height+8;p.x=rand(0,width);}
@@ -376,7 +376,7 @@
     const el=skySvg('<g>'+tail+'</g><g>'+body+'</g>');
     const core=el.lastElementChild;
     core.style.filter=gem?'drop-shadow(0 0 5px #91e2b980)':'drop-shadow(0 0 3px #df9e65)';
-    visitor={el,gem,dir,start:time,duration:rand(6,8),y0:rand(.14,.42),drop:rand(.13,.27),x:0,y:0};
+    visitor={el,gem,dir,start:time,duration:rand(10,13),y0:rand(.14,.42),drop:rand(.13,.27),x:0,y:0};
   }
   function paintSky(){
     if(!mouseSky.matches)return;

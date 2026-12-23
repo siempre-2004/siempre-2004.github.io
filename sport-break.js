@@ -36,7 +36,58 @@
   }
   function tell(zh,en){ feedback=copy(zh,en); labels(); }
   const panel=section.querySelector('#sport-panel'), invite=section.querySelector('#sport-yes');
+  const choices=section.querySelector('.kick-choices'),buttons=[...section.querySelectorAll('[data-kick]')];
+  const kicks=[
+    ['前踢','Front',.52,.44,67,4.05],
+    ['侧踢','Side',.66,.46,70,4.45],
+    ['腾空踢','Jump',.78,.51,76,5.85],
+    ['后翻踢','Flip',1.02,.49,66,6.2]
+  ];
+  let chosen=0,current=0;
+  function startKick(n){current=n;swing=kicks[n][2]}
+  function choose(n){
+    chosen=n;
+    if(!playing)action();
+    action();labels();canvas.focus({preventScroll:true})
+  }
+  buttons.forEach((el,n)=>el.onclick=()=>choose(n));
+  function technique(x,floor){
+    const [, ,duration,impact,range]=kicks[current],p=clamp(1-swing/duration,0,1);
+    const flip=current===3,jump=current>=2,side=current===1;
+    const flight=clamp((p-.14)/.72,0,1),air=4*flight*(1-flight);
+    const turn=flip?ease(flight):0;
+    const crouch=jump?6*(Math.sin(Math.PI*clamp(p/.16,0,1))+Math.sin(Math.PI*clamp((p-.84)/.16,0,1))):0;
+    const push=ease((p-.12)/.29)*(1-ease((p-.54)/.36));
+    const reach=(flip?4:side?11:current===2?15:2)*push;
+    const hy=-22+crouch-(jump?air*(flip?41:23):0);
+    const angle=-2*Math.PI*turn-(flip?0:push*(side?.91:.43));
+    const local=(a,b)=>[reach+a*Math.cos(angle)-b*Math.sin(angle),hy+a*Math.sin(angle)+b*Math.cos(angle)];
+    const shoulder=local(2,-17),hip=[reach,hy],head=local(3,-27);
+    const toeY=[-36,-43,-57,-55][current];
+    const extension=clamp(252+(-toeY)*Math.sin(bagAngle)-x-10,20,range-10);
+    const amount=ease((p-impact+.17)/.17)*(1-ease((p-impact-.045)/.16));
+    const blend=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
+    const tuck=jump?air:push;
+    const back=blend([-11,0],local(-5,12),jump?air:0);
+    const knee=blend([-1,-11],local(9,5),jump?air:0);
+    const foot=blend(landingLeg(),[extension,toeY],amount);
+    function landingLeg(){return blend([12,0],local(7,9),tuck)}
+    const frontKnee=blend(blend([10,-11],local(14,-6),tuck),[(reach+extension)*.5,(hy+toeY)*.5-2],amount);
+    ctx.save();ctx.translate(x,floor);ctx.globalAlpha=.25;oval(0,1,18-6*air,2,lines,true);ctx.globalAlpha=1;
+    stroke([hip,knee,back,[back[0]+4,back[1]]],accent,3);
+    stroke([shoulder,local(-8,-10),local(-4-10*push,-18+push*12)],accent,2.8);
+    stroke([hip,shoulder],accent,6.6);oval(...head,6,6,ink,true);
+    stroke([shoulder,local(11,-11),local(15,-19)],ink,3);
+    stroke([hip,frontKnee,foot,[foot[0]+4,foot[1]-1]],ink,3);
+    if(flip&&flight>0&&flight<1){
+      ctx.globalAlpha=.43*Math.sin(Math.PI*flight);
+      ctx.beginPath();ctx.arc(reach,hy,34,angle-1.5,angle-.25);ctx.strokeStyle=accent;ctx.lineWidth=1;ctx.stroke()
+    }
+    ctx.restore()
+  }
   function labels(){
+    choices.hidden=mode!==1;
+    buttons.forEach((el,n)=>{el.textContent=(n+1)+' '+copy(...kicks[n]);el.setAttribute('aria-pressed',String(chosen===n))});
     section.querySelector('#sport-question').textContent=copy('想和我一起运动吗？','Want to play a sport with me?');
     invite.textContent=panel.hidden?copy('是','Yes'):copy('收起','Close');
     invite.setAttribute('aria-expanded',String(!panel.hidden));
@@ -44,7 +95,7 @@
     pickers.forEach((b,i)=>{b.textContent=copy(['羽毛球','跆拳道','滑冰'][i],['Badminton','Taekwondo','Skating'][i]);b.setAttribute('aria-pressed',String(i===mode));});
     section.querySelector('.sport-help').textContent=[
       copy('按住 ← → 或拖动跑位，靠近来球自动挥拍。','Hold ← → or drag to move. Get close to swing.'),
-      copy('← → 进退，空格或轻点出腿。趁沙包回摆时补一脚。','Move with ← →. Tap or press Space to kick again as the bag swings back.'),
+      copy('← → 进退，按 1–4 或点招式出腿。空格重复上一招。','Move with ← →. Press 1–4 or tap a kick. Space repeats it.'),
       copy('按住 ← → 或拖动滑行，穿过旗门。','Hold ← → or drag to glide between the flags.')
     ][mode];
     hit.textContent=playing?[copy('接球中','Rally'),copy('踢沙包','Kick'),copy('滑行中','Skating')][mode]:copy('开始','Start');
@@ -68,7 +119,7 @@
     if(transition)return;
     if(!playing){playing=true;phase=0;botSwing=.38;labels();wake();return;}
     if(mode===1&&!downTime){
-      if(swing<=0)swing=.52;else if(swing<.2)queued=true;
+      if(swing<=0)startKick(chosen);else queued=true;
     }
   }
   function update(dt){
@@ -80,12 +131,13 @@
         downTime=Math.max(0,downTime-dt);
         if(!downTime)bagAngle=bagSpeed=0;
       }else{
-        if(old>.29&&swing<=.29){
-          const gap=252+32*Math.sin(bagAngle)-playerX;
-          if(gap<=61){bagSpeed=Math.max(0,bagSpeed)+3.9;flash=.14;tell('再踢！','Again!')}
+        const [, ,duration,impact,range,power]=kicks[current],mark=duration*(1-impact);
+        if(old>mark&&swing<=mark){
+          const gap=252+[36,43,57,55][current]*Math.sin(bagAngle)-playerX;
+          if(gap<=range){bagSpeed=Math.max(0,bagSpeed)+power;flash=.14;tell('再踢！','Again!')}
           else tell('靠近一点','Move closer');
         }
-        if(!swing&&queued){swing=.52;queued=false}
+        if(!swing&&queued){startKick(chosen);queued=false}
         bagSpeed+=(-6.5*bagAngle-1.55*bagSpeed)*dt;
         bagAngle=Math.max(0,bagAngle+bagSpeed*dt);
         if(bagAngle===0)bagSpeed=0;
@@ -144,12 +196,6 @@
     ctx.save();ctx.translate(x,floor);ctx.scale(dir,1);
     ctx.globalAlpha=.28;oval(0,1,18+pace*5,2.1,lines,true);ctx.globalAlpha=1;
     for(const side of [-1,1]){
-      if(mode===1&&side===1&&kick>0&&kick<1){
-        const reach=clamp(252+32*Math.sin(bagAngle)-playerX-11,19,50);
-        const knee=pose([[0,8,-12],[.26,12,-36],[.44,reach*.52,-33],[.66,12,-35],[1,8,-12]],kick);
-        const toe=pose([[0,14,0],[.25,4,-20],[.44,reach,-36],[.54,reach-2,-35],[.72,6,-20],[1,14,0]],kick);
-        stroke([hip,knee,toe,[toe[0]+4,toe[1]-2]],ink,3);continue
-      }
       const a=step+(side<0?Math.PI:0);
       const foot=ice?[side*(10+7*(1-side*sway)),side*sway*2-2]:
         [side*(11-pace*7)+14*Math.cos(a)*pace, -9*Math.max(0,Math.sin(a))*pace];
@@ -200,7 +246,7 @@
       ctx.save();ctx.translate(x,y);ctx.rotate(returning?-2.15:1.02);
       stroke([[0,0],[-5,-10],[5,-10],[0,0]],ink,1.5);stroke([[0,-1],[0,-9]],ink,1);oval(0,1,2.5,2.5,accent,true);ctx.restore();
     }else if(mode===1){
-      stroke([[75,152],[386,152]],lines,1);person(playerX,152,1);
+      stroke([[75,152],[386,152]],lines,1);if(swing>0)technique(playerX,152);else person(playerX,152,1);
       ctx.save();ctx.translate(252,149);ctx.rotate(bagAngle);
       oval(0,-4,16,5,lines,true);stroke([[0,-5],[0,-22]],ink,4);
       ctx.fillStyle=accent;ctx.beginPath();ctx.roundRect(-12,-71,24,53,9);ctx.fill();
@@ -255,6 +301,7 @@
   };
   canvas.onpointercancel=stopMove;
   canvas.onkeydown=e=>{
+    if(mode===1&&/^[1-4]$/.test(e.key)){e.preventDefault();if(!e.repeat)choose(Number(e.key)-1);return}
     const key=({a:'ArrowLeft',d:'ArrowRight'})[e.key.toLowerCase()]||e.key;
     if(![' ','Enter','ArrowLeft','ArrowRight'].includes(key))return;
     e.preventDefault();if(e.repeat)return;
