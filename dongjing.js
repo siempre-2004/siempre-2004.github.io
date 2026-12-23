@@ -1,96 +1,83 @@
 'use strict';
+// Wang Ximeng, A Thousand Li of Rivers and Mountains, Palace Museum, Beijing.
+// Public-domain reproduction, resampled for the web:
+// https://upload.wikimedia.org/wikipedia/commons/3/37/Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._%28Complete%2C_51%2C3x1191%2C5_cm%29._1113._Palace_museum%2C_Beijing.jpg
 (() => {
-  const canvas = document.querySelector('.dj-current');
-  const context = canvas?.getContext('2d');
-  if (!context) return;
+  const link = document.querySelector('.dj-scroll');
+  const frame = link?.querySelector('.dj-scroll-window');
+  const image = frame?.querySelector('img');
+  if (!image) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, last = 0, time = 0, visible = false;
   let paused = document.querySelector('#ambient')?.dataset.motion === 'paused';
-  let width = 1, height = 1, pointer = null;
-  const dragon = new Image();
-  dragon.onload = draw;
-  dragon.src = './assets/gallery/jade-river-dragon.webp';
-
-  // Positions in the scroll artwork. Lights pick out the ridge, river and antlers.
-  const lights = [[192,363],[389,360],[473,315],[630,421],[864,325],
-    [929,283],[1011,357],[1270,436],[1411,308],[1477,252],
-    [1574,364],[1745,314],[1832,239],[1979,331]];
-  let gleam = 0;
-  function draw() {
-    context.clearRect(0, 0, width, height);
-    if (!dragon.naturalWidth || !width || !height) return;
-    // The painted part of the transparent scroll occupies rows 221–481.
-    // Move the artwork as one layer so the brush lines remain continuous.
-    const scale = Math.min(width * .985 / 2172, height * .77 / 261);
-    const x = (width - 2172*scale)/2 + Math.sin(time*.48)*width*.004;
-    const y = height*.445 - 351*scale + Math.sin(time*.78)*height*.022;
-    context.save();
-    context.translate(x,y);
-    context.scale(scale,scale);
-    context.drawImage(dragon,0,0);
-    const u = pointer ? (pointer.x-x)/scale : -800;
-    gleam += ((pointer?1:0)-gleam)*.16;
-    if (gleam>.01 && pointer) {
-      const sun = context.createRadialGradient(u,352,1,u,352,270);
-      sun.addColorStop(0,'rgba(255,234,169,'+(.26*gleam)+')');
-      sun.addColorStop(1,'rgba(255,234,169,0)');
-      context.globalCompositeOperation='source-atop';
-      context.fillStyle=sun;
-      context.fillRect(u-270,200,540,300);
-      context.globalCompositeOperation='source-over';
-    }
-    context.fillStyle='#fff1be';
-    lights.forEach(([px,py],i)=>{
-      const phase=time*.95-i*.78;
-      const strength=Math.pow(Math.max(0,Math.cos(phase)),5);
-      const flare=Math.max(strength,Math.max(0,1-Math.abs(px-u)/180));
-      if(flare<.04)return;
-      const size=Math.max(7,3.1/scale)*flare;
-      const cy=py-3+Math.sin(time*1.15+i)*4;
-      context.globalAlpha=.85*flare;
-      context.beginPath();
-      context.moveTo(px,cy-size);
-      context.quadraticCurveTo(px,cy,px+size,cy);
-      context.quadraticCurveTo(px,cy,px,cy+size);
-      context.quadraticCurveTo(px,cy,px-size,cy);
-      context.quadraticCurveTo(px,cy,px,cy-size);
-      context.fill();
-    });
-    context.restore();
+  let visible = false, request = 0, last = 0, resume = 0;
+  let center = .40, direction = -1, span = 1, half = 0;
+  let drag = null, moved = false;
+  const paint = value => {
+    center = Math.max(half, Math.min(1 - half, value));
+    image.style.transform = 'translate3d(' + (-100 * center) + '%,0,0)';
+  };
+  function resize() {
+    span = Math.max(1, image.getBoundingClientRect().width);
+    half = Math.min(.5, frame.clientWidth / (2 * span));
+    paint(center);
   }
-  function tick(now) {
-    frame = requestAnimationFrame(tick);
-    if (now - last < 32) return;
-    time += Math.min(now - last, 64) / 1000;
+  function advance(now) {
+    const dt = Math.min(64, now - last) / 1000;
     last = now;
-    draw();
+    if (now > resume) {
+      // Keep the automatic passage within the landscape. Dragging also reveals the inscriptions.
+      if (center <= half + .048) direction = 1;
+      else if (center >= 1 - half - .018) direction = -1;
+      paint(center + direction * dt * .00165);
+    }
+    request = requestAnimationFrame(advance);
   }
   function sync() {
-    cancelAnimationFrame(frame);
-    pointer = null;
-    draw();
-    if (visible && !paused && !reduced.matches && !document.hidden) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+    cancelAnimationFrame(request);
+    if (paused || reduced.matches || !visible || document.hidden || drag) return;
+    last = performance.now();
+    request = requestAnimationFrame(advance);
   }
-  new ResizeObserver(() => {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    draw();
-  }).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
-  canvas.addEventListener('pointermove', event => {
-    if (!visible || paused || reduced.matches || event.pointerType === 'touch') return;
-    const bounds = canvas.getBoundingClientRect();
-    pointer = {x: event.clientX - bounds.left, y: event.clientY - bounds.top};
-  });
-  canvas.addEventListener('pointerleave', () => { pointer = null; });
+  new ResizeObserver(resize).observe(frame);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(frame);
+  image.addEventListener('load', resize);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  window.addEventListener('portfolio-motion', event => { paused = event.detail.paused; sync(); });
+  window.addEventListener('portfolio-motion', e => { paused = e.detail.paused; sync(); });
+  link.addEventListener('dragstart', e => e.preventDefault());
+  link.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    moved = false;
+    if (!frame.contains(e.target)) return;
+    drag = {id:e.pointerId, x:e.clientX, start:center};
+    frame.setPointerCapture(e.pointerId);
+    sync();
+  });
+  frame.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const delta = e.clientX - drag.x;
+    if (!moved && Math.abs(delta) < 6) return;
+    moved = true;
+    frame.classList.add('is-dragging');
+    paint(drag.start - delta / span);
+  });
+  function release(e) {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    frame.classList.remove('is-dragging');
+    if (moved) resume = performance.now() + 5000;
+    sync();
+  }
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) frame.addEventListener(name,release);
+  link.addEventListener('click', e => {
+    if (moved && e.detail > 0) e.preventDefault();
+    moved = false;
+  });
+  link.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    paint(center + (e.key === 'ArrowRight' ? 1 : -1) * half * .6);
+    resume = performance.now() + 5000;
+  });
+  resize();
 })();

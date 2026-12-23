@@ -122,20 +122,30 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
   #work .kingdoms-cover-card::before {transition:none}
 }
 </style>
-<style id="dj-dragon-portal-style">
-.dj-dragon-portal{display:block;position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.dj-dragon-portal .dj-current{transition:filter .45s ease}
-.dj-dragon-portal:is(:hover,:focus-visible) .dj-current{filter:brightness(1.09) drop-shadow(0 1px 8px #72aa943d)}
-.dj-dragon-portal:focus-visible{outline:1px solid #719583;outline-offset:5px;border-radius:5px}
-.dj-dragon-cue{position:absolute;right:4%;bottom:5%;pointer-events:none;white-space:nowrap;color:#554533;border-bottom:1px solid currentColor;font:11px/1.7 var(--mono);letter-spacing:.07em;opacity:0;transform:translateY(4px);transition:opacity .26s,transform .26s}
-[data-theme=dark] .dj-dragon-cue{color:#c3d4bb}
-.dj-dragon-portal:is(:hover,:focus-visible) .dj-dragon-cue{opacity:1;transform:none}
-@media(hover:none){.dj-dragon-cue{opacity:.72;transform:none;font-size:10px}}
-@media(prefers-reduced-motion:reduce){.dj-dragon-portal .dj-current,.dj-dragon-cue{transition:none}}
+<style id="dj-scroll-style">
+.dj-scroll{display:block;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.dj-scroll:focus-visible{outline:1px solid #719583;outline-offset:5px}
+.dj-scroll-window{
+  display:block;position:relative;overflow:hidden;height:clamp(154px,17.5vw,245px);
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)
+}
+.dj-scroll-window img{
+  position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;
+  transform:translateX(-40%);pointer-events:none;
+  mask-image:linear-gradient(transparent,rgba(0,0,0,.78) 7%,#000 15%,#000 82%,rgba(0,0,0,.76) 93%,transparent)
+}
+.dj-scroll-window.is-dragging{cursor:grabbing}
+.dj-scroll-cue{
+  display:block;width:fit-content;margin:6px 3% 0 auto;
+  color:var(--muted);font:12px/1.7 var(--mono);letter-spacing:.07em
+}
+.dj-scroll:is(:hover,:focus-visible) .dj-scroll-cue{color:var(--ink)}
+@media(max-width:600px){.dj-scroll-window{height:clamp(115px,35vw,154px)}}
 </style>
 
 <style id="song-chart-dusk">
-/* Keep the almanac in the background without changing the canvas stars or dragon. */
+/* Keep the almanac in the background without changing the canvas stars or landscape. */
 #home .song-chart{opacity:.24}
 #home .song-chart .sky-lines{opacity:.68}
 #home .song-chart .dipper{opacity:.72}
@@ -267,8 +277,6 @@ html[data-theme=dark] body,body[data-theme=dark]{--portal:#f5d99f;--wash:#f6c975
 #beichen-entry .beichen-light>circle:first-child{transform-origin:315px 145px;animation:northInvite 4s ease-in-out infinite}
 @keyframes northInvite{50%{transform:scale(1.35);filter:drop-shadow(0 0 3px #edbb60);opacity:.5}}
 #beichen-entry .invite{fill:currentColor;font:9px var(--sans);opacity:.82}
-#song-dragon .dj-dragon-cue{opacity:.78;transform:none;font-size:12px}
-#song-dragon a:is(:hover,:focus-visible) .dj-dragon-cue{opacity:1;text-shadow:0 0 12px #76c4ac85}
 body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 @media(max-width:650px){#contact .contact-main{flex-wrap:wrap;gap:20px}#contact .contact-orb{flex-direction:row-reverse;gap:16px;padding:10px 16px}#contact .contact-orb span{font-size:26px}#work .work-bottom a{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){#beichen-entry .beichen-light>circle:first-child{animation:none}}
@@ -290,7 +298,6 @@ body a:focus-visible{outline:2px solid var(--portal);outline-offset:5px}
 #home #beichen-entry .beichen-light{animation:starGlow 4.8s ease-in-out infinite}
 @keyframes starGlow{0%,100%{opacity:.34;filter:none}48%{opacity:1;filter:drop-shadow(0 0 3px #ffce68)}}
 #home #beichen-entry:is(:hover,:focus-visible) .beichen-light{animation:none;opacity:1;filter:drop-shadow(0 0 5px #ffc853)}
-#song-dragon .dj-dragon-cue{opacity:.82;border:0}
 @media(max-width:650px){#work .work-bottom{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){#work #algo-link:before,#home #beichen-entry .beichen-light{animation:none!important}#work .project .project-image,#work .project .project-image .image-action{transition:none;translate:none;transform:none}}
 </style><style>
@@ -548,7 +555,14 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
         <div><p class="dj-english-name">THE DREAM OF DONGJING</p><h2 id="current-project-title" data-i18n="currentTitle">东京梦华录</h2><p class="dj-hook" data-i18n="djHook">最好的时代，最坏的时代。</p></div>
         <div class="dj-introduction"><p  data-i18n="djIntro">我正在做一款以北宋汴京为背景的半沙盒 RPG。故事从 1119 年开始，玩家扮演城里的普通人，可以沿街闲逛，也可以跟着故事走。目前正在把城里的街巷和人物互动串成一段可以试玩的流程。</p><p class="dj-tools" data-i18n="currentType">UE5.8 · C++ / Blueprint · Blender</p></div>
       </div>
-      <div class="dj-river" id="song-dragon"><a class="dj-dragon-portal" href="./dongjing-devlog/" aria-label="打开《东京梦华录》开发手记"><canvas class="dj-current" aria-hidden="true"></canvas><span class="dj-dragon-cue" aria-hidden="true">循龙入城 ↗</span></a></div>
+      <div class="dj-river" id="song-dragon">
+        <a class="dj-scroll" id="song-scroll" href="./dongjing-devlog/" aria-label="打开《东京梦华录》开发手记">
+          <span class="dj-scroll-window">
+            <img src="./assets/gallery/qianli-jiangshan.webp" width="11520" height="461" alt="北宋王希孟《千里江山图》" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="dj-scroll-cue">开发手记 ↗</span>
+        </a>
+      </div>
       <section id="dj-progress" class="dj-journal">
         <header><h3 data-i18n="djJournal">开发进度</h3><time datetime="2026-12-09">2026.12.09</time></header>
         <article><span class="dj-stat">V009</span><div><h4 data-i18n="djNpc">书生、店主和脚夫的起步与停步</h4><p data-i18n="djNpcBody">三名角色各有一段新的起停动作。我在独立测试关卡里按原速查看过渡，再让每人走完 21 米平地，检查脚步滑移。这批动作仍在测试。</p></div></article>
@@ -570,7 +584,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   <script src="./app.js?v=meadow1" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
   <script defer src="./fox-guide.js?v=1"></script>
-  <script src="./dongjing.js?v=jade-river-1" defer></script>
+  <script src="./dongjing.js?v=panorama1" defer></script>
 <script>
 for(const band of document.querySelectorAll('.music-band')){
   band.addEventListener('toggle',()=>{
@@ -604,15 +618,16 @@ for(const band of document.querySelectorAll('.music-band')){
 </script>
 <script>
 (()=> {
-  const portal=document.querySelector('.dj-dragon-portal');
-  function setDragonLanguage(){
+  const portal=document.querySelector('.dj-scroll');
+  function setScrollLanguage(){
     const en=document.documentElement.lang==='en';
     portal.href=en?'./dongjing-devlog/en.html':'./dongjing-devlog/';
     portal.setAttribute('aria-label',en?'Open The Dream of Dongjing development journal':'打开《东京梦华录》开发手记');
-    portal.querySelector('.dj-dragon-cue').textContent=en?'Read the devlog ↗':'循龙入城 · 开发手记 ↗';
+    portal.querySelector('.dj-scroll-cue').textContent=en?'Read the devlog ↗':'开发手记 ↗';
+    portal.querySelector('img').alt=en?'Wang Ximeng, A Thousand Li of Rivers and Mountains':'北宋王希孟《千里江山图》';
   }
-  setDragonLanguage();
-  window.addEventListener('portfolio-language',setDragonLanguage);
+  setScrollLanguage();
+  window.addEventListener('portfolio-language',setScrollLanguage);
 })();
 </script>
 <script>
