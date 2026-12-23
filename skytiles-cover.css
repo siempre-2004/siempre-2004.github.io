@@ -1,18 +1,36 @@
-/* Pixel-art cover; a single cached lossless raster, compositor-only movement. */
-.sky-cover-new{position:relative;isolation:isolate;display:block;width:100%;height:100%;overflow:hidden;background:#18262b;color:#f4ead3;aspect-ratio:16/9}
-.sky-cover-title{position:absolute;top:5%;left:5%;display:grid;gap:.25em;z-index:2}
-.sky-cover-title strong{font:400 clamp(1.6rem,4vw,2.65rem)/1.05 Georgia,serif;letter-spacing:-.03em}
-.sky-cover-title small,.sky-cover-note{font:.63rem/1.1 monospace;letter-spacing:.12em;color:#c9d0bc}
-.sky-cover-map{position:absolute;inset:28% 5% 8%;overflow:hidden;border-radius:2px;background:#554138}
-.sky-cover-world,.sky-cover-lens{position:absolute;inset:-16%;background-image:url('./assets/skytiles/tile-world.png');background-size:cover;background-position:center;image-rendering:pixelated;will-change:transform}
-.sky-cover-world{opacity:.36}
-.sky-cover-lens{inset:0;background:none;will-change:auto}
-.sky-cover-lens::before{content:'';position:absolute;inset:-16%;background:url('./assets/skytiles/tile-world.png') center/cover;image-rendering:pixelated}
-.sky-cover-lens{clip-path:inset(9% 21% 11% 21%);outline:0}
-.sky-cover-map::after{content:'';position:absolute;inset:9% 21% 11%;border:1.5px solid #ffdf9c;box-shadow:0 0 0 1px #463c31;pointer-events:none}
-.sky-cover-reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff5d5;font:1.1rem monospace;z-index:2}
-.sky-cover-note{position:absolute;right:5%;bottom:4%;font-size:.55rem}
-.sky-cover-note i{display:inline-block;width:5px;height:5px;background:#9fe2bc;border-radius:50%;vertical-align:2px}
-#project-grid:not(.motion-paused) .sky-cover-new.is-playing .sky-cover-world,#project-grid:not(.motion-paused) .sky-cover-new.is-playing .sky-cover-lens::before{animation:sky-cover-pan 10s ease-in-out infinite alternate}
-@keyframes sky-cover-pan{0%{transform:translate(-5%,3%)}100%{transform:translate(6%,-4%)}}
-@media(prefers-reduced-motion:reduce){.sky-cover-world,.sky-cover-lens::before{animation:none!important;will-change:auto}}
+/* The tile atlas moves behind a stationary camera. */
+.sky-cover-new,.eco-cover {
+  position:absolute; inset:0; width:100%; height:100%;
+  display:block; overflow:hidden; pointer-events:none; image-rendering:pixelated;
+}
+.sky-cover-new {background:#533f39}
+.sky-cover-world {
+  position:absolute; inset:-21%;
+  background:url('./assets/skytiles/tile-world.png') center/cover;
+}
+.sky-cover-new::after {
+  content:""; position:absolute; inset:16% 18%;
+  box-shadow:0 0 0 100vmax rgb(25 16 12 / 32%);
+  background:
+    linear-gradient(currentColor,currentColor) left top,
+    linear-gradient(currentColor,currentColor) right top,
+    linear-gradient(currentColor,currentColor) left bottom,
+    linear-gradient(currentColor,currentColor) right bottom,
+    linear-gradient(currentColor,currentColor) left top,
+    linear-gradient(currentColor,currentColor) right top,
+    linear-gradient(currentColor,currentColor) left bottom,
+    linear-gradient(currentColor,currentColor) right bottom;
+  background-repeat:no-repeat;
+  background-size:14px 2px,14px 2px,14px 2px,14px 2px,2px 14px,2px 14px,2px 14px,2px 14px;
+  color:#ffedb8;
+}
+@media(prefers-reduced-motion:no-preference){
+  .sky-cover-world {animation:sky-cover-pan 13s ease-in-out infinite alternate paused}
+  #project-grid:not(.motion-paused) .is-playing .sky-cover-world {animation-play-state:running}
+}
+@keyframes sky-cover-pan{
+  0%{transform:translate(-10%,7%)}
+  48%{transform:translate(1%,2%)}
+  100%{transform:translate(11%,-8%)}
+}
+.eco-cover {background:#789c45 url('./assets/projects/prairie-chase-original.webp') center/cover}

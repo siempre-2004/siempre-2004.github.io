@@ -41,23 +41,8 @@
     </svg>`;
   }
   function coverSignal(id){
-    if(id==='prairie')return `<svg class="live-cover eco-cover" viewBox="0 0 640 360" aria-hidden="true">
-      <defs><pattern id="eco-cells" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#9fc496" opacity=".16"/><circle cx="1" cy="1" r="1" fill="#93b38b"/></pattern>
-      <g id="eco-grass" stroke="#a1b66c" stroke-width="2" fill="none"><path d="M0 0l-6 -9m7 9 1 -16m1 15 8 -12"/></g>
-      <g id="eco-sheep"><path fill="#282d2a" d="M-13 5h5v10h-5zm17 0h5v10H4z"/><path fill="currentColor" d="M-18 -5h4v-5h6v-3H4v3h7v4h4V5h-4v4H-9V7h-8Z"/><path fill="#393739" d="M12 -6h9v4h4v7h-8v-2h-7z"/><path fill="#f9ddb1" d="M18 -4h2v2h-2z"/></g></defs>
-      <rect width="640" height="360" fill="#182821"/><rect y="104" width="640" height="256" fill="url(#eco-cells)"/>
-      <g fill="none" stroke="#708966" opacity=".46"><path d="M-20 281Q64 180 125 223T263 206T410 187T674 120M-20 294Q64 193 125 236T263 219T410 200T674 133M-20 307Q64 206 125 249T263 232T410 213T674 146"/></g>
-      <text x="29" y="48" class="scene-title">Wolf–Sheep Ecosystem</text><text x="31" y="75" class="scene-sub">AGENT BEHAVIOR  /  SIMULATION</text>
-      <g><use href="#eco-grass" x="210" y="155"/><use href="#eco-grass" x="530" y="202"/><use href="#eco-grass" x="392" y="308"/><use href="#eco-grass" x="112" y="289"/></g>
-      <path d="M140 256Q252 261 327 218T496 210" fill="none" stroke="#e5b988" stroke-dasharray="3 7" opacity=".6"/>
-      <g transform="translate(125 250)"><g class="wolf-run"><g class="animal-step"><path fill="#ab694a" d="m-35 -7 15 4 8 -8 20 2 9 -7 1 -9 6 8 6 -4 2 11 11 6 -3 4 -18 1 -8 7 -2 12h-5l1 -14 -16 -2 -8 13h-6l6 -17 -12 2Z"/><path fill="#efbf8e" d="m13 -1 17 -2 -9 5 -10 2Z"/></g></g></g>
-      <g transform="translate(255 242)" color="#e5c4a7"><g class="sheep-run"><g class="animal-step"><use href="#eco-sheep"/></g></g></g>
-      <g transform="translate(225 146) scale(-.82 .82)" color="#accb90"><g class="sheep-graze"><use href="#eco-sheep"/></g></g>
-      <g transform="translate(438 288) scale(.83)" color="#99c2c1"><use href="#eco-sheep"/></g></svg>`;
-    if(id==='skytiles')return `<div class="sky-cover-new" aria-hidden="true">
-      <div class="sky-cover-title"><strong>SkyTiles</strong><small>TILE RENDERING / CAMERA</small></div>
-      <div class="sky-cover-map"><div class="sky-cover-world"></div><div class="sky-cover-lens"></div><span class="sky-cover-reticle">+</span></div>
-      <span class="sky-cover-note">CAM 01 <i></i> LIVE</span></div>`;
+    if(id==='prairie')return '<canvas class="eco-cover" width="416" height="234" aria-hidden="true"></canvas>';
+    if(id==='skytiles')return '<div class="sky-cover-new" aria-hidden="true"><div class="sky-cover-world"></div></div>';
     if(id==='limbo')return '<svg class="cover-signal landing" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(370 375) scale(1 .30)"><circle class="landing-echo" r="35"/><circle r="17" opacity=".6"/></g></svg>';
     if(id==='arcade')return '<svg class="cover-signal circuit" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><path id="arcade-cover-trace" d="M195 323h29l20-20h44l28-29v-23" /><use href="#arcade-cover-trace" pathLength="100"/><circle cx="195" cy="323" r="3"/><circle cx="316" cy="251" r="3"/></svg>';
     return '';
@@ -79,6 +64,7 @@
     grid.classList.toggle('motion-paused', motionPaused);
   });
   const skyVisibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('is-playing',e.isIntersecting)),{threshold:.05}) : null;
+  const meadow=window.createMeadow?.(grid,reducedMotion);
   function renderProjects(){
     skyVisibility?.disconnect();
     appearance?.disconnect();
@@ -86,7 +72,8 @@
     $('#project-grid').innerHTML=data.projects.filter(p=>filter==='all'||p.category===filter).map(p=>{
       const group=p.additional&&!additionalStarted?`<div class="project-group-heading"><span class="eyebrow">${lang==='zh'?'更多作品 / ADDITIONAL WORK':'ADDITIONAL WORK'}</span><p>${lang==='zh'?'桌游规则、碰撞实验与几何处理。':'Tabletop rules, collision studies, and geometry.'}</p></div>`:'';
       if(p.additional)additionalStarted=true;
-      return `${group}<article class="project ${p.additional?'supporting':'main-work'} ${p.featured?'featured':''}" data-project="${p.id}"><a class="project-image ${p.art?'mesh-art':''} ${p.cover?'project-cover':''}" href="${escape(p.caseStudy)}" aria-label="${escape(p.caseLabel?.[lang]||tr('viewProject'))}: ${escape(p.title[lang])}" ${p.art?'':'data-label="'+escape(p.title[lang])+'"'}>${['prairie','skytiles'].includes(p.id)?'':p.composition?window.renderProjectCover(p.composition,'./',p.alt[lang]):p.art?meshArt():`<img src="./${escape(p.image)}" alt="${escape(p.alt[lang])}" loading="lazy" width="900" height="600" style="object-position:${escape(p.imagePosition||'50% 50%')}"><span class="image-fade"></span>`}${coverSignal(p.id)}<span class="image-number">${p.n}</span><span class="image-action" aria-hidden="true">↗</span></a><div class="project-copy"><div class="project-meta"><span>${escape(p.type[lang])}</span>${p.featured?'<span>'+ (lang==='zh'?'重点项目':'FEATURED') +'</span>':''}</div><h3><a href="${escape(p.caseStudy)}">${escape(p.title[lang])}</a></h3><p class="project-description">${escape(p.description[lang])}</p><div class="tags">${tags(p)}</div><div class="project-links"><a href="${escape(p.caseStudy)}">${escape(p.caseLabel?.[lang]||tr('caseStudy'))} ↗</a>${p.originalSite?external(p.originalSite,p.originalLabel?.[lang]||tr('projectWebsite'),p.originalHint?.[lang]):''}${p.repo?external(p.repo,tr('code')):''}</div></div></article>`;}).join('');
+      return `${group}<article class="project ${p.additional?'supporting':'main-work'} ${p.featured?'featured':''}" data-project="${p.id}"><a class="project-image ${p.art?'mesh-art':''} ${p.cover?'project-cover':''}" href="${escape(p.caseStudy)}" aria-label="${escape(p.caseLabel?.[lang]||tr('viewProject'))}: ${escape(p.title[lang])}" ${p.art?'':'data-label="'+escape(p.title[lang])+'"'}>${['prairie','skytiles'].includes(p.id)?'':p.composition?window.renderProjectCover(p.composition,'./',p.alt[lang]):p.art?meshArt():`<img src="./${escape(p.image)}" alt="${escape(p.alt[lang])}" loading="lazy" width="900" height="600" style="object-position:${escape(p.imagePosition||'50% 50%')}"><span class="image-fade"></span>`}${coverSignal(p.id)}<span class="image-number">${p.n}</span><span class="image-action" aria-hidden="true">↗</span></a><div class="project-copy"><div class="project-meta"><span>${escape(p.type[lang])}</span>${p.featured?'<span>'+ (lang==='zh'?'重点项目':'FEATURED') +'</span>':''}</div><h3><a href="${escape(p.caseStudy)}">${escape(p.title[lang])}</a></h3><p class="project-description">${escape(p.description[lang])}</p><div class="tags">${tags(p)}</div><div class="project-links"><a href="${escape(p.caseStudy)}">${escape(p.caseLabel?.[lang]||tr('caseStudy'))} ↗</a>${p.repo?external(p.repo,tr('code')):''}${p.originalSite?external(p.originalSite,tr('lastYear'),p.originalHint?.[lang]):''}</div></div></article>`;}).join('');
+    meadow?.attach(grid.querySelector('.eco-cover'));
     grid.querySelectorAll('.project').forEach(card => appearance?.observe(card));
     grid.querySelectorAll('.sky-cover-new').forEach(cover=>skyVisibility?skyVisibility.observe(cover):cover.classList.add('is-playing'));
     $('#project-grid').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('photo-fallback'),{once:true}));
