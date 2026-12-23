@@ -1,7 +1,7 @@
 'use strict';
 (() => {
-const $=id=>document.getElementById(id), query=new URLSearchParams(location.search);
-let lang=query.get('lang')==='en'?'en':'zh', region='world', selected=null, target=null;
+const $=id=>document.getElementById(id);
+let lang=document.documentElement.lang.startsWith('zh')?'zh':'en', region='world', selected=null, target=null;
 const en={
  back:'← Back to portfolio',issue:'PERSONAL JOURNAL · VOL. 01',title:'Places I’ve been',deck:'I’m Zhehan. When I’m not making games, I like to go places. This is a map of where I’ve been, alongside the instruments and sports I’ve picked up along the way.',jump:'Open the atlas ↓',globalLog:'TRAVEL ENTRIES ABROAD',mainlandLog:'MAINLAND REGIONS VISITED',resetGlobe:'Reset',mapTitle:'My travel atlas',china:'China',world:'World',schematic:'Schematic map · no administrative boundaries',list:'Browse places',pin:'Pin a new place',pinHelp:'Click the map for coordinates, or enter them below. These pins stay in this browser. Export them if you want to add them to the public map later.',place:'Place name',lon:'Longitude',lat:'Latitude',add:'Save on this device',export:'Export pins',hobbyTitle:'Off the map',hobbyLead:'Some of these go back to childhood, and some I picked up later. I never felt much need to choose just one.',music:'Keys, drums and hulusi',musicText:'I learned piano, drums and hulusi, a Chinese free-reed instrument. I also write music for games I help make.',sport:'Courts, ice and climbing walls',sportText:'I’ve played badminton, tried taekwondo, ice skating and swimming, and I like climbing.',games:'Making games out of curiosity',gamesText:'I studied game design and programming in Visby, Sweden. I like building places you can step into, then seeing what people notice first.',top:'Back to top ↑'
 };
@@ -189,7 +189,7 @@ function paintLocal(){
  }));
 }
 function setLanguage(){
- document.documentElement.lang=bi('zh-CN','en');
+ document.documentElement.lang=bi('zh-CN','en');document.documentElement.dataset.lang=lang;
  document.title=bi('走过的地方 · 胡哲瀚','Places I’ve been · Zhehan Hu');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=bi(zh[e.dataset.t],en[e.dataset.t]));
  $('language').textContent=bi('English','中文');$('language').lang=bi('en','zh-CN');

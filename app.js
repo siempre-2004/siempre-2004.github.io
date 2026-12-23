@@ -1,8 +1,7 @@
 'use strict';
 (() => {
   const data=window.PORTFOLIO;
-  let lang='zh',filter='all';
-  try{if(localStorage.getItem('zh-portfolio-language')==='en')lang='en';}catch{}
+  let lang=document.documentElement.lang.startsWith('zh')?'zh':'en',filter='all';
   const $=s=>document.querySelector(s);
   const tr=k=>data.translations[lang][k]||k;
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -86,12 +85,13 @@
     $('#language').textContent=lang==='en'?'中文':'EN';$('#language').setAttribute('aria-label',lang==='en'?'切换至中文':'Switch to English');
     $('#world').setAttribute('aria-label',tr('playAria'));
     $('#portrait').alt=lang==='zh'?'胡哲瀚':'Zhehan Hu';
+    $('.header .brand').setAttribute('aria-label', lang==='zh'?'胡哲瀚的作品集首页':'Zhehan Hu — Portfolio home');
     $('header nav').setAttribute('aria-label',lang==='zh'?'主导航':'Main navigation');
     $('.filters').setAttribute('aria-label',lang==='zh'?'按项目方向筛选':'Filter projects');
     renderProjects();
     window.dispatchEvent(new CustomEvent('portfolio-language',{detail:{lang,strings:data.translations[lang]}}));
   }
-  $('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';try{localStorage.setItem('zh-portfolio-language',lang);}catch{}applyLanguage();});
+  $('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';window.portfolioLanguage?.save(lang);applyLanguage();});
   document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>{const on=b===button;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});renderProjects();}));
   $('#portrait').addEventListener('error',()=>{const f=$('#portrait').parentElement;f.classList.add('photo-fallback');f.dataset.label=lang==='zh'?'胡哲瀚':'Zhehan Hu';},{once:true});
   $('#year').textContent=String(new Date().getFullYear());
