@@ -54,9 +54,9 @@
     play();
     if(motion){
       // A kick while airborne uses the existing jump arc, including its landing.
-      if(motion.id===JUMP && (id===FRONT||id===FLY) && motion.p<.7){
+      if(motion.id===JUMP && (id===FRONT||id===FLY) && motion.p<.8){
         motion.id=FLY;
-        motion.hit=Math.max(moves[FLY].hit,motion.p+.115);
+        motion.hit=Math.min(.85,Math.max(moves[FLY].hit,motion.p+.115));
         motion.windup=Math.min(.17,motion.hit-motion.p);
         highlight();
       }else queued=id;
@@ -73,7 +73,7 @@
     const lift=4*flight*(1-flight),turn=flip?-2*Math.PI*ease(flight):0;
     const bend=airborne?5*(Math.sin(Math.PI*clamp(p/.14,0,1))+Math.sin(Math.PI*clamp((p-.86)/.14,0,1))):0;
     const push=airborne?lift:ease((p-.08)/.31)*ease((.94-p)/.37);
-    const extend=id===JUMP?0:ease(1+(p-hit)/windup)*ease(1-(p-hit-.035)/.15);
+    const extend=id===JUMP?0:ease(1+(p-hit)/windup)*ease(1-(p-hit-.035)/Math.min(.15,.965-hit));
     const rise=lift*(flip?45:34);
     const clearance=flip?Math.max(0,playerX-206)*Math.max(0,Math.sin(turn)):0;
     const hip=[(id===SIDE?7:airborne?0:4)*push-clearance,-22+bend-rise];
@@ -86,7 +86,7 @@
     let front=blend([10,-11+bend*.7-rise],local(13,-1),push);
     let contact=false;
     if(extend>0){
-      const y=clamp(-moves[id].height,hip[1]-16,hip[1]+12);
+      const y=clamp(-moves[id].height,hip[1]-(airborne?11:16),hip[1]+12);
       // The near side of the pivoting bag at the height of the foot.
       const edge=252+(-y-3)*Math.tan(bagAngle)-12/Math.cos(bagAngle);
       const reach=hip[0]+Math.sqrt(Math.max(0,26*26-(y-hip[1])**2));
