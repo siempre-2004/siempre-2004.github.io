@@ -86,7 +86,8 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #sport-panel{display:grid}#sport-panel[hidden]{display:none}#sport-break .sport-invite{display:flex;align-items:baseline;gap:1.25rem}#sport-question{font:normal clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif);margin:0}#sport-break #sport-yes{color:var(--ink);border-bottom-color:var(--line)}#sport-panel:not([hidden]){margin-top:1rem}#sport-break{padding-block:1.2rem}#sport-panel{max-width:1020px;grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
 #sport-break h3{font:normal clamp(1.25rem,2vw,1.8rem)/1.5 var(--serif);margin:0 0 1rem}
 #sport-break button{font:inherit;color:var(--muted);background:transparent;border:0;border-bottom:1px solid transparent;padding:.45rem .25rem;cursor:pointer}
-#sport-break button:focus-visible,#sport-break canvas:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#sport-break button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#sport-break canvas:focus-visible{outline:1px solid color-mix(in srgb,var(--muted) 54%,transparent);outline-offset:3px;border-radius:4px}
 #sport-break button[aria-pressed=true],#sport-break .sport-action{color:var(--ink);border-bottom-color:currentColor}
 .sport-picks,.sport-bar,.sport-help{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;font-size:.84rem}
 #sport-break .sport-help{margin:1rem 0 0;color:var(--muted);line-height:1.55;font-size:.8rem;gap:.65rem 1.1rem}
@@ -651,7 +652,7 @@ for(const band of document.querySelectorAll('.music-band')){
     panel.prepend(frame);
   });
 }
-</script><script src="./sport-break.js?v=freeplay2" defer></script><script>
+</script><script src="./sport-break.js?v=freeplay3" defer></script><script>
 (()=>{
  const main=document.getElementById('portrait-talk'),starLink=document.getElementById('beichen-entry');
  function sync(){

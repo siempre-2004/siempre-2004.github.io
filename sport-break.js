@@ -9,7 +9,7 @@
   const message = section.querySelector('output');
   const copy = (zh,en) => document.documentElement.lang.startsWith('zh') ? zh : en;
   let mode=0, score=0, phase=0, playing=false, swing=0, returning=false;
-  let gate=2, last=0, frame=0, visible=true;
+  let gate=2, last=0, frame=0;
   let playerX=72, landing=166, contactX=0, contactY=0, bagAngle=0, bagSpeed=0;
   const held=new Set();
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -176,14 +176,14 @@
     canvas.setAttribute('aria-label',pickers[mode].textContent);
   }
   function select(i){
-    stopMove();playerX=[72,214,240][i];landing=67;
+    stopClock();stopMove();playerX=[72,214,240][i];landing=67;
     motion=queued=null;highlight();
     clock=speed=stride=botSpeed=botStride=botSwing=flash=0;bot=botGoal=398;serveX=362;bagAngle=bagSpeed=0;
     mode=i;score=phase=swing=skateTime=0;returning=playing=paused=false;
     trick=1;gate=2;last=0;message.textContent='';labels();draw();
   }
   function play(){
-    if(playing)return;
+    if(playing){wake();return}
     playing=true;last=0;
     if(mode===0){if(!paused)botSwing=.38;paused=false;labels()}
     wake();
@@ -191,7 +191,7 @@
   function action(){
     if(mode===1){kick(FRONT);return}
     if(mode===0&&playing){
-      stopMove();paused=true;playing=false;labels();return;
+      stopClock();stopMove();paused=true;playing=false;labels();return;
     }
     play();
     if(mode===2&&skateTime<=0){
@@ -365,11 +365,25 @@
       drawSkater(playerX,152,skateTime>0?1-skateTime/trickLength[trick]:0,trick);
     }
   }
-  function tick(now){
-    frame=0;if(!playing||!visible||document.hidden)return;
-    if(last)update(Math.min(.05,(now-last)/1000));last=now;draw();wake();
+  function onScreen(){
+    if(panel.hidden||document.hidden)return false;
+    const rect=canvas.getBoundingClientRect();
+    return rect.top<innerHeight && rect.bottom>0;
   }
-  function wake(){if(playing&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(tick);}
+  function stopClock(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=last=0;
+  }
+  function tick(now){
+    frame=0;
+    if(!playing||!onScreen()){last=0;stopMove();return}
+    if(last)update(clamp((now-last)/1000,0,.05));
+    last=now;draw();
+    frame=requestAnimationFrame(tick);
+  }
+  function wake(){
+    if(playing && !frame && onScreen())frame=requestAnimationFrame(tick);
+  }
   function focusField(){
     canvas.focus({preventScroll:true});
     const rect=canvas.getBoundingClientRect();
@@ -423,7 +437,7 @@
     return ({a:'ArrowLeft',d:'ArrowRight',w:'ArrowUp',s:'s'})[key]||e.key;
   }
   canvas.onkeydown=e=>{
-    if(panel.hidden||!visible||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+    if(!onScreen()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
     const key=inputKey(e);
     const direct=mode===1?({ArrowUp:JUMP,s:FLIP,1:FRONT,2:SIDE,3:FLY,4:FLIP})[key]:undefined;
     const moveKey=key==='ArrowLeft'||key==='ArrowRight';
@@ -435,10 +449,15 @@
   };
   canvas.onkeyup=e=>held.delete(inputKey(e));
   canvas.onblur=stopMove;window.addEventListener('blur',stopMove);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;if(!visible)stopMove();last=0;wake();
-  }).observe(canvas);
-  document.addEventListener('visibilitychange',()=>{stopMove();last=0;wake();});
-  new ResizeObserver(draw).observe(canvas);window.addEventListener('portfolio-language',()=>{message.textContent='';labels()});
+  // A single callback may contain both exit and entry records. Use the current layout.
+  function syncViewport(){
+    if(!onScreen()){stopClock();stopMove()}
+    else wake();
+  }
+  new IntersectionObserver(syncViewport).observe(canvas);
+  document.addEventListener('visibilitychange',syncViewport);
+  window.addEventListener('focus',syncViewport);
+  new ResizeObserver(()=>{draw();syncViewport()}).observe(canvas);
+  window.addEventListener('portfolio-language',()=>{message.textContent='';labels()});
   window.addEventListener('portfolio-theme',()=>{palette();draw()});palette();select(0);
 })();
