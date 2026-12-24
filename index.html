@@ -88,11 +88,20 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #sport-break button{font:inherit;color:var(--muted);background:transparent;border:0;border-bottom:1px solid transparent;padding:.45rem .25rem;cursor:pointer}
 #sport-break button:focus-visible,#sport-break canvas:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #sport-break button[aria-pressed=true],#sport-break .sport-action{color:var(--ink);border-bottom-color:currentColor}
-.sport-picks,.sport-bar{display:flex;align-items:center;gap:1rem;font-size:.84rem}
-.sport-help{font-size:.83rem;color:var(--muted);margin:.65rem 0}
-.sport-field{min-width:0}.sport-field canvas{display:block;width:100%;height:auto;aspect-ratio:480/185;cursor:pointer;touch-action:manipulation}
-.sport-bar output{margin-left:auto;font: .79rem var(--mono);color:var(--muted)}
-@media(max-width:700px){#sport-panel{max-width:34rem;grid-template-columns:1fr;gap:.3rem}.sport-picks,.sport-bar{flex-wrap:wrap}.sport-bar button{min-height:44px}}
+.sport-picks,.sport-bar,.sport-help{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;font-size:.84rem}
+#sport-break .sport-help{margin:1rem 0 0;color:var(--muted);line-height:1.55;font-size:.8rem;gap:.65rem 1.1rem}
+#sport-break .sport-help.kick-help{display:grid;grid-template-columns:max-content max-content;column-gap:1.6rem}
+.sport-help small{grid-column:1/-1;flex-basis:100%;font:inherit;line-height:1.6}
+.sport-help span{display:inline-flex;align-items:center;gap:.4rem}
+.sport-help kbd{font:500 .77rem/1.45 var(--mono);border:1px solid color-mix(in srgb,currentColor 32%,transparent);color:var(--ink);border-radius:4px;min-width:1.55rem;padding:.08rem .4rem;text-align:center}
+.sport-field{min-width:0}.sport-field canvas{display:block;width:100%;height:auto;aspect-ratio:480/185;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#sport-break .sport-bar{justify-content:center;gap:.15rem clamp(.6rem,2vw,1.6rem);font-size:.82rem}
+#sport-break .sport-steer{display:inline-flex}
+#sport-break .sport-steer button{min-width:38px;touch-action:none;user-select:none;font:18px/1 var(--sans)}
+#sport-break .kick-choices:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem clamp(.25rem,1.3vw,.85rem)}
+#sport-break .sport-bar button:is(:hover,:active,.in-motion){color:var(--portal);border-color:currentColor}
+.sport-field output{display:block;min-height:1.6em;text-align:center;font:12px/1.6 var(--mono);color:var(--muted);margin-top:.35rem}
+@media(max-width:700px){#sport-panel{max-width:34rem;grid-template-columns:1fr;gap:.3rem}#sport-break .sport-bar button{min-width:44px;min-height:44px}#sport-break .sport-invite{gap:.8rem;flex-wrap:wrap}#sport-break .sport-help{gap:.5rem .75rem}}
 </style><style>
 /* Keep the marginal ornaments just above the page background. */
 html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;filter:none;mask-image:linear-gradient(175deg,#0008,#000 32%,#0007 61%,#000b)}
@@ -424,13 +433,11 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #playground #play:active{opacity:.72}
 .footer #motion-toggle{font-size:12px;min-height:40px}
 @media(prefers-reduced-motion:reduce){#playground #play .play-icon,#playground #play:after{transition:none}}
-</style><style>#sport-break canvas{touch-action:pan-y;user-select:none;cursor:ew-resize}#sport-break .sport-steer button{min-width:34px;touch-action:none;user-select:none}#sport-break .sport-bar output{font-size:12px}</style><style>
+</style><style>
 #work .project .project-links a:first-child{color:var(--muted)!important;font:700 14px/1.6 Georgia,"Songti SC",STSong,serif!important}
 html:lang(zh) #work .project .project-links a:first-child{font-weight:800!important;-webkit-text-stroke:.28px currentColor}
 #work .project .project-links a:first-child:hover{color:var(--ink)!important}
 #playground:not(.is-playing) #scene-caption{visibility:hidden}
-#sport-break .kick-choices:not([hidden]){display:flex;gap:5px 16px;flex-wrap:wrap;font:13px/1.5 var(--sans)}
-#sport-break .kick-choices button[aria-pressed=true]{color:var(--portal);border-color:currentColor}
 .music-band .score-phrase{overflow:visible}
 @media(prefers-reduced-motion:no-preference){
 body:not(:has(#motion-toggle[aria-pressed=true])) .music-band .score-rule .score-phrase g{animation:phrase-hop 8s ease-in-out var(--delay) infinite;transform-origin:center}
@@ -596,11 +603,27 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     </div>
     </section>
 
-    <section id="sport-break" class="wrap" aria-labelledby="sport-question"><div class="sport-invite"><p id="sport-question">想和我一起运动吗？</p><button type="button" id="sport-yes" aria-controls="sport-panel" aria-expanded="false">是</button></div><div id="sport-panel" hidden>
+    <section id="sport-break" class="wrap" aria-labelledby="sport-question"><div class="sport-invite"><p id="sport-question">我喜欢哪些运动呢？</p><button type="button" id="sport-yes" aria-controls="sport-panel" aria-expanded="false">展开</button></div><div id="sport-panel" hidden>
       <div class="sport-copy"><h3 id="sport-intro">我打羽毛球，也练跆拳道、滑冰。</h3>
       <div class="sport-picks"><button data-sport="badminton" aria-pressed="true">羽毛球</button><button data-sport="taekwondo" aria-pressed="false">跆拳道</button><button data-sport="skating" aria-pressed="false">滑冰</button></div><p class="sport-help" id="sport-help"></p></div>
-      <div class="sport-field"><canvas tabindex="0" width="480" height="185" aria-labelledby="sport-intro" aria-describedby="sport-help"></canvas>
-      <div class="kick-choices" hidden><button type="button" data-kick="1"></button><button type="button" data-kick="2"></button><button type="button" data-kick="3"></button><button type="button" data-kick="4"></button></div><div class="sport-bar"><button class="sport-action">开始</button><span class="sport-steer" hidden><button data-lane="-1" aria-label="向左换道">←</button><button data-lane="1" aria-label="向右换道">→</button></span><output aria-live="polite"></output></div></div></div>
+      <div class="sport-field"><canvas tabindex="0" width="480" height="185" aria-label="羽毛球" aria-describedby="sport-help"></canvas>
+        <div class="sport-bar">
+          <span class="sport-steer">
+            <button type="button" data-lane="-1">←</button>
+            <button type="button" data-jump hidden>↑</button>
+            <button type="button" data-lane="1">→</button>
+          </span>
+          <button type="button" class="sport-action">开始</button>
+          <span class="kick-choices" hidden>
+            <button type="button" data-kick="1"></button>
+            <button type="button" data-kick="2"></button>
+            <button type="button" data-kick="3"></button>
+            <button type="button" data-kick="4"></button>
+          </span>
+        </div>
+        <output aria-live="polite"></output>
+      </div>
+    </div>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
@@ -628,7 +651,7 @@ for(const band of document.querySelectorAll('.music-band')){
     panel.prepend(frame);
   });
 }
-</script><script src="./sport-break.js?v=stardust10" defer></script><script>
+</script><script src="./sport-break.js?v=freeplay1" defer></script><script>
 (()=>{
  const main=document.getElementById('portrait-talk'),starLink=document.getElementById('beichen-entry');
  function sync(){
