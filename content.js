@@ -2,7 +2,7 @@
 window.PORTFOLIO = {
   translations: {
     en: {
-      levelView:'The letters in the corridor',
+      levelView:'Four Paintings',
       "djJournal":"Development journal",
       "djSlot":"Gameplay footage to follow",
       "djNpc":"Starting and stopping in character",
@@ -83,7 +83,7 @@ window.PORTFOLIO = {
       archiveLink:'Earlier portfolio',name:'ZHEHAN HU',skip:'Skip to selected work',orbit:'DESIGN ↔ CODE ↔ PLAY',portfolio:'PORTFOLIO / 2026',sticker:'a place<br>to <em>play</em>',brand:'DESIGNER & DEVELOPER',navWork:'Selected work',navAbout:'About',navContact:"Let's talk",eyebrow:'GAME DESIGN · GRAPHICS · INTERACTION',heroTitle:'Zhehan Hu',heroIntro:'Of all the things I could lose, I most fear losing who I really am.<br>Power may slip away. Art can hold on to a part of us.',explore:'Explore my work',heroNote:'A bit of logic.<br>A lot of imagination.',liveWorld:'A SMALL WORLD, LIVE',surfaceMode:'01 / SURFACE STUDY',playMode:'02 / FRAGMENT HUNT',play:'Play this world',exit:'Back to the surface',wireframe:'Wireframe',sceneHint:'Move your cursor. The landscape responds.',playHint:'WASD / arrows to move · Space to dash · or tap a destination',fragments:'FRAGMENTS',restart:'Restart ↻',heroFoot:'LEVELS / GAMEPLAY / TECHNICAL EXPERIMENTS',workEyebrow:'Game design & development',workTitle:'Selected <em>works.</em>',workIntro:'The game, my work,<br>and what changed along the way.',filterAll:'All projects <sup>08</sup>',filterSystems:'Graphics & systems',filterGames:'Games & interaction',moreExperiments:'More experiments, small ideas, and works in progress.',allCode:'I want writing papers to feel as natural as using English',aboutEyebrow:'02 — THE PERSON BEHIND THE PIXELS',aboutTitle:'About me',aboutOne:'I studied game design and programming in Sweden. During a playtest of Echoes of Silence, we watched players walk past a letter on the floor. We moved it under a lamp so the light would draw their attention to the clue.',aboutTwo:"I use C++ to explore how algorithms and data structures shape gameplay. In a predator–prey simulation, I used state machines to control when animals chase or flee and visualized A* searches to understand their routes. I also built a 2D tile renderer to learn how map data becomes an image on screen.",aboutMusic:'Away from the code, I also compose original game music.',portraitNote:"Hi, I'm Zhehan. ↗",skillBuild:'BUILD WITH',skillExplore:'THINK ABOUT',skillTopics:'Game design · Level design<br>Game AI · Graphics prototypes',linkedin:'Connect on LinkedIn',contactEyebrow:'03 — THE NEXT LEVEL',contactTitle:"Long after the credits roll,<br><em>who</em> do you still think about?",contactNote:"Games, graphics, or something<br>we haven't imagined yet.",footerNote:'Built with curiosity. Best explored by playing.',backTop:'Back to top',details:'Project notes',projectWebsite:'Project website',lastYear:"Last year’s version",caseStudy:'Case study',code:'Source code',focus:'PROJECT FOCUS',startMessage:'Find the five fragments.<br>WASD / arrows · Space to dash<br>or click a destination',finishMessage:'World complete. Curiosity rewarded. ✳<br>Keep exploring, or find your next world below.',collected:'Fragment collected',viewProject:'View project',pause:'Pause animation',resume:'Resume animation',playAria:'Interactive geometric world. Press Play, then use arrow keys or W A S D to collect five green crystals. You can also click or tap a destination.'
     },
     zh: {
-      levelView:'走廊里的信件',
+      levelView:'四幅画',
       "djJournal":"开发进度",
       "djSlot":"实机影像待补",
       "djNpc":"书生、店主和脚夫的起步与停步",

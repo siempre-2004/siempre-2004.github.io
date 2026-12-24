@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head><link rel="preload" as="image" href="./assets/projects/echoes-floating-letters.jpg" fetchpriority="high">
+<head><link rel="preload" as="image" href="./assets/projects/echoes-four-paintings.webp" fetchpriority="high">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101310">
@@ -377,6 +377,9 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home #work .work-bottom:has(#algo-link) a:hover{color:var(--ink)!important}
 </style><style id="folio-light">
 #home .level-plate{opacity:.78;transition:opacity .5s ease,transform .32s ease}
+/* Keep the nearest painting in frame, just above the inventory bar. */
+#home .level-plate img{object-position:50% 87%}
+@media(max-width:720px){#home .level-plate img{object-position:50% 66%}}
 #home .level-plate:is(:hover,:focus-visible,:active){opacity:1}
 @media(prefers-reduced-motion:reduce){#home .level-plate,#work .project .project-links a:first-child{transition:none}}
 </style><style>
@@ -523,9 +526,9 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
       </div>
 
       <figure class="level-view">
-        <a class="level-plate" href="./projects/echoes-of-silence.html" aria-label="Echoes of Silence"><img src="./assets/projects/echoes-floating-letters.jpg" width="1082" height="1014" fetchpriority="high" alt="">
+        <a class="level-plate" href="./projects/echoes-of-silence.html" aria-labelledby="level-caption"><img src="./assets/projects/echoes-four-paintings.webp" width="2048" height="1093" fetchpriority="high" alt="">
           </a>
-        <figcaption><a href="./projects/echoes-of-silence.html"><i>Echoes of Silence</i><span data-i18n="levelView">The letters in the corridor</span><span aria-hidden="true">↗</span></a></figcaption>
+        <figcaption><a id="level-caption" href="./projects/echoes-of-silence.html"><i>Echoes of Silence</i><span data-i18n="levelView">Four Paintings</span><span aria-hidden="true">↗</span></a></figcaption>
       </figure>
       <div class="hero-footer"><span data-i18n="heroFoot">LEVELS / GAMEPLAY / TECHNICAL EXPERIMENTS</span><span><span data-i18n="portfolio">PORTFOLIO / 2026</span> <span class="asterisk" aria-hidden="true">✳</span></span></div>
     </section>
@@ -594,7 +597,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
-  <script src="./content.js?v=meadow1" defer></script>
+  <script src="./content.js?v=four-paintings-1" defer></script>
   <script src="./world.js?v=facets8" defer></script>
   <script src="./ambient.js?v=scroll2" defer></script>
   <script src="./covers.js" defer></script>
