@@ -365,10 +365,21 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 #home .hero .eyebrow { display:flex; align-items:center; gap:.65rem; }
 #home .hero .eyebrow::before { content:""; width:1.65rem; height:2px; background:var(--signal); }
 #home .hero-intro { max-width:35ch; }
+#home .hero-intro:lang(zh) { font:400 1.18rem/1.95 var(--serif); letter-spacing:.08em; }
 #home .level-view { position:relative; width:min(100%,640px); justify-self:end; gap:.62rem; }
 #home .level-view::before { content:""; height:5px; width:24%; margin-left:auto; background:repeating-linear-gradient(90deg,var(--signal) 0 1px,transparent 1px 9px); opacity:.58; }
-#home .level-plate { display:block; position:relative; background:transparent; mask-image:none; }
-#home .level-plate img { aspect-ratio:2.25; object-position:50% 52%; mask-image:linear-gradient(90deg,transparent,#000b 10%,#000 24%); }
+/* Feather the frame independently of the image's entry zoom. Keep the foreground clue clear. */
+#home .level-plate {
+  display:block; position:relative; background:transparent;
+  --fade-x:linear-gradient(90deg,transparent,#0002 3%,#000b 10%,#000 19%,#000 88%,#000c 93%,#0003 98%,transparent);
+  --fade-y:linear-gradient(180deg,transparent,#0004 4%,#000d 10%,#000 16%,#000 92%,#000d 95%,#0004 98%,transparent);
+  -webkit-mask-image:var(--fade-x),var(--fade-y);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--fade-x),var(--fade-y);
+  mask-composite:intersect;
+}
+#home .level-plate:focus-visible { -webkit-mask-image:none; mask-image:none; }
+#home .level-plate img { aspect-ratio:2.25; object-position:50% 87%; }
 #home .level-plate svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke:#e4ffee; stroke-width:.85; }
 #home .sight-rays { opacity:.18; }
 #home .sight-focus { opacity:.85; }
@@ -381,7 +392,7 @@ html[data-theme=dark] #home .hero.wrap { --signal:#92d8c1; }
 @media(max-width:720px) {
  #home .hero.wrap { grid-template-columns:1fr; }
  #home .level-view { width:100%; }
- #home .level-plate img { aspect-ratio:2; }
+ #home .level-plate img { aspect-ratio:2; object-position:50% 66%; }
  #home .level-view figcaption { margin-left:0; }
 }
 
