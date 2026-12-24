@@ -41,7 +41,7 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 <style>
 #work .work-bottom,#in-progress .dj-topline{border-top:0}
 #work{padding-bottom:clamp(1.5rem,3.6vw,3.25rem)}
-#in-progress{padding-top:clamp(1rem,2vw,2rem)}
+#in-progress{padding-block:clamp(1rem,2vw,2rem) clamp(3.25rem,6vw,6rem)}
 #dj-media section:last-of-type{margin-bottom:0}
 #about{padding-block:clamp(4.25rem,7.5vw,7rem) clamp(.75rem,1.6vw,1.5rem)}
 .about-music{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.4rem,1vw,.9rem);margin-top:clamp(2rem,4vw,3.5rem)}
@@ -71,7 +71,11 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
   position:absolute;inset:0;
   mask-image:linear-gradient(79deg,transparent 41%,#000d 63%);
 }
-#portrait-talk .face-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+#portrait-talk .face-trace{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;
+  -webkit-mask:url("./assets/gallery/zhehan-stone.webp") center / contain no-repeat;
+  mask:url("./assets/gallery/zhehan-stone.webp") center / contain no-repeat;
+}
 </style><style>
 #sport-panel{display:grid}#sport-panel[hidden]{display:none}#sport-break .sport-invite{display:flex;align-items:baseline;gap:1.25rem}#sport-question{font:normal clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif);margin:0}#sport-break #sport-yes{color:var(--ink);border-bottom-color:var(--line)}#sport-panel:not([hidden]){margin-top:1rem}#sport-break{padding-block:1.2rem}#sport-panel{max-width:1020px;grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
 #sport-break h3{font:normal clamp(1.25rem,2vw,1.8rem)/1.5 var(--serif);margin:0 0 1rem}
@@ -280,7 +284,7 @@ header .theme-toggle[data-theme-toggle]:focus-visible{outline:1px solid currentC
 .portrait-atlas:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 @media(prefers-reduced-motion:reduce){.portrait-atlas .portrait-frame{transition:none}}
 </style>
-<script defer src="./field-notes/portrait-link.js?v=1"></script>
+<script defer src="./field-notes/portrait-link.js?v=2"></script>
 <link rel="stylesheet" href="./skytiles-cover.css?v=meadow1"><style>
 body{--portal:#79521f;--wash:#b5812210}
 html[data-theme=dark] body,body[data-theme=dark]{--portal:#f5d99f;--wash:#f6c9750d}
@@ -347,20 +351,20 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media h4{display:flex;align-items:center;gap:1em;font:400 clamp(19px,2.1vw,36px)/1.5 Georgia,"Songti SC",serif;margin:0 0 .75em}
 #dj-media small{font:14px monospace;color:#bb6953}
 [data-theme=dark] #dj-media small{color:#e6a18b}
-#dj-media .dpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vw}
+#dj-media .dpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,2.2vw,2.5rem)}
 #dj-media figure{margin:0}
 #dj-media figure:only-child{grid-column:1/-1}
 #dj-media figure button{isolation:isolate;display:block;width:100%;position:relative;overflow:hidden;padding:0;border:none;cursor:zoom-in;background:#191c18;border-radius:4px}
 #dj-media img{position:absolute;height:auto;max-width:none;transition:scale .45s}
 #dj-media figure button:after{content:'⤢';position:absolute;bottom:12px;right:12px;color:white;background:#121814ba;border-radius:50%;font:21px/36px sans-serif;width:36px;text-align:center}
-#dj-media figcaption{font-size:14px;opacity:.8;margin-top:10px;line-height:1.6}
+#dj-media figcaption{font-size:14px;opacity:.8;margin-top:clamp(12px,1.15vw,18px);line-height:1.6}
 #dj-media dialog{margin:auto;padding:0;border:0;width:min(94vw,150vh,1450px);background:#121612;color:#eee}
 #dj-media dialog::backdrop{background:#070906ed}
 #dj-media dialog form button{position:absolute;right:8px;top:8px;z-index:2;background:#111b;color:white;border:0;font:28px/44px sans-serif;width:44px;cursor:pointer}
 #dj-media dialog figure button{cursor:zoom-out}
 #dj-media dialog figure button:after,html:lang(en) #dj-media .hz,html:not(:lang(en)) #dj-media .he{display:none}
 #dj-media dialog figcaption{padding:0 16px 12px}
-@media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:20px}}
+@media(max-width:720px){#dj-media .dpair{grid-template-columns:1fr;gap:32px}}
 @media(prefers-reduced-motion:no-preference){#dj-media section button:is(:hover,:focus-visible) img{scale:1.025}}
 </style><style>#dj-media figure{position:relative;z-index:4}#work .kingdoms-cover{contain:layout paint}</style><link rel="stylesheet" href="./way.css?v=linen1"><style>
 #home #beichen-entry .north-air{pointer-events:none;color:var(--portal)}
@@ -398,7 +402,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home #work .work-bottom:has(#math-link){display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px clamp(20px,3vw,45px)}
 #home #work .work-bottom:has(#math-link) a{white-space:nowrap;font-size:13px!important}
 @media(max-width:500px){#home #work .work-bottom:has(#math-link){gap:0 12px}}
-</style><script defer src="./face-trace.js?v=contours-1"></script><style>
+</style><script defer src="./face-trace.js?v=sweep-1"></script><style>
 #playground:not(.is-playing) #world-mode{visibility:hidden}
 #home [data-project="mini"] .project-image:has(.orbit-preview) img{opacity:0}
 #home [data-project="mini"] .orbit-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -577,7 +581,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     </div></section>
 
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-layout">
-      <div class="about-visual"><a id="portrait-atlas" class="portrait-atlas" href="./field-notes/?lang=zh" aria-label="打开哲瀚的个人手记与足迹地图"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">Hi, I'm Zhehan. ↗</span></a><div class="orbit-label" aria-hidden="true" data-i18n="orbit">DESIGN ↔ CODE ↔ PLAY</div></div>
+      <div class="about-visual"><a id="portrait-atlas" class="portrait-atlas" href="./field-notes/?lang=zh" aria-label="看看我去过哪里"><div class="portrait-frame"><img src="./assets/portrait.jpg" width="600" height="780" loading="lazy" alt="胡哲瀚" id="portrait"><span class="portrait-tape" aria-hidden="true"></span></div><span class="portrait-note" data-i18n="portraitNote">My journal &amp; travel map ↗</span></a><div class="orbit-label" aria-hidden="true" data-i18n="orbit">DESIGN ↔ CODE ↔ PLAY</div></div>
       <div class="about-copy"><div class="eyebrow" data-i18n="aboutEyebrow">02 — THE PERSON BEHIND THE PIXELS</div><h2 id="about-title" data-i18n="aboutTitle">About me</h2><p data-i18n="aboutOne">I studied game design and programming in Sweden. During a playtest of Echoes of Silence, we watched players walk past a letter on the floor. We moved it under a lamp so the light would draw their attention to the clue.</p><p data-i18n="aboutTwo">I use C++ to explore how algorithms and data structures shape gameplay. In a predator–prey simulation, I used state machines to control when animals chase or flee and visualized A* searches to understand their routes. I also built a 2D tile renderer to learn how map data becomes an image on screen.</p><p class="music-note" data-i18n="aboutMusic">Away from the code, I also compose original game music.</p><div class="skill-rows"><div><span data-i18n="skillBuild">BUILD WITH</span><p>C++ · C# · Python<br>Unity · Unreal Engine · raylib</p></div><div><span data-i18n="skillExplore">THINK ABOUT</span><p data-i18n="skillTopics">Game design · Level design<br>Game AI · Graphics prototypes</p></div></div><a class="text-link archive-link" href="https://zhehanhu.creght.site/" target="_blank" rel="noopener noreferrer"><span data-i18n="archiveLink">Earlier portfolio</span> ↗</a><a class="text-link" href="https://www.linkedin.com/in/zhehan-h-4b0a01293/" target="_blank" rel="noopener noreferrer"><span data-i18n="linkedin">Connect on LinkedIn</span> ↗</a></div>
     </div>
     <div class="wrap about-music">
@@ -596,7 +600,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
-  <script src="./content.js?v=studio-1" defer></script>
+  <script src="./content.js?v=travel-2" defer></script>
   <script src="./world.js?v=facets8" defer></script>
   <script src="./ambient.js?v=scroll2" defer></script>
   <script src="./covers.js" defer></script>
@@ -627,7 +631,6 @@ for(const band of document.querySelectorAll('.music-band')){
   document.querySelector('#algo-link').textContent=en?'Exam prep ↗':'备考 ↗';
   const math=document.getElementById('math-link');math.href='./ai-notes/?lang='+lang;math.textContent=en?'AI notes ↗':'AI 知识 ↗';
   document.querySelector('.work-bottom #papers-label').textContent=en?'Research tools':'学术工具';
-  document.querySelector('#portrait-atlas .portrait-note').textContent=en?'My journal & travel map ↗':'打开个人手记与足迹地图 ↗';
   document.querySelector('.contact-orb b').textContent=en?'Moonfall · Sign in':'月落之间 · 读者登录';
   main.href='./ai-notes/?lang='+lang;
   starLink.setAttribute('href','https://qg9aomimvjwy.site.creght.cn/?lang='+lang);

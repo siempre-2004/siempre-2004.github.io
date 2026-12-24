@@ -60,9 +60,11 @@
   }
   const between = (a,b,t) => a.map(([x,y],i)=>[x+(b[i][0]-x)*t,y+(b[i][1]-y)*t]);
   const transpose = rows => rows[0].map((_,i)=>rows.map(r=>r[i]));
+  // Keep the horizontal contours fixed. The other family of lines travels
+  // through adjacent columns in surface coordinates, wrapping at the silhouette.
+  const strips = [];
   function grid(rows) {
-    for (const row of [...rows,...transpose(rows)]) {
-      // A gap in the lattice becomes a ring of quads around a feature.
+    for(const row of rows) {
       let part=[];
       for(const p of row) {
         if(p[0]) part.push(p);
@@ -70,11 +72,35 @@
       }
       curve(mesh,part);
     }
+    curve(mesh,rows.map(row=>row[0]));
+    curve(mesh,rows.map(row=>row.at(-1)));
+    for (let col=0;col<rows[0].length-1;col++) {
+      let strip=[];
+      for (const r of rows) {
+        if(r[col][0] && r[col+1][0]) strip.push([r[col],r[col+1]]);
+        else {
+          if(strip.length>1) strips.push(strip);
+          strip=[];
+        }
+      }
+      if(strip.length>1) strips.push(strip);
+    }
   }
   function rings(rows) {
-    for (const row of rows.slice(1)) curve(mesh,row,true);
-    for (const rib of transpose(rows)) curve(mesh,rib);
+    for(const row of rows) curve(mesh,row,true);
+    // Loop the short ribs around the eye, mouth and ear without moving the rims.
+    for(let i=0;i<rows[0].length;i++) {
+      strips.push(rows.map(row=>[row[i],row[(i+1)%row.length]]));
+    }
     curve(contours,rows.at(-1),true);
+  }
+  function meridians(phase) {
+    const path=new Path2D();
+    for(const strip of strips) {
+      const points=strip.map(([[x,y],[nx,ny]])=>[x+(nx-x)*phase,y+(ny-y)*phase]);
+      curve(path,points);
+    }
+    return path;
   }
   function orbit(row,left,right,inner) {
     const outer = [...face[row-1].slice(left,right+1),face[row][right],
@@ -107,12 +133,60 @@
   let clock=0, last=0, frame=0, visible=false, hover=false, pointer=[312,312], spot=[312,312];
   let width=0, ink=1;
   const paused=()=>reduce.matches || ambient?.dataset.motion==='paused';
+  const tau=Math.PI*2;
+
+  // Three trailing arcs skim successive cross sections of the sculpture.
+  // Their curvature and pitch change around the nose, jaw, collar and shoulders.
+  function sweep() {
+    const lead=(clock/5.9%1)*790-64;
+    if(lead < -35 || lead > 695) return;
+    const pitch=.09*Math.sin(clock*.57-.7);
+    const trails=[0,16,32,48];
+    const arc = y => {
+      const radius=178-69*Math.exp(-(((y-369)/94)**2))+39*Math.exp(-(((y-517)/73)**2));
+      const depth=32+12*Math.sin(y*.015);
+      const path = new Path2D();
+      for(let x=0;x<=620;x+=5){
+        const u=(x-310)/radius;
+        const front=Math.sqrt(Math.max(.04,1-.83*u*u));
+        const nose=9*Math.exp(-(((x-244)/26)**2+((y-339)/48)**2));
+        const v=y+pitch*(x-310)+depth*(front-.68)+nose;
+        if(!x) path.moveTo(x,v); else path.lineTo(x,v);
+      }
+      return path;
+    };
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineJoin='round';
+    const main=arc(lead);
+    for(const [weight,alpha] of [[55,.043],[29,.065],[12,.13],[5,.22]]) {
+      ctx.strokeStyle='rgba(102,210,184,'+alpha+')';
+      ctx.lineWidth=weight;
+      ctx.stroke(main);
+    }
+    trails.forEach((offset,i)=>{
+      const path=i ? arc(lead-offset) : main;
+      ctx.strokeStyle=i ? 'rgba(163,242,214,'+(.63-.13*i)+')' : '#e4ffdfd9';
+      ctx.lineWidth=ink*(i?1.5:2.2);
+      ctx.stroke(path);
+    });
+    ctx.restore();
+  }
   function draw() {
     if(!width) return;
     ctx.clearRect(0,0,620,620);
-    const t=clock*.45;
-    const x=hover?spot[0]:326+70*Math.sin(t), y=hover?spot[1]:335+46*Math.sin(t*1.6);
+    // 32 longitudinal lines around a full rotation. One quarter turn carries
+    // a narrow crest of light from the bridge of the nose to the ear.
+    const pass=clock/6.4;
+    const turn=pass*tau/4;
+    const moving=meridians((32*turn/tau)%1);
+    const angle=tau*(pass%1);
+    const beamX=325+130*Math.sin(angle);
+    const intensity=.5+.5*Math.cos(angle);
     ctx.save();
+    ctx.beginPath();
+    ctx.rect(184,222,282,300);
+    ctx.clip();
     const shadow=ctx.createRadialGradient(300,312,10,300,312,140);
     shadow.addColorStop(0,'rgba(20,29,28,.78)');
     shadow.addColorStop(.8,'rgba(8,16,16,.97)');
@@ -121,37 +195,53 @@
     ctx.fill(surface);
     ctx.lineJoin='round';
     ctx.lineCap='round';
-    ctx.strokeStyle='#d5e5decb';
+    ctx.strokeStyle='#d5e5debe';
     ctx.lineWidth=ink;
     ctx.stroke(mesh);
+    ctx.stroke(moving);
     ctx.strokeStyle='#eee7c7cc';
-    ctx.lineWidth=ink*1.25;
+    ctx.lineWidth=ink*1.24;
     ctx.stroke(contours);
-    const shine=ctx.createRadialGradient(x,y,0,x,y,hover?86:59);
-    shine.addColorStop(0,'#fff7cbee');
-    shine.addColorStop(1,'#fff8da00');
-    ctx.lineWidth=ink*(hover?1.75:1.22);
-    ctx.strokeStyle=shine;
+    const wash=ctx.createLinearGradient(beamX-58,335,beamX+58,312);
+    wash.addColorStop(0,'#9cf4db00');
+    wash.addColorStop(.43,'#a0ead6aa');
+    wash.addColorStop(.5,'#fcffdcff');
+    wash.addColorStop(.57,'#a0ead6aa');
+    wash.addColorStop(1,'#9cf4db00');
+    ctx.globalAlpha=intensity;
+    ctx.strokeStyle=wash;
+    ctx.lineWidth=ink*1.95;
+    ctx.stroke(moving);
+    ctx.lineWidth=ink*1.35;
     ctx.stroke(mesh);
-    // In the source the nose is left of centre. Taper the scan over the bridge.
+    ctx.globalAlpha=1;
+    if(hover) {
+      const shine=ctx.createRadialGradient(...spot,0,...spot,82);
+      shine.addColorStop(0,'#fff7cbee');
+      shine.addColorStop(1,'#fff8da00');
+      ctx.strokeStyle=shine;
+      ctx.lineWidth=ink*1.7;
+      ctx.stroke(moving);
+      ctx.stroke(mesh);
+    }
+    // Fade toward the stone side and tuck the drawing under the curls and collar.
     ctx.globalCompositeOperation='destination-in';
-    const split=ctx.createLinearGradient(215,330,310,304);
+    const seam=22*Math.sin(angle+.7);
+    const split=ctx.createLinearGradient(215+seam,330,310+seam,304);
     split.addColorStop(0,'transparent');
     split.addColorStop(.46,'rgba(0,0,0,.52)');
     split.addColorStop(1,'black');
     ctx.fillStyle=split;
-    ctx.fillRect(0,0,620,620);
-    const fringe=ctx.createLinearGradient(287,252,290,285);
-    fringe.addColorStop(0,'transparent');
-    fringe.addColorStop(1,'black');
-    ctx.fillStyle=fringe;
-    ctx.fillRect(0,0,620,620);
-    const collar=ctx.createLinearGradient(0,452,0,510);
-    collar.addColorStop(0,'black');
-    collar.addColorStop(1,'transparent');
-    ctx.fillStyle=collar;
-    ctx.fillRect(0,0,620,620);
+    ctx.fillRect(184,222,282,300);
+    const vertical=ctx.createLinearGradient(0,248,0,510);
+    vertical.addColorStop(0,'transparent');
+    vertical.addColorStop(.145,'black');
+    vertical.addColorStop(.78,'black');
+    vertical.addColorStop(1,'transparent');
+    ctx.fillStyle=vertical;
+    ctx.fillRect(184,222,282,300);
     ctx.restore();
+    if(!reduce.matches && (clock>0 || !paused())) sweep();
   }
   function size() {
     width=host.clientWidth;
@@ -163,8 +253,8 @@
     draw();
   }
   function tick(now) {
-    if(now-last >= (hover?32:65)) {
-      clock+=Math.min(.1,(now-last)/1000);
+    if(now-last >= 1000/30-1) {
+      if(last) clock+=Math.min(.08,(now-last)/1000);
       last=now;
       spot=spot.map((n,i)=>n+(pointer[i]-n)*.32);
       draw();
@@ -173,6 +263,7 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
+    last=0;
     if(visible && !document.hidden && !paused()) frame=requestAnimationFrame(tick);
     else draw();
   }
