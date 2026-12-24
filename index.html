@@ -365,6 +365,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #dj-media .dpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,2.2vw,2.5rem)}
 #dj-media figure{margin:0}
 #dj-media figure:only-child{grid-column:1/-1}
+#dj-media section:first-of-type figure:first-child button img{scale:1.122}
 #dj-media figure button{isolation:isolate;display:block;width:100%;position:relative;overflow:hidden;padding:0;border:none;cursor:zoom-in;background:#191c18;border-radius:4px}
 #dj-media img{position:absolute;height:auto;max-width:none;transition:scale .45s}
 #dj-media figure button:after{content:'⤢';position:absolute;bottom:12px;right:12px;color:white;background:#121814ba;border-radius:50%;font:21px/36px sans-serif;width:36px;text-align:center}
@@ -585,7 +586,57 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
         <article><span class="dj-stat">丰乐楼</span><div><h4 data-i18n="djDistricts">From Fengle Tavern to the Imperial Academy</h4><p data-i18n="djDistrictsBody">A stage stands off the forecourt of Fengle Tavern. A new street leads to the Imperial Academy, with lecture halls, student quarters and a three-storey library. Booksellers and ink shops line the neighbouring lanes.</p></div></article>
         <article><span class="dj-stat">8,712 m²</span><div><h4 data-i18n="djPalaces">Inside the palace gardens</h4><p data-i18n="djPalacesBody">Moving the rear palace wall opened up 8,712 m². Courtyard gates now lead to a seven-bay hall, two side halls and a waterside study. I tested five walking routes through the expanded grounds.</p></div></article>
       </section>
-      <div id="dj-media"><section><h4><small>01</small><span class="hz">入城，沿街而行</span><span class="he">Through the gate and into the city</span></h4><div class="dpair"><figure><button type="button" style="aspect-ratio:1450/660" aria-label="放大 / Zoom · 早期 · 骑马过桥，望向城门 · Early build · Riding across the bridge"><img loading="lazy" decoding="async" alt="" src="./bianjing/ride.webp" style="width:100%;left:0%;top:-24%"></button><figcaption><span class="hz">早期 · 骑马过桥，望向城门</span><span class="he">Early build · Riding across the bridge</span></figcaption></figure><figure><button type="button" style="aspect-ratio:1266/576" aria-label="放大 / Zoom · 本轮 · 跟着行人走向城门 · Current build · Walking with the crowd toward the gate"><img loading="lazy" decoding="async" alt="" src="./bianjing/road.webp" style="width:100%;left:0%;top:-6.25%"></button><figcaption><span class="hz">本轮 · 跟着行人走向城门</span><span class="he">Current build · Walking with the crowd toward the gate</span></figcaption></figure></div></section><section><h4><small>02</small><span class="hz">从院落布局到檐下细节</span><span class="he">From courtyard plan to carved eaves</span></h4><div class="dpair"><figure><button type="button" style="aspect-ratio:1274/730" aria-label="放大 / Zoom · 俯瞰 · 沿河展开的两座院落 · Overhead · Two riverside courtyards"><img loading="lazy" decoding="async" alt="" src="./bianjing/1507.jpeg" style="width:100%;left:0%;top:-19.863013698630137%"></button><figcaption><span class="hz">俯瞰 · 沿河展开的两座院落</span><span class="he">Overhead · Two riverside courtyards</span></figcaption></figure><figure><button type="button" style="aspect-ratio:1287/610" aria-label="放大 / Zoom · 入院 · 钟楼与弥勒殿之间 · Inside · Between the bell tower and Maitreya Hall"><img loading="lazy" decoding="async" alt="" src="./bianjing/1508.jpeg" style="width:100%;left:0%;top:-27.86885245901639%"></button><figcaption><span class="hz">入院 · 钟楼与弥勒殿之间</span><span class="he">Inside · Between the bell tower and Maitreya Hall</span></figcaption></figure></div></section><section><h4><small>03</small><span class="hz">屋脊之上，一座塔标出方向</span><span class="he">A landmark above the rooftops</span></h4><div class="dpair"><figure><button type="button" style="aspect-ratio:1130/650" aria-label="放大 / Zoom · 远望 · 越过街市看城墙边的塔 · Across the market · The tower by the city wall"><img loading="lazy" decoding="async" alt="" src="./bianjing/4670.jpeg" style="width:123.18584070796462%;left:-1.0619469026548671%;top:-27.846153846153847%"></button><figcaption><span class="hz">远望 · 越过街市看城墙边的塔</span><span class="he">Across the market · The tower by the city wall</span></figcaption></figure><figure><button type="button" style="aspect-ratio:1296/746" aria-label="放大 / Zoom · 近看 · 层层挑出的塔檐 · Up close · The tiers of projecting eaves"><img loading="lazy" decoding="async" alt="" src="./bianjing/4671.jpeg" style="width:100%;left:0%;top:-0.6702412868632708%"></button><figcaption><span class="hz">近看 · 层层挑出的塔檐</span><span class="he">Up close · The tiers of projecting eaves</span></figcaption></figure></div></section><dialog><form method="dialog"><button aria-label="关闭 / Close">×</button></form></dialog></div><script>(()=>{const box=document.querySelector('#dj-media dialog');document.querySelectorAll('#dj-media section button').forEach(btn=>btn.onclick=()=>{box.querySelector('figure')?.remove();const f=btn.parentNode.cloneNode(true);f.querySelector('img').loading='eager';box.style.maxWidth=Math.min(f.querySelector('img').naturalWidth||1300, f.querySelector('img').src.endsWith('.jpeg')?1130:1450)+'px';f.querySelector('button').ariaLabel='缩小 / Zoom out';box.append(f);box.showModal()});box.onclick=()=>box.close()})();</script>
+      <div id="dj-media">
+<section><h4><small>01</small><span class="hz">北门晨光，长街人影</span><span class="he">Morning at the north gate</span></h4><div class="dpair">
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 策马停在封丘门上，俯望晨雾里的汴京。 A rider pauses atop Fengqiu Gate, looking out over Bianjing in the morning mist."><img loading="lazy" decoding="async" src="./bianjing/bj24-rider-view.webp" width="2080" height="1300" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">策马停在封丘门上，俯望晨雾里的汴京。</span><span class="he">A rider pauses atop Fengqiu Gate, looking out over Bianjing in the morning mist.</span></figcaption></figure>
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 沿街步行，迎面走来一匹马，远处是城楼。 A horse approaches on the main street, with a gatehouse in the distance."><img loading="lazy" decoding="async" src="./bianjing/bj24-street.webp" width="960" height="540" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">沿街步行，迎面走来一匹马，远处是城楼。</span><span class="he">A horse approaches on the main street, with a gatehouse in the distance.</span></figcaption></figure>
+</div></section>
+<section><h4><small>02</small><span class="hz">大相国寺 · 弥勒殿</span><span class="he">Maitreya Hall at Daxiangguo Temple</span></h4><div class="dpair">
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 从殿门向内望，朱柱之间是新换的弥勒坐像。 The new seated Maitreya, framed by the red pillars at the entrance."><img loading="lazy" decoding="async" src="./bianjing/bj24-hall.webp" width="2240" height="1400" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">从殿门向内望，朱柱之间是新换的弥勒坐像。</span><span class="he">The new seated Maitreya, framed by the red pillars at the entrance.</span></figcaption></figure>
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 走近供桌，能看清弥勒的坐姿、衣褶和身后的金色背光。 A closer look at the seated figure, the folds of the robe and the gilded halo."><img loading="lazy" decoding="async" src="./bianjing/bj24-maitreya.webp" width="2240" height="1400" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">走近供桌，能看清弥勒的坐姿、衣褶和身后的金色背光。</span><span class="he">A closer look at the seated figure, the folds of the robe and the gilded halo.</span></figcaption></figure>
+</div></section>
+<section><h4><small>03</small><span class="hz">雾中汴京</span><span class="he">Bianjing in the mist</span></h4><div class="dpair">
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 薄雾初散，四面城墙围出汴京的轮廓。 As the mist lifts, the city walls trace the outline of Bianjing."><img loading="lazy" decoding="async" src="./bianjing/bj24-citymist.webp" width="2080" height="1300" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">薄雾初散，四面城墙围出汴京的轮廓。</span><span class="he">As the mist lifts, the city walls trace the outline of Bianjing.</span></figcaption></figure>
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 低望长街，晨雾里露出一座塔。 A pagoda rises through the morning mist above the avenue."><img loading="lazy" decoding="async" src="./bianjing/bj24-roofs.webp" width="2080" height="1300" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">低望长街，晨雾里露出一座塔。</span><span class="he">A pagoda rises through the morning mist above the avenue.</span></figcaption></figure>
+</div></section>
+<section><h4><small>04</small><span class="hz">奔跑与骑乘</span><span class="he">On foot and on horseback</span></h4><div class="dpair">
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 奔跑测试 · 青衫衣摆随步幅向后扬起。 Running test · The blue robe lifts behind the runner with each stride."><img loading="lazy" decoding="async" src="./bianjing/bj24-sprint.webp" width="889" height="616" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">奔跑测试 · 青衫衣摆随步幅向后扬起。</span><span class="he">Running test · The blue robe lifts behind the runner with each stride.</span></figcaption></figure>
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 骑乘测试 · 从侧面看骑手的重心和马蹄落点。 Riding test · A side view of the rider’s balance and the horse’s footfalls."><img loading="lazy" decoding="async" src="./bianjing/bj24-gallop.webp" width="960" height="540" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">骑乘测试 · 从侧面看骑手的重心和马蹄落点。</span><span class="he">Riding test · A side view of the rider’s balance and the horse’s footfalls.</span></figcaption></figure>
+</div></section>
+<section><h4><small>05</small><span class="hz">入夜，灯火渐近</span><span class="he">After dark</span></h4><div class="dpair">
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 从屋脊上方看夜里的街巷，灯光沿着檐下铺开。 Above the rooftops, warm light traces the eaves along the lane."><img loading="lazy" decoding="async" src="./bianjing/bj24-lanterns.webp" width="1310" height="904" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">从屋脊上方看夜里的街巷，灯光沿着檐下铺开。</span><span class="he">Above the rooftops, warm light traces the eaves along the lane.</span></figcaption></figure>
+<figure><button type="button" style="aspect-ratio:8/5" aria-label="放大 / Zoom · 走进灯下，人物的剪影映在朱红门扇前。 A figure silhouetted against the red doors of the lantern-lit courtyard."><img loading="lazy" decoding="async" src="./bianjing/bj24-night-court.webp" width="1313" height="906" alt="" style="width:100%;height:100%;object-fit:cover;inset:0"></button><figcaption><span class="hz">走进灯下，人物的剪影映在朱红门扇前。</span><span class="he">A figure silhouetted against the red doors of the lantern-lit courtyard.</span></figcaption></figure>
+</div></section>
+<dialog aria-label="汴京实机画面 / Bianjing gallery"><form method="dialog"><button aria-label="关闭 / Close">×</button></form></dialog></div><script>
+(() => {
+  const box = document.querySelector('#dj-media dialog');
+  const shots = [...document.querySelectorAll('#dj-media section button')];
+  let current = 0;
+  function show(index) {
+    current = (index + shots.length) % shots.length;
+    const figure = shots[current].closest('figure').cloneNode(true);
+    const img = figure.querySelector('img');
+    img.loading = 'eager';
+    const zoom = figure.querySelector('button');
+    zoom.setAttribute('aria-label', '缩小 / Zoom out');
+    zoom.style.aspectRatio = img.getAttribute('width') + '/' + img.getAttribute('height');
+    img.style.objectFit = 'contain';
+    box.style.maxWidth = 'min(1450px, ' + ((innerHeight * .93 - 85) * Number(img.getAttribute('width')) / Number(img.getAttribute('height'))) + 'px)';
+    box.querySelector('figure')?.remove();
+    box.append(figure);
+    if (!box.open) box.showModal();
+  }
+  shots.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  box.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  box.addEventListener('click', () => box.close());
+})();
+
+</script>
     </div></section>
 
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-layout">
