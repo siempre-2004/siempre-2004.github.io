@@ -44,7 +44,7 @@
     [292,484,317,490,342,486,364,475,384,459,398,444,406,427,410,408,412,389,413,372],
     [300,502,324,509,349,511,373,505,390,494,407,475,418,455,421,433,419,412,416,391]
   ].map(pairs);
-  const mesh = new Path2D(), contours = new Path2D(), surface = new Path2D();
+  const contours = new Path2D(), surface = new Path2D();
   // Interpolate through shared vertices so every row and column actually meets.
   function curve(path, points, closed = false) {
     const count = points.length;
@@ -60,45 +60,70 @@
   }
   const between = (a,b,t) => a.map(([x,y],i)=>[x+(b[i][0]-x)*t,y+(b[i][1]-y)*t]);
   const transpose = rows => rows[0].map((_,i)=>rows.map(r=>r[i]));
-  // Keep the horizontal contours fixed. The other family of lines travels
-  // through adjacent columns in surface coordinates, wrapping at the silhouette.
-  const strips = [];
+  // A lattice stays attached to the stone. Lines are drawn in surface
+  // coordinates so the part nearest the viewer moves faster than the sides.
+  const surfaces=[],loops=[];
   function grid(rows) {
-    for(const row of rows) {
-      let part=[];
-      for(const p of row) {
-        if(p[0]) part.push(p);
-        else if(part.length){curve(mesh,part);part=[]}
-      }
-      curve(mesh,part);
-    }
-    curve(mesh,rows.map(row=>row[0]));
-    curve(mesh,rows.map(row=>row.at(-1)));
-    for (let col=0;col<rows[0].length-1;col++) {
-      let strip=[];
-      for (const r of rows) {
-        if(r[col][0] && r[col+1][0]) strip.push([r[col],r[col+1]]);
-        else {
-          if(strip.length>1) strips.push(strip);
-          strip=[];
-        }
-      }
-      if(strip.length>1) strips.push(strip);
-    }
+    surfaces.push(rows);
   }
   function rings(rows) {
-    for(const row of rows) curve(mesh,row,true);
-    // Loop the short ribs around the eye, mouth and ear without moving the rims.
-    for(let i=0;i<rows[0].length;i++) {
-      strips.push(rows.map(row=>[row[i],row[(i+1)%row.length]]));
-    }
+    loops.push(rows);
     curve(contours,rows.at(-1),true);
   }
-  function meridians(phase) {
+  const mix=([x,y],[u,v],t)=>[x+(u-x)*t,y+(v-y)*t];
+  function wave([x,y]) {
+    const dx=x-spot[0],dy=y-spot[1];
+    const bend=hover ? 1.5*Math.exp(-(dx*dx+dy*dy)/4600) : 0;
+    return Math.sin((y-.22*x)/32-clock*1.65+bend);
+  }
+  function lattice() {
     const path=new Path2D();
-    for(const strip of strips) {
-      const points=strip.map(([[x,y],[nx,ny]])=>[x+(nx-x)*phase,y+(ny-y)*phase]);
-      curve(path,points);
+    // Each latitude folds toward its neighbour in turn, with a delay down
+    // the cheek and neck. Eye sockets, lips and the jawline stay registered.
+    for (const raw of surfaces) {
+      const rows=raw.map((row,j)=>row.map((p,i)=>{
+        if(!p[0] || !j || j===raw.length-1 || !i || i===row.length-1) return p;
+        const a=raw[j-1][i], b=raw[j+1][i];
+        if(!a[0] || !b[0] || !row[i-1][0] || !row[i+1][0]) return p;
+        const amount=(j%2 ? .34 : -.16)*wave(p);
+        return mix(p,amount>0?b:a,Math.abs(amount));
+      }));
+      for(const row of rows) {
+        let part=[];
+        for (const point of row) {
+          if(point[0]) part.push(point);
+          else if(part.length){curve(path,part);part=[]}
+        }
+        curve(path,part);
+      }
+      curve(path,rows.map(r=>r[0]));
+      curve(path,rows.map(r=>r.at(-1)));
+      // Advance longitude continuously. Delay the rotation of successive
+      // rows, leaving the boundary columns in place at both silhouettes.
+      const n=rows[0].length-1;
+      for(let i=-2;i<n+2;i++) {
+        let strip=[];
+        for(const row of rows) {
+          const u=i+(clock*1.55)%1+.70*wave(row.at(-1));
+          const k=Math.floor(u);
+          if(k>=0 && k<n && row[k][0] && row[k+1][0]){
+            strip.push(mix(row[k],row[k+1],u-k));
+          } else if(strip.length) {
+            curve(path,strip);strip=[];
+          }
+        }
+        curve(path,strip);
+      }
+    }
+    for (const ring of loops) {
+      const n=ring[0].length, t=(clock*1.55)%1;
+      const rows=ring.map((row,j)=>{
+        if(!j || j===ring.length-1) return row;
+        const s=wave(row[0])*.28;
+        return between(row,ring[j+(s>0?1:-1)],Math.abs(s));
+      });
+      for(const row of rows) curve(path,row,true);
+      for(let i=0;i<n;i++) curve(path,rows.map(r=>mix(r[i],r[(i+1)%n],t)));
     }
     return path;
   }
@@ -133,56 +158,10 @@
   let clock=0, last=0, frame=0, visible=false, hover=false, pointer=[312,312], spot=[312,312];
   let width=0, ink=1;
   const paused=()=>reduce.matches || ambient?.dataset.motion==='paused';
-  const tau=Math.PI*2;
-
-  // Three trailing arcs skim successive cross sections of the sculpture.
-  // Their curvature and pitch change around the nose, jaw, collar and shoulders.
-  function sweep() {
-    const lead=(clock/5.9%1)*790-64;
-    if(lead < -35 || lead > 695) return;
-    const pitch=.09*Math.sin(clock*.57-.7);
-    const trails=[0,16,32,48];
-    const arc = y => {
-      const radius=178-69*Math.exp(-(((y-369)/94)**2))+39*Math.exp(-(((y-517)/73)**2));
-      const depth=32+12*Math.sin(y*.015);
-      const path = new Path2D();
-      for(let x=0;x<=620;x+=5){
-        const u=(x-310)/radius;
-        const front=Math.sqrt(Math.max(.04,1-.83*u*u));
-        const nose=9*Math.exp(-(((x-244)/26)**2+((y-339)/48)**2));
-        const v=y+pitch*(x-310)+depth*(front-.68)+nose;
-        if(!x) path.moveTo(x,v); else path.lineTo(x,v);
-      }
-      return path;
-    };
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    ctx.lineJoin='round';
-    const main=arc(lead);
-    for(const [weight,alpha] of [[55,.043],[29,.065],[12,.13],[5,.22]]) {
-      ctx.strokeStyle='rgba(102,210,184,'+alpha+')';
-      ctx.lineWidth=weight;
-      ctx.stroke(main);
-    }
-    trails.forEach((offset,i)=>{
-      const path=i ? arc(lead-offset) : main;
-      ctx.strokeStyle=i ? 'rgba(163,242,214,'+(.63-.13*i)+')' : '#e4ffdfd9';
-      ctx.lineWidth=ink*(i?1.5:2.2);
-      ctx.stroke(path);
-    });
-    ctx.restore();
-  }
   function draw() {
     if(!width) return;
     ctx.clearRect(0,0,620,620);
-    // 32 longitudinal lines around a full rotation. One quarter turn carries
-    // a narrow crest of light from the bridge of the nose to the ear.
-    const pass=clock/6.4;
-    const turn=pass*tau/4;
-    const moving=meridians((32*turn/tau)%1);
-    const angle=tau*(pass%1);
-    const beamX=325+130*Math.sin(angle);
-    const intensity=.5+.5*Math.cos(angle);
+    const moving=lattice();
     ctx.save();
     ctx.beginPath();
     ctx.rect(184,222,282,300);
@@ -195,53 +174,33 @@
     ctx.fill(surface);
     ctx.lineJoin='round';
     ctx.lineCap='round';
-    ctx.strokeStyle='#d5e5debe';
+    ctx.strokeStyle='#d7e6dddb';
     ctx.lineWidth=ink;
-    ctx.stroke(mesh);
     ctx.stroke(moving);
     ctx.strokeStyle='#eee7c7cc';
     ctx.lineWidth=ink*1.24;
     ctx.stroke(contours);
-    const wash=ctx.createLinearGradient(beamX-58,335,beamX+58,312);
-    wash.addColorStop(0,'#9cf4db00');
-    wash.addColorStop(.43,'#a0ead6aa');
-    wash.addColorStop(.5,'#fcffdcff');
-    wash.addColorStop(.57,'#a0ead6aa');
-    wash.addColorStop(1,'#9cf4db00');
-    ctx.globalAlpha=intensity;
-    ctx.strokeStyle=wash;
-    ctx.lineWidth=ink*1.95;
-    ctx.stroke(moving);
-    ctx.lineWidth=ink*1.35;
-    ctx.stroke(mesh);
-    ctx.globalAlpha=1;
-    if(hover) {
-      const shine=ctx.createRadialGradient(...spot,0,...spot,82);
-      shine.addColorStop(0,'#fff7cbee');
-      shine.addColorStop(1,'#fff8da00');
-      ctx.strokeStyle=shine;
-      ctx.lineWidth=ink*1.7;
-      ctx.stroke(moving);
-      ctx.stroke(mesh);
-    }
-    // Fade toward the stone side and tuck the drawing under the curls and collar.
+    // The seam rolls around the head. Different rows reveal stone at
+    // different angles; there is no stripe, light source or glow overlay.
     ctx.globalCompositeOperation='destination-in';
-    const seam=22*Math.sin(angle+.7);
-    const split=ctx.createLinearGradient(215+seam,330,310+seam,304);
+    const cycle=clock*Math.PI/4;
+    const seam=31*Math.sin(cycle);
+    const split=ctx.createLinearGradient(209+seam,330,305+seam,304);
     split.addColorStop(0,'transparent');
-    split.addColorStop(.46,'rgba(0,0,0,.52)');
+    split.addColorStop(.46,'rgba(0,0,0,.53)');
     split.addColorStop(1,'black');
     ctx.fillStyle=split;
     ctx.fillRect(184,222,282,300);
-    const vertical=ctx.createLinearGradient(0,248,0,510);
-    vertical.addColorStop(0,'transparent');
-    vertical.addColorStop(.145,'black');
-    vertical.addColorStop(.78,'black');
-    vertical.addColorStop(1,'transparent');
-    ctx.fillStyle=vertical;
+    const coverage=ctx.createLinearGradient(0,248,0,510);
+    for(let i=0;i<=48;i++){
+      const h=i/48, fade=Math.min(1,h/.14,(1-h)/.22);
+      const open=.5+.5*Math.cos(cycle-h*4.6+.5);
+      const alpha=fade*(.25+.75*open*open*(3-2*open));
+      coverage.addColorStop(h,'rgba(0,0,0,'+alpha+')');
+    }
+    ctx.fillStyle=coverage;
     ctx.fillRect(184,222,282,300);
     ctx.restore();
-    if(!reduce.matches && (clock>0 || !paused())) sweep();
   }
   function size() {
     width=host.clientWidth;

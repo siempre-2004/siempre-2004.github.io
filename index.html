@@ -44,18 +44,20 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #in-progress{padding-block:clamp(1rem,2vw,2rem) clamp(3.25rem,6vw,6rem)}
 #dj-media section:last-of-type{margin-bottom:0}
 #about{padding-block:clamp(4.25rem,7.5vw,7rem) clamp(.75rem,1.6vw,1.5rem)}
-.about-music{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.4rem,1vw,.9rem);margin-top:clamp(2rem,4vw,3.5rem)}
-.about-music .music-band summary{min-height:44px}
+.about-music{display:grid;grid-template-columns:minmax(0,1fr);row-gap:1px;margin-top:clamp(1.5rem,3vw,2.5rem)}
+.about-music .music-band summary{min-height:44px;width:min(100%,31rem);margin-inline:auto;gap:clamp(8px,1vw,14px)}
+.about-music .score-rule{opacity:.52;transform:scaleY(.8)}
+.about-music .track-name{min-width:10.5em;font-size:11px;opacity:.83}
+.about-music .music-band[open] summary :is(.score-rule,.track-name),
+.about-music summary:is(:hover,:focus-visible) :is(.score-rule,.track-name){opacity:1}
 .music-band{color:var(--muted)}.music-band summary{display:flex;align-items:center;min-height:38px;gap:.9rem;cursor:pointer;list-style:none}.music-band summary::-webkit-details-marker{display:none}
-.music-band .score-rule{flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 98%,transparent)}
+.music-band .score-rule{flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 91%,transparent)}
 .track-name{font:11px var(--mono);white-space:nowrap;letter-spacing:.04em}.track-name span{margin-right:.3em}
 .music-keys{color:#406750}.music-kit{color:#51695f}[data-theme=dark] .music-keys{color:#9fc6ab}[data-theme=dark] .music-kit{color:#9db6a5}
 .score-lines{stroke:currentColor;stroke-width:.65;opacity:.38}
 .score-phrase g{fill:currentColor;stroke:currentColor;stroke-width:1;opacity:.5;transform-box:fill-box;transform-origin:center bottom}
-@media(prefers-reduced-motion:no-preference){body:not(:has(#project-grid.motion-paused)) .music-keys .score-phrase g{animation:melodic-touch 6s ease-out var(--beat) infinite}body:not(:has(#project-grid.motion-paused)) .music-kit .score-phrase g{animation:drum-touch 3s ease-out var(--beat) infinite}}
-@keyframes melodic-touch{0%,30%,100%{opacity:.45}9%{opacity:.98;transform:translateY(1.1px)}}
-@keyframes drum-touch{0%,18%,100%{opacity:.45}5%{opacity:.95;transform:translateY(1.5px)}}
-@media(max-width:550px){.score-phrase:nth-of-type(even){display:none}}
+.score-phrase:nth-of-type(even){display:none}
+@media(max-width:375px){.score-phrase:nth-of-type(7){display:none}}
 .music-performance{width:min(100%,520px);margin:.75rem auto}.music-performance iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.music-performance a{font-size:.8rem}
 </style>
 <style>
@@ -69,12 +71,16 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 #playground .study-scan::after{display:none}
 #playground .study-scan .bust-wire{
   position:absolute;inset:0;
-  mask-image:linear-gradient(79deg,transparent 41%,#000d 63%);
+  /* Let the live mesh take over from the fine texture on the curls and clothing. */
+  --half:linear-gradient(79deg,transparent 41%,#000d 63%);
+  --rim:radial-gradient(ellipse 26% 25% at 51% 59%,transparent 57%,#000 90%);
+  -webkit-mask-image:var(--half),var(--rim);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--half),var(--rim);
+  mask-composite:intersect;
 }
 #portrait-talk .face-trace{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block;
-  -webkit-mask:url("./assets/gallery/zhehan-stone.webp") center / contain no-repeat;
-  mask:url("./assets/gallery/zhehan-stone.webp") center / contain no-repeat;
 }
 </style><style>
 #sport-panel{display:grid}#sport-panel[hidden]{display:none}#sport-break .sport-invite{display:flex;align-items:baseline;gap:1.25rem}#sport-question{font:normal clamp(1.15rem,2vw,1.55rem)/1.5 var(--serif);margin:0}#sport-break #sport-yes{color:var(--ink);border-bottom-color:var(--line)}#sport-panel:not([hidden]){margin-top:1rem}#sport-break{padding-block:1.2rem}#sport-panel{max-width:1020px;grid-template-columns:1fr 1.25fr;align-items:center;gap:clamp(1rem,4vw,4rem)}
@@ -402,7 +408,7 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home #work .work-bottom:has(#math-link){display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px clamp(20px,3vw,45px)}
 #home #work .work-bottom:has(#math-link) a{white-space:nowrap;font-size:13px!important}
 @media(max-width:500px){#home #work .work-bottom:has(#math-link){gap:0 12px}}
-</style><script defer src="./face-trace.js?v=sweep-1"></script><style>
+</style><script defer src="./face-trace.js?v=flow-2"></script><style>
 #playground:not(.is-playing) #world-mode{visibility:hidden}
 #home [data-project="mini"] .project-image:has(.orbit-preview) img{opacity:0}
 #home [data-project="mini"] .orbit-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -427,10 +433,10 @@ html:lang(zh) #work .project .project-links a:first-child{font-weight:800!import
 #sport-break .kick-choices button[aria-pressed=true]{color:var(--portal);border-color:currentColor}
 .music-band .score-phrase{overflow:visible}
 @media(prefers-reduced-motion:no-preference){
-body:not(:has(#motion-toggle[aria-pressed=true])) .music-band .score-rule .score-phrase g{animation:phrase-hop 5.6s ease-in-out var(--delay) infinite;transform-origin:center}
+body:not(:has(#motion-toggle[aria-pressed=true])) .music-band .score-rule .score-phrase g{animation:phrase-hop 8s ease-in-out var(--delay) infinite;transform-origin:center}
 body:not(:has(#motion-toggle[aria-pressed=true])) .music-band .score-lines line{animation:pluck 3.2s ease-in-out var(--delay) infinite alternate}
-body:not(:has(#motion-toggle[aria-pressed=true])) .music-band summary:is(:hover,:focus-visible) .score-phrase g{animation-duration:2.8s!important}
-@keyframes phrase-hop{0%,36%,100%{opacity:.48;transform:translateY(0)}8%{opacity:1;transform:translateY(-5px) rotate(-6deg);filter:drop-shadow(0 0 3px currentColor)}18%{transform:translateY(2px) rotate(3deg);opacity:.8}26%{transform:translateY(-1px)}}
+body:not(:has(#motion-toggle[aria-pressed=true])) .music-band summary:is(:hover,:focus-visible) .score-phrase g{animation-duration:4.2s!important}
+@keyframes phrase-hop{0%,36%,100%{opacity:.58;transform:translateY(0)}12%{opacity:.84;transform:translateY(-2px) rotate(-3deg)}23%{transform:translateY(.75px)}}
 @keyframes pluck{from{transform:translateY(-.65px);opacity:.54}to{transform:translateY(.65px);opacity:1}}
 }
 body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animation:none!important}
