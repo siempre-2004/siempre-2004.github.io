@@ -608,7 +608,8 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
             <button type="button" data-jump hidden>↑</button>
             <button type="button" data-lane="1">→</button>
           </span>
-          <button type="button" class="sport-action">开始</button>
+          <button type="button" class="sport-action" aria-keyshortcuts="Space">击球</button>
+          <button type="button" data-smash aria-keyshortcuts="S">跳跃扣杀</button>
           <span class="kick-choices" hidden>
             <button type="button" data-kick="1"></button>
             <button type="button" data-kick="2"></button>
@@ -633,7 +634,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   <script defer src="./fox-trail.js?v=1"></script>
   <script defer src="./fox-guide.js?v=1"></script>
   <script src="./dongjing.js?v=bianjing1" defer></script>
-<script src="./sport-break.js?v=freeplay3" defer></script><script>
+<script src="./sport-break.js?v=footwork4" defer></script><script>
 (()=>{
  const main=document.getElementById('portrait-talk'),starLink=document.getElementById('beichen-entry');
  function sync(){
