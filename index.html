@@ -140,6 +140,58 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
   #work .kingdoms-cover-card::before {transition:none}
 }
 </style>
+<style id="dj-home-notes">
+#in-progress .dj-heading {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(2rem,6vw,6rem);
+  align-items:center;
+  padding-block:clamp(2.3rem,4.2vw,4.25rem) clamp(1.8rem,3.4vw,3.5rem);
+}
+#in-progress .dj-heading>* { min-width:0 }
+#in-progress .dj-setting {
+  font:500 clamp(.74rem,.9vw,.86rem)/1.6 var(--mono);
+  color:var(--dj-accent); letter-spacing:.08em; margin:0 0 1rem;
+}
+#current-project-title:lang(en) {
+  font-size:clamp(2.35rem,5.6vw,5.3rem); letter-spacing:-.04em;
+  line-height:1.02; overflow-wrap:normal; text-wrap:balance;
+}
+#current-project-title span { white-space:nowrap }
+#in-progress .dj-introduction>.dj-hook {
+  font:400 clamp(1.35rem,1.9vw,1.9rem)/1.3 var(--serif);
+  color:var(--ink); text-wrap:balance; margin-bottom:.8rem;
+}
+#in-progress .dj-introduction>p[data-i18n=djIntro] {
+  max-width:58ch; font-size:clamp(.96rem,1.12vw,1.1rem); line-height:1.74; text-wrap:pretty;
+}
+#in-progress .dj-introduction>.dj-tools { font-size:.76rem; margin-top:1.15rem }
+#dj-progress { margin-block:clamp(2.75rem,5vw,5rem) clamp(3.25rem,6vw,6rem) }
+#dj-progress header { gap:.65rem 1.4rem; align-items:baseline; padding:0 0 1.3rem }
+#dj-progress h3 { margin:0; line-height:1.2 }
+#dj-progress time { font:400 .8rem/1.6 var(--mono); letter-spacing:.025em }
+#dj-progress article {
+  grid-template-columns:minmax(0,1fr) minmax(0,2.16fr);
+  gap:clamp(1.5rem,4vw,4rem); align-items:baseline;
+  padding-block:clamp(1.25rem,2vw,2rem);
+}
+#dj-progress h4 {
+  display:flex; align-items:baseline; gap:clamp(.85rem,1.5vw,1.55rem);
+  font:400 clamp(1.44rem,2.28vw,2.12rem)/1.2 var(--serif); margin:0;
+  letter-spacing:-.015em; text-wrap:balance; color:var(--ink);
+}
+#dj-progress .dj-no { font:400 .78rem/1.4 var(--mono); letter-spacing:.07em; color:var(--dj-accent) }
+#dj-progress p { margin:0; max-width:66ch; font-size:clamp(.98rem,1.14vw,1.1rem); line-height:1.72; text-wrap:pretty }
+#dj-progress h4:lang(zh),#dj-progress h3:lang(zh) { font-family:var(--serif); letter-spacing:.04em }
+#dj-progress p:lang(zh),#in-progress .dj-introduction>p[data-i18n=djIntro]:lang(zh) { line-height:1.94; max-width:39em }
+@media(max-width:760px){
+  #in-progress .dj-heading { grid-template-columns:minmax(0,1fr); gap:1.45rem; padding-block:1.9rem 1.6rem }
+  #in-progress .dj-setting { margin-bottom:.7rem; letter-spacing:.045em }
+  #current-project-title:lang(en) { font-size:clamp(2rem,11.65vw,3.7rem) }
+  #dj-progress article { grid-template-columns:minmax(0,1fr); gap:.7rem; padding-block:1.35rem }
+  #dj-progress header { padding-bottom:1rem }
+  #dj-progress time { font-size:.74rem }
+}
+</style>
 <style id="dj-scroll-style">
 #in-progress{z-index:5}
 .dj-scroll{display:block;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
@@ -568,8 +620,15 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="current-project" id="in-progress" aria-labelledby="current-project-title"><div class="wrap">
       <div class="dj-topline"><span class="eyebrow" data-i18n="currentEyebrow">CURRENTLY BUILDING / PERSONAL PROJECT</span><span class="dj-status"><i aria-hidden="true"></i><span  data-i18n="currentStatus">In development</span></span></div>
       <div class="dj-heading">
-        <div><p class="dj-english-name">THE DREAM OF DONGJING</p><h2 id="current-project-title" data-i18n="currentTitle">Dongjing Menghua Lu</h2><p class="dj-hook" data-i18n="djHook">The best of times, the worst of times.</p></div>
-        <div class="dj-introduction"><p  data-i18n="djIntro">A semi-sandbox RPG set in Bianjing in 1119. You see the Northern Song capital through the eyes of an ordinary resident, with room to wander between story events. I’m connecting the streets and character interactions into a playable demo.</p><p class="dj-tools" data-i18n="currentType">UE5.8 · C++ / Blueprint · Blender</p></div>
+        <div>
+          <p class="dj-setting" data-i18n="djSetting">Bianjing, 1119 · Northern Song China</p>
+          <h2 id="current-project-title" data-i18n="currentTitle">Dongjing <span>Menghua Lu</span></h2>
+        </div>
+        <div class="dj-introduction">
+          <p class="dj-hook" data-i18n="djHook">Four people sat down to eat. Why does the bill say eight?</p>
+          <p data-i18n="djIntro">I’m making a single-player RPG about earning a living in the Song capital. You can ride out to Rainbow Bridge or pick up an odd job at Fengle Tavern. Shen Erniang wants you to look into a bill. I’d start by talking to Suqiu. She served the tea.</p>
+          <p class="dj-tools" data-i18n="currentType">Unreal Engine 5.8 · C++ / Blueprints · Blender</p>
+        </div>
       </div>
       <div class="dj-river" id="song-dragon">
         <a class="dj-scroll" id="song-scroll" href="./dongjing-devlog/en.html?v=0be5435" aria-label="Open The Dream of Dongjing development journal">
@@ -579,12 +638,31 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
           <span class="dj-scroll-cue">Open the devlog ↗</span>
         </a>
       </div>
-      <section id="dj-progress" class="dj-journal">
-        <header><h3 data-i18n="djJournal">Development journal</h3><time datetime="2026-12-09">2026.12.09</time></header>
-        <article><span class="dj-stat">V009</span><div><h4 data-i18n="djNpc">Starting and stopping in character</h4><p data-i18n="djNpcBody">Each character now has a start-and-stop animation. In a separate test level, I reviewed the transitions at normal speed and measured foot sliding over a 21-metre walk on level ground. These animations are still in testing.</p></div></article>
-        <article><span class="dj-stat">2.69 km</span><div><h4 data-i18n="djRoads">Walking the city walls</h4><p data-i18n="djRoadsBody">From the northern barbican, the streets lead to Zhou Bridge. I added about 2.69 km of roads and tested three routes on foot, including a loop along all four city walls.</p></div></article>
-        <article><span class="dj-stat">丰乐楼</span><div><h4 data-i18n="djDistricts">From Fengle Tavern to the Imperial Academy</h4><p data-i18n="djDistrictsBody">A stage stands off the forecourt of Fengle Tavern. A new street leads to the Imperial Academy, with lecture halls, student quarters and a three-storey library. Booksellers and ink shops line the neighbouring lanes.</p></div></article>
-        <article><span class="dj-stat">8,712 m²</span><div><h4 data-i18n="djPalaces">Inside the palace gardens</h4><p data-i18n="djPalacesBody">Moving the rear palace wall opened up 8,712 m². Courtyard gates now lead to a seven-bay hall, two side halls and a waterside study. I tested five walking routes through the expanded grounds.</p></div></article>
+      <section id="dj-progress" class="dj-journal" aria-labelledby="dj-notes-title">
+        <header>
+          <h3 id="dj-notes-title" data-i18n="djJournal">Development notes</h3>
+          <time datetime="2026-12-24" data-i18n="djLogDate">December 24, 2026</time>
+        </header>
+        <article>
+          <h4><span class="dj-no" aria-hidden="true">01</span><span data-i18n="djTavern">Fengle Tavern</span></h4>
+          <p data-i18n="djTavernBody">The tavern quest now branches when you turn in the bill. I’ve gone through the dialogue for all five characters. Shen Erniang, Suqiu and Gu Sanlang are first up for voice tests.</p>
+        </article>
+        <article>
+          <h4><span class="dj-no" aria-hidden="true">02</span><span data-i18n="djMarket">The market</span></h4>
+          <p data-i18n="djMarketBody">You can now befriend 14 people at the market. I keep thinking about what happens the next time you pass a stall. If you helped the owner out yesterday, how should they greet you today?</p>
+        </article>
+        <article>
+          <h4><span class="dj-no" aria-hidden="true">03</span><span data-i18n="djYards">The courtyards</span></h4>
+          <p data-i18n="djYardsBody">I’ve furnished twelve courtyards in the south of the city. The lamps are in, but nobody lives there yet. I’ll start with a teahouse, an inn and a family home, working out who comes and goes throughout the day.</p>
+        </article>
+        <article>
+          <h4><span class="dj-no" aria-hidden="true">04</span><span data-i18n="djBridge">Rainbow Bridge</span></h4>
+          <p data-i18n="djBridgeBody">I’ve crossed the bridge both ways on foot and on horseback, testing the railings as I went. Down on the Bian River, I’ve added six types of boats and tested how they pass one another.</p>
+        </article>
+        <article>
+          <h4><span class="dj-no" aria-hidden="true">05</span><span data-i18n="djGate">The north gate</span></h4>
+          <p data-i18n="djGateBody">The first siege prototype is a small skirmish outside the north gate, with eight Song soldiers facing twelve Jin troops. For now, I have to launch it separately.</p>
+        </article>
       </section>
       <div id="dj-media">
 <section><h4><small>01</small><span class="hz">北门晨光，长街人影</span><span class="he">Morning at the north gate</span></h4><div class="dpair">
@@ -676,7 +754,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
-  <script src="./content.js?v=travel-2" defer></script>
+  <script src="./content.js?v=bianjing-notes-1224" defer></script>
   <script src="./world.js?v=facets8" defer></script>
   <script src="./ambient.js?v=scroll2" defer></script>
   <script src="./covers.js" defer></script>
