@@ -495,6 +495,21 @@ body:not(:has(#motion-toggle[aria-pressed=true])) .music-band .score-lines line{
 @keyframes pluck{from{transform:translateY(-.65px);opacity:.54}to{transform:translateY(.65px);opacity:1}}
 }
 body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animation:none!important}
+/* Keep the crescent with the initials and give both languages a single-line header. */
+@media(max-width:550px){
+  .header.wrap{gap:8px}
+  .header .brand-name{display:none}
+  .header .brand-symbol,.header nav,.header .contact-nav{white-space:nowrap;flex-shrink:0}
+  .header nav{gap:9px}
+  .header .contact-nav{gap:5px;font-size:12px;padding:8px 11px}
+}
+@media(max-width:475px){.header nav>a:first-child{display:none}}
+@media(max-width:365px){
+  .header .brand-symbol{font-size:32px}
+  .header nav{gap:5px}
+  .header .contact-nav{padding:8px 9px}
+  .header .contact-nav>span:last-child{display:none}
+}
 </style><link rel="stylesheet" href="./playground.css?v=curves-27e"><link rel="stylesheet" href="./curve-editor.css?v=curves-27e">
 </head>
 <body>
@@ -757,7 +772,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
   <script src="./content.js?v=curves-27e" defer></script>
   <script src="./world.js?v=facets8" defer></script>
-  <script src="./ambient.js?v=scroll2" defer></script>
+  <script src="./ambient.js?v=quiet-27f" defer></script>
   <script src="./covers.js" defer></script>
   <script src="./prairie-cover.js?v=meadow1" defer></script>
   <script defer src="./surface.js?v=curves-27e"></script>

@@ -14,7 +14,7 @@
   const blocked = (x, y) => zones.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
   function measure() {
     // Leave the artwork and reading areas clear; particles occupy the spaces between them.
-    zones = [...document.querySelectorAll('.header,.footer,.level-view,.fox-walker,.dj-scroll,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
+    zones = [...document.querySelectorAll('.header,.footer,.level-view,#game-lab,.cg-editor,.cg-legacy,.fox-walker,.dj-scroll,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
       .filter(el => el.getClientRects().length)
       .map(el => { const r = el.getBoundingClientRect(); return {left:r.left-7, top:r.top-5, right:r.right+7, bottom:r.bottom+5}; });
     measured = true;
@@ -357,6 +357,7 @@
   // One passing object at a time, timed in visible, unpaused scene seconds.
   let visitor=null, nextVisit=rand(4,8), burst=null;
   const mouseSky=matchMedia('(any-pointer:fine)');
+  const interactivePage=!!document.querySelector('#game-lab, body[data-project="mesh"]');
   function skySvg(content){
     const el=document.createElementNS(ns,'svg');
     el.setAttribute('aria-hidden','true');
@@ -374,6 +375,7 @@
     const tail=gem?'<path fill="none" stroke="#a2cfb4" opacity=".48" stroke-width=".8" d="M-7 -1 Q-30 -4 -61 1M-9 2 Q-25 1 -39 5"/>':
     '<path fill="#d8823940" d="M-5 -9Q-26 -6 -72 3Q-30 1 -6 9Z"/><path fill="#f6ad5e88" d="M-8 -5L-45 2 -7 5Z"/>'+Array.from({length:17},(_,i)=>'<circle fill="#ffc071" opacity="'+rand(.23,.8)+'" cx="'+(-11-i*3.8)+'" cy="'+rand(-7,7)+'" r="'+rand(.4,1.4)+'"/>').join('');
     const el=skySvg('<g>'+tail+'</g><g>'+body+'</g>');
+    if(interactivePage)el.style.transition='opacity 160ms ease';
     const core=el.lastElementChild;
     core.style.filter=gem?'drop-shadow(0 0 5px #91e2b980)':'drop-shadow(0 0 3px #df9e65)';
     visitor={el,gem,dir,start:time,duration:rand(10,13),y0:rand(.14,.42),drop:rand(.13,.27),x:0,y:0};
@@ -385,6 +387,10 @@
       const v=visitor,t=(time-v.start)/v.duration;
       v.x=v.dir===1?-30+t*(width+60):width+30-t*(width+60);
       v.y=height*(v.y0+v.drop*t*t);
+      if(interactivePage){
+        v.behind=blocked(v.x,v.y)||blocked(v.x+18,v.y)||blocked(v.x-18,v.y);
+        v.el.style.opacity=v.behind?'.1':'1';
+      }
       v.el.style.transform='translate('+v.x+'px,'+v.y+'px)';
       const angle=Math.atan2(height*2*v.drop*t,v.dir*(width+60))*180/Math.PI;
       v.el.firstElementChild.setAttribute('transform','rotate('+angle+')');
@@ -403,7 +409,7 @@
   }
   function sliceSky(a,x,y){
     const v=visitor;
-    if(!v)return;
+    if(!v||v.behind)return;
     const dx=x-a.x,dy=y-a.y,length=dx*dx+dy*dy;
     if(length<4)return;
     const along=Math.max(0,Math.min(1,((v.x-a.x)*dx+(v.y-a.y)*dy)/length));
