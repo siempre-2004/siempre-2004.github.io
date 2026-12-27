@@ -1,0 +1,42 @@
+#game-lab:not([hidden]){display:block;position:relative;margin-block:clamp(38px,6vw,92px);isolation:isolate}
+#game-lab .gl-top,#game-lab .gl-foot,#game-lab .gl-tabs,#game-lab .gl-links{display:flex;align-items:center}
+#game-lab .gl-top{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#game-lab h2{margin:0;font:normal clamp(28px,3vw,44px)/1.2 var(--serif);letter-spacing:-.04em}
+#game-lab h2::before{content:'✳';display:inline-block;color:#82a660;margin-right:.4em;font-size:.73em}
+#game-lab .gl-tabs{gap:clamp(16px,2.4vw,36px)}
+#game-lab button{background:none;color:inherit;padding:0;line-height:1.35;min-height:44px}
+#game-lab .gl-tabs button{font-size:clamp(13px,1.15vw,17px);border-bottom:2px solid transparent;opacity:.72}
+#game-lab .gl-tabs button[aria-pressed=true]{border-bottom-color:#82a660;opacity:1;font-weight:600}
+#game-lab .gl-tabs button:hover{opacity:1;border-bottom-color:currentColor}
+#game-lab .gl-stage{position:relative;background:#102e27;overflow:hidden;border-radius:6px;isolation:isolate}
+#game-lab canvas{width:100%;height:auto;aspect-ratio:7/3;display:block;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y;outline-offset:-5px}
+#game-lab canvas:focus-visible{outline:2px solid #c1f66b}
+#game-lab .gl-status{position:absolute;left:1.6%;top:3.6%;font:clamp(11px,1.08vw,16px)/1.4 var(--mono);letter-spacing:.015em;background:#10241fee;color:#e3f7b7;padding:.45em .8em;display:flex;align-items:center;gap:.65em;pointer-events:none;border-radius:2px}
+#game-lab .gl-status::before{content:'';width:.55em;height:.55em;border-radius:100%;background:#c1f66b;box-shadow:0 0 9px #c1f66b}
+#game-lab .gl-status[data-alert=true]{color:#ffdcad}
+#game-lab .gl-status[data-alert=true]::before{background:#ff985b;box-shadow:0 0 9px #ff985b}
+#game-lab .gl-pause{position:absolute;top:3%;right:1.45%;min-height:36px;width:36px;background:#10241fe6;color:#fffae7;border-radius:50%;font:600 16px/1 var(--mono)}
+#game-lab .gl-pause[hidden]{display:none}
+#game-lab .gl-pause:focus-visible{outline-color:var(--green)}
+#game-lab .gl-foot{gap:clamp(14px,2vw,28px);flex-wrap:wrap;margin-top:16px}
+#game-lab .gl-action{padding:10px 21px;background:var(--green);font-size:14px;color:#1c2a16;border-radius:24px;font-weight:600}
+#game-lab .gl-action:hover{background:#dbff97}
+#game-lab .gl-hint{margin:0;font-size:14px;max-width:44ch;line-height:1.45}
+#game-lab .gl-links{margin-left:auto;gap:18px;flex-wrap:wrap}
+#game-lab .gl-links a{font-size:14px;border-bottom:1px solid #91a77e;padding:5px 0}
+#game-lab .gl-links a:hover{border-color:currentColor}
+#game-lab .gl-links a:last-child{font-weight:600}
+@media(max-width:850px){
+  #game-lab .gl-hint{flex:1;min-width:145px;font-size:13px}
+  #game-lab .gl-links{width:100%;margin-left:0;justify-content:space-between;gap:10px}
+}
+@media(max-width:620px){
+  #game-lab .gl-tabs{width:100%;justify-content:space-between;gap:4px}
+  #game-lab .gl-top{gap:6px;margin-bottom:9px}
+  #game-lab .gl-stage{padding-top:38px}
+  #game-lab .gl-status{top:5px;left:4px;background:none}
+  #game-lab .gl-pause{top:1px;right:3px}
+  #game-lab .gl-foot{gap:12px}
+  #game-lab .gl-action{font-size:13px;padding:8px 14px}
+  #game-lab .gl-links a{font-size:13px}
+}

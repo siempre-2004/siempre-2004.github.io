@@ -7,38 +7,7 @@
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tagNames={'Team project':'团队项目','Level design':'关卡设计','Camera systems':'相机系统','Board game':'桌游','Game systems':'游戏系统','Cooperation':'合作机制','Geometry':'几何处理'};
   const tags=p=>p.tags.map(s=>`<span class="tag">${escape(lang==='zh'?(tagNames[s]||s):s)}</span>`).join('');
-  function meshArt(){
-    function project(x,y,lift=1) {
-      const z=lift*Math.exp(-2.8*(x-.15)**2-1.45*y*y);
-      return [300+122*x+67*y,210-23*x+45*y-107*z].map(v=>v.toFixed(1)).join(',');
-    }
-    function section(at,across,lift=1){
-      const pts=[];
-      for(let j=0;j<=44;j++){
-        const u=-1.4+j*2.8/44;
-        pts.push(across?project(u,at,lift):project(at,u,lift));
-      }
-      return 'M'+pts.join(' L');
-    }
-    const net=[],trace=[],base=[];
-    for(let i=0;i<=26;i++){
-      const v=-1.4+i*2.8/26;
-      net.push(section(v,true),section(v,false));
-      if(i%3===0)trace.push('<path pathLength="100" d="'+section(v,true)+'"/>');
-      if(i%4===0)base.push(section(v,true,0),section(v,false,0));
-    }
-    const crest=project(.15,0),origin=project(.15,0,0);
-    const [cx,cy]=crest.split(',');
-    return `<svg viewBox="0 0 600 360" class="surface-plot" aria-hidden="true" fill="none">
-      <path class="surface-base" d="${base.join(' ')}"/>
-      <path class="surface-net" d="${net.join(' ')}"/>
-      <g class="surface-sweep">${trace.join('')}</g>
-      <path class="surface-depth" d="M${origin} L${crest}"/>
-      <path class="surface-ridge" d="${section(0,true)}"/>
-      <circle class="surface-ring" cx="${cx}" cy="${cy}" r="10"/>
-      <circle class="surface-point" cx="${cx}" cy="${cy}" r="3.4"/>
-    </svg>`;
-  }
+  function meshArt(){return '<canvas class="cg-cover" aria-hidden="true"></canvas>';}
   function coverSignal(id){
     if(id==='prairie')return '<canvas class="eco-cover" width="416" height="234" aria-hidden="true"></canvas>';
     if(id==='skytiles')return '<div class="sky-cover-new" aria-hidden="true"><div class="sky-cover-world"></div></div>';
@@ -69,9 +38,10 @@
     appearance?.disconnect();
     let additionalStarted=false;
     $('#project-grid').innerHTML=data.projects.filter(p=>filter==='all'||p.category===filter).map(p=>{
-      const group=p.additional&&!additionalStarted?`<div class="project-group-heading"><span class="eyebrow">${lang==='zh'?'更多作品 / ADDITIONAL WORK':'ADDITIONAL WORK'}</span><p>${lang==='zh'?'桌游规则、碰撞实验与几何处理。':'Tabletop rules, collision studies, and geometry.'}</p></div>`:'';
+      const group=p.additional&&!additionalStarted?`<div class="project-group-heading"><span class="eyebrow">${lang==='zh'?'更多作品 / ADDITIONAL WORK':'ADDITIONAL WORK'}</span><p>${lang==='zh'?'桌游规则和碰撞实验。':'Tabletop rules and collision studies.'}</p></div>`:'';
       if(p.additional)additionalStarted=true;
       return `${group}<article class="project ${p.additional?'supporting':'main-work'} ${p.featured?'featured':''}" data-project="${p.id}"><a class="project-image ${p.art?'mesh-art':''} ${p.cover?'project-cover':''}" href="${escape(p.caseStudy)}" aria-label="${escape(p.caseLabel?.[lang]||tr('viewProject'))}: ${escape(p.title[lang])}" ${p.art?'':'data-label="'+escape(p.title[lang])+'"'}>${['prairie','skytiles'].includes(p.id)?'':p.composition?window.renderProjectCover(p.composition,'./',p.alt[lang]):p.art?meshArt():`<img src="./${escape(p.image)}" alt="${escape(p.alt[lang])}" loading="lazy" width="900" height="600" style="object-position:${escape(p.imagePosition||'50% 50%')}"><span class="image-fade"></span>`}${coverSignal(p.id)}<span class="image-number">${p.n}</span><span class="image-action" aria-hidden="true">↗</span></a><div class="project-copy"><div class="project-meta"><span>${escape(p.type[lang])}</span>${p.featured?'<span>'+ (lang==='zh'?'重点项目':'FEATURED') +'</span>':''}</div><h3><a href="${escape(p.caseStudy)}">${escape(p.title[lang])}</a></h3><p class="project-description">${escape(p.description[lang])}</p><div class="tags">${tags(p)}</div><div class="project-links"><a href="${escape(p.caseStudy)}">${escape(p.caseLabel?.[lang]||tr('caseStudy'))} ↗</a>${p.repo?external(p.repo,tr('code')):''}${p.originalSite?external(p.originalSite,tr('lastYear'),p.originalHint?.[lang]):''}</div></div></article>`;}).join('');
+    window.mountCurveCover?.(grid.querySelector(".cg-cover"));
     meadow?.attach(grid.querySelector('.eco-cover'));
     grid.querySelectorAll('.project').forEach(card => appearance?.observe(card));
     grid.querySelectorAll('.sky-cover-new').forEach(cover=>skyVisibility?skyVisibility.observe(cover):cover.classList.add('is-playing'));

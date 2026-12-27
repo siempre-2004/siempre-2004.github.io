@@ -1882,57 +1882,56 @@ window.PROJECT_DETAILS = [
       "en": "Curve-guided Mesh Editing"
     },
     "kicker": {
-      "zh": "几何处理 / Python / 优化基线",
-      "en": "GEOMETRY PROCESSING / PYTHON / OPTIMIZATION BASELINE"
+      "en": "GEOMETRY / NUMPY + JAVASCRIPT",
+      "zh": "几何处理 / NUMPY + JAVASCRIPT"
     },
     "summary": {
-      "zh": "移动一条曲线，观察周围曲面怎样响应。",
-      "en": "Move a curve and inspect how its surrounding surface responds."
+      "en": "Pull the orange curve. How far should the rest of the sheet follow?",
+      "zh": "拉一下橙色的曲线，旁边的顶点该跟着移动多少？"
     },
     "intro": {
-      "zh": "一个用于探索局部网格变形的早期原型。根据编辑后的目标曲线优化顶点位置，同时约束曲线误差、边界漂移和不平滑位移。",
-      "en": "An early prototype for local mesh deformation. Vertex positions are optimized to follow an edited curve while penalizing curve error, boundary drift, and rough displacement."
+      "en": "I wanted a way to pull up a ridge without dragging the entire surface with it. The tricky part was deciding what “smooth” meant. A small change to that rule can move the peak away from my cursor.",
+      "zh": "我想拉起一道山脊，又不想把整张网格都带起来。难的是怎么定义“平滑”。改一下这个条件，最高点就可能跑到鼠标以外的地方。"
     },
     "hero": "assets/projects/mesh-study.svg",
     "heroCaption": {
-      "zh": "局部曲面变形的解析示意图；不是仓库求解器的运行截图。",
-      "en": "An analytic illustration of local surface deformation, separate from the repository solver."
+      "en": "Initial grid study",
+      "zh": "初始网格示意"
     },
     "tags": [
-      "Python",
-      "Streamlit",
-      "Geometry",
-      "Optimization"
+      "JavaScript",
+      "NumPy",
+      "Geometry"
     ],
     "facts": [
       {
         "title": {
-          "zh": "当前实现",
-          "en": "CURRENT IMPLEMENTATION"
+          "en": "Mesh",
+          "zh": "网格"
         },
         "text": {
-          "zh": "逐实例几何优化基线",
-          "en": "Per-instance geometry optimization baseline"
+          "en": "289 vertices · 512 triangles",
+          "zh": "289 个顶点，512 个三角面"
         }
       },
       {
         "title": {
-          "zh": "当前输入",
-          "en": "CURRENT INPUT"
+          "en": "Variable",
+          "zh": "变量"
         },
         "text": {
-          "zh": "平面网格与固定曲线索引",
-          "en": "A flat grid and fixed curve indices"
+          "en": "Vertical offset at each vertex",
+          "zh": "每个顶点的竖向位移"
         }
       },
       {
         "title": {
-          "zh": "展示方式",
-          "en": "INTERFACE"
+          "en": "Output",
+          "zh": "输出"
         },
         "text": {
-          "zh": "Streamlit 参数与 3D 视图",
-          "en": "Streamlit parameters and 3D views"
+          "en": "Wavefront OBJ · Z up",
+          "zh": "Wavefront OBJ，Z 轴朝上"
         }
       }
     ],
@@ -1940,58 +1939,32 @@ window.PROJECT_DETAILS = [
       {
         "id": "method",
         "title": {
-          "zh": "把编辑目标变成优化条件",
-          "en": "Turn an edit into optimization conditions"
+          "en": "Why the peak moves",
+          "zh": "峰顶怎么跑远了"
         },
         "lead": {
-          "zh": "把需要移动的曲线作为目标，同时控制周围表面的变形方式。当前实现每次为输入求解顶点位置。",
-          "en": "Use the edited curve as a target while controlling how the surrounding surface deforms. The current implementation optimizes vertex positions for each input."
-        },
-        "flow": {
-          "zh": [
-            "设定目标曲线",
-            "计算几何误差",
-            "约束边界与平滑性",
-            "优化顶点位置",
-            "查看变形结果"
-          ],
-          "en": [
-            "Set a target curve",
-            "Measure geometric error",
-            "Constrain boundaries and smoothness",
-            "Optimize vertices",
-            "Inspect the result"
-          ]
+          "en": "Choose “Try an overshoot”. The second interior row gets a target lift of 0.30. Both ends are on the pinned perimeter. Switch between the two models and watch the peak offset.",
+          "zh": "点击“试试边缘过冲”。把靠近边界的第 2 行抬高 0.30，外圈固定。来回切换两种平滑模型，看最大位移怎么变。"
         },
         "cards": [
           {
             "title": {
-              "zh": "曲线误差",
-              "en": "Curve error"
+              "en": "Edge tension · 0.29670",
+              "zh": "边张力 · 0.29670"
             },
             "text": {
-              "zh": "让网格中的曲线接近用户设定的目标曲线。",
-              "en": "Bring the curve on the grid toward the requested target."
+              "en": "Neighbouring vertices pay a cost for moving by different amounts. The offset falls away from the guide.",
+              "zh": "相邻顶点的位移差越大，代价越高。离控制线越远，位移越小。"
             }
           },
           {
             "title": {
-              "zh": "边界漂移",
-              "en": "Boundary drift"
+              "en": "Laplacian bending · 0.41548",
+              "zh": "拉普拉斯弯曲 · 0.41548"
             },
             "text": {
-              "zh": "限制外围顶点的移动，减少局部编辑对远处区域的影响。",
-              "en": "Limit movement at the boundary to reduce effects away from the edit."
-            }
-          },
-          {
-            "title": {
-              "zh": "位移平滑",
-              "en": "Displacement smoothness"
-            },
-            "text": {
-              "zh": "约束相邻区域的位移变化，避免表面出现过于突兀的变化。",
-              "en": "Penalize rough displacement changes between neighboring regions."
+              "en": "Now each offset is compared with its neighbours’ average, weighted by degree. A sharp turn at the guide is expensive. The surface keeps rising before it bends back down.",
+              "zh": "现在比较每个顶点的位移和相邻点的平均位移，并按邻点数量加权。在控制线处突然转弯的代价很高，曲面会再往上走一段才折回来。"
             }
           }
         ]
@@ -1999,32 +1972,32 @@ window.PROJECT_DETAILS = [
       {
         "id": "scope",
         "title": {
-          "zh": "目前做到哪里",
-          "en": "Current scope"
+          "en": "What happens during a drag",
+          "zh": "拖动时，程序在算什么"
         },
         "lead": {
-          "zh": "当前使用平面网格和固定曲线索引，便于先检查优化过程。真实网格导入、把自由笔画映射到表面、按测地距离选取局部区域，以及学习式位移预测，都是后续方向。",
-          "en": "The baseline uses a flat grid with fixed curve indices to keep topology simple. Real-mesh loading, mapping a stroke to surface vertices, selecting a local region by geodesic distance, and learned displacement prediction are future directions."
+          "en": "I solve for 289 vertical offsets on a fixed grid. Each row has 17 samples. The guide and the soft boundary each carry a weight of 40. Switching on pins fixes every perimeter offset at zero.",
+          "zh": "这个编辑器只处理固定拓扑的高度场，每行 17 个采样点。目标曲线和软边界的误差权重都是 40。固定边界后，外圈所有顶点的位移严格为零。"
         },
         "cards": [
           {
             "title": {
-              "zh": "已有基线",
-              "en": "Existing baseline"
+              "en": "In the browser",
+              "zh": "浏览器里"
             },
             "text": {
-              "zh": "逐实例优化顶点位置；通过 Streamlit 调整参数并旋转 3D 视图。",
-              "en": "Optimize vertices for each instance, adjust parameters, and rotate the 3D views in Streamlit."
+              "en": "The four-neighbour grid produces a banded matrix. I cache its Cholesky factor until the row, weights, boundary or model changes. Dragging a handle only changes the right-hand side.",
+              "zh": "四邻域连接让矩阵的非零项集中在对角线附近。选定行、权重、边界和模型后，只做一次带状 Cholesky 分解。继续拖动只需更新方程右侧并回代。"
             }
           },
           {
             "title": {
-              "zh": "后续评估",
-              "en": "Future evaluation"
+              "en": "In Python",
+              "zh": "Python 里"
             },
             "text": {
-              "zh": "在接入真实网格后比较局部形状保持与交互延迟，再评估新的求解方式。",
-              "en": "After real-mesh integration, evaluate local shape preservation and latency before comparing additional approaches."
+              "en": "NumPy solves the same system directly. Compare the three preset profiles in both versions. Freehand edits are specific to the browser. The Streamlit version also plots a cross-section.",
+              "zh": "NumPy 直接求解同一个方程组。三个预设曲线可以两边对照。自由拖动在网页里，剖面图在 Streamlit 里。"
             }
           }
         ]
@@ -2032,13 +2005,13 @@ window.PROJECT_DETAILS = [
       {
         "id": "run",
         "title": {
-          "zh": "运行原型",
-          "en": "Run the prototype"
+          "en": "Run the Python editor",
+          "zh": "运行 Python 编辑器"
         },
         "code": "python -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\nstreamlit run app.py",
         "lead": {
-          "zh": "克隆下方仓库后，在项目目录运行这些命令，再打开终端给出的本地地址。",
-          "en": "Clone the repository below, run these commands in its directory, and open the local URL printed by Streamlit."
+          "en": "From the repository folder on macOS or Linux, run these commands. On Windows, use .venv\\\\Scripts\\\\Activate.ps1 for the second line.",
+          "zh": "在 macOS 或 Linux 的仓库目录下运行这些命令。Windows 下把第二行换成 .venv\\\\Scripts\\\\Activate.ps1。"
         }
       }
     ],
@@ -2049,9 +2022,15 @@ window.PROJECT_DETAILS = [
           "zh": "查看代码与运行说明",
           "en": "Code and run instructions"
         }
+      },
+      {
+        "url": "https://github.com/siempre-2004/curve-guided-mesh-editing/fork",
+        "label": {
+          "en": "Fork the editor",
+          "zh": "Fork 这个编辑器"
+        }
       }
     ],
     "videos": []
   }
 ];
-

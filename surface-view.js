@@ -1,0 +1,105 @@
+// Orthographic mesh renderer. Draw back to front so a fold can hide its far side.
+(() => {
+  'use strict';
+  const M=typeof module!=='undefined'&&module.exports?require('./surface.js'):window.CurveSurface;
+  const {sin,cos,hypot,abs,min,max}=Math;
+  const clamp=(n,lo=0,hi=1)=>max(lo,min(hi,n));
+  function project(pose,edit,w,h){
+    const {yaw,pitch}=pose,a=cos(yaw),b=sin(yaw),c=cos(pitch),s=sin(pitch);
+    function rotate([x,y,z]){
+      const along=b*x+a*y;
+      return [a*x-b*y,-along*s-z*c,along*c-z*s];
+    }
+    const raw=edit.vertices.map(rotate);
+    const x=raw.map(p=>p[0]),y=raw.map(p=>p[1]);
+    const vmin=min(-.85,...y),vmax=max(.85,...y);
+    const scale=min(.86*w/max(2.42,max(...x)-min(...x)),.82*h/(vmax-vmin));
+    const dx=w*.5,dy=h*.505-scale*(vmax+vmin)/2;
+    const screen=([x,y,d])=>[dx+scale*x,dy+scale*y,d];
+    return {points:raw.map(screen),scale,loc:p=>screen(rotate(p)),vertical:scale*c};
+  }
+  function line(ctx,pts,stroke,width=1,close=false){
+    ctx.beginPath();for(const p of pts)ctx.lineTo(p[0],p[1]);
+    if(close)ctx.closePath();
+    ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
+  }
+  function spot(ctx,[x,y],r,ink){
+    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  const shade=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*clamp(t));
+  const color=p=>'rgb('+p.map(x=>Math.round(clamp(x,0,255))).join(',')+')';
+  function tint([i,j,k],vertices,pose,strain,heat) {
+    const [x,y,z]=vertices[i],[X,Y,Z]=vertices[j],[u,v,w]=vertices[k];
+    const nx=(Y-y)*(w-z)-(Z-z)*(v-y),ny=(Z-z)*(u-x)-(X-x)*(w-z),nz=(X-x)*(v-y)-(Y-y)*(u-x);
+    const inv=1/hypot(nx,ny,nz),a=cos(pose.yaw),b=sin(pose.yaw);
+    const r=(nx*a-ny*b)*inv,f=(nx*b+ny*a)*inv,h=nz*inv;
+    const incidence=clamp(-f*cos(pose.pitch)+h*sin(pose.pitch));
+    // Broad skylight, cool strip reflection and warm grazing light.
+    const diffuse=clamp(.65*h+.56*f-.55*r);
+    const lobe=clamp(.97*h-.18*r-.13*f)**48;
+    const rim=(1-incidence)**3;
+    const strip=Math.exp(-((f+.42*r-.13)**2)*132);
+    const d=(strain[i]+strain[j]+strain[k])/3;
+    let base=heat?shade([53,74,78],d>=0?[255,139,56]:[55,151,255],abs(d)/.5)
+      :shade([10,37,42],[99,183,148],diffuse*.87+.065*sin(3*x+2*y));
+    if(!heat){
+      base=shade(base,[13,64,69],clamp(.47-f-.55*r)*.75);
+      base=shade(base,[208,249,204],max(.87*strip,.6*lobe));
+      base=shade(base,[250,182,98],clamp(-r*.6+1.18*f-.24+rim)*.95);
+    }
+    return color(shade(base,[221,255,225],rim*.3));
+  }
+  function draw(ctx,w,h,edit,pose){
+    const {points,scale,loc,vertical}=project(pose,edit,w,h);
+    const size=clamp(w/750,.68,1.4);
+    ctx.save();ctx.clearRect(0,0,w,h);
+    ctx.lineJoin='round';ctx.lineCap='round';
+    const aura=ctx.createRadialGradient(w/2,h*.45,0,w/2,h*.45,w*.66);
+    aura.addColorStop(0,'#1b3934');aura.addColorStop(.72,'#0e201f');aura.addColorStop(1,'#0c191a');
+    if(!pose.cutout){ctx.fillStyle=aura;ctx.fillRect(0,0,w,h)}
+    for(let n=-6;n<=6;n++){
+      for(const flip of [true,false]){
+        const end=l=>loc(flip?[n/4,l,-.42]:[l,n/4,-.42]);
+        if(!pose.cutout)line(ctx,[end(-1.5),end(1.5)],n===0?'#99ccb732':'#add9b712',size*.84);
+      }
+    }
+    const shadow=ctx.createRadialGradient(w/2,h*.67,h*.09,w/2,h*.67,w*.39);
+    shadow.addColorStop(0,pose.cutout?'#06131455':'#061314ba');shadow.addColorStop(1,'#0a161700');
+    ctx.fillStyle=shadow;ctx.fillRect(0,0,w,h);
+    const depth=face=>points[face[0]][2]+points[face[1]][2]+points[face[2]][2];
+    const tris=M.faces.slice().sort((a,b)=>depth(b)-depth(a));
+    const guide=edit.row*17;
+    const wire=pose.wire!==false;
+    for(const face of tris){
+      const pts=face.map(i=>points[i]);
+      const fill=tint(face,edit.vertices,pose,edit.dz,pose.heat);
+      line(ctx,pts,fill,1.1,true);ctx.fillStyle=fill;ctx.fill();
+      if(wire){
+        line(ctx,pts,'#0423275c',size*.76,true);
+        const [p,q,r]=pts;
+        line(ctx,face[1]-face[0]===1?[q,p,r]:[p,q,r],'#d2fff45a',size*.95);
+      }
+      if(face[0]>=guide&&face[0]<guide+16&&face[1]-face[0]===1)
+        line(ctx,pts.slice(0,2),'#f6dcc0',size*2);
+    }
+    for(const i of M.perimeter)if(i%2===0)spot(ctx,points[i],1.65*size,edit.pinned?'#f3c088':'#e8ffe29c');
+    const trace=points.slice(guide,guide+17);
+    const handles=edit.target.map((val,i)=>{
+      const [x,y,z]=M.grid[guide+i];return loc([x,y,z+val]);
+    });
+    ctx.save();ctx.setLineDash([3,5]);
+    line(ctx,handles,'#fbedd5',1.45*size);ctx.restore();
+    line(ctx,trace,'#652e18',4.1*size);
+    line(ctx,trace,'#ffb25d',2.45*size);
+    for(let i=0;i<17;i++){
+      const p=handles[i],hot=i===pose.hot;
+      const r=size*(hot?8:i===8?6:i%4===0?4.7:2);
+      if(i%4===0||hot){spot(ctx,p,r+1.6*size,'#4e331f');spot(ctx,p,r,'#ffae5d');}
+      spot(ctx,p,r*.57,'#fff6d8');
+    }
+    ctx.restore();return {points,scale,vertical,loc,handles};
+  }
+  const api={draw,project,tint};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else window.SurfaceView=api;
+})();
