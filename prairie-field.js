@@ -38,7 +38,8 @@
     <g class="agent"><ellipse cy="1" rx="8" ry="5.6" fill="#eee6c9" stroke="#4b5240"/><path d="M-5 5v3m8-3v3" stroke="#4b5240" stroke-width="2"/><circle cx="7" cy="0" r="3.5" fill="#505646"/></g>
     <g class="wolf" fill="#ba774f"><path d="M-8 1l-6-5 2 8 6 1 9 1 5-4 5-1-4-3-1-4-4 3-11-1z"/></g></svg>
     <div class="state-track">${names.map(n=>'<span>'+n+'</span>').join('')}<i aria-hidden="true">▴</i></div>
-    <div class="field-controls"><button type="button" class="threat"></button><button type="button" class="playback"></button><small>A* · f = g + h</small></div>`;
+    <div class="field-controls"><button type="button" class="threat"></button><button type="button" class="playback"></button><small>A* · f = g + h</small></div>
+    <div class="field-controls"><a class="text-link" style="font-size:.85rem" href="https://github.com/siempre-2004/EcoSystem_VisualStudio#what-if-the-sheep-started-with-more-grass" target="_blank" rel="noopener noreferrer">${t('在 C++ 里多种些草','Start with more grass in C++')} ↗</a></div>`;
     top.append(lab);
     const q=s=>lab.querySelector(s), point=n=>[(n%cols)*24+12,Math.floor(n/cols)*24+12];
     q('.stones').innerHTML=[...walls].map(n=>{const [x,y]=point(n);return '<path transform="translate('+x+' '+y+')" d="M-9 6l3-11 9-2 6 9-7 5z"/>';}).join('');

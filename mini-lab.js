@@ -35,7 +35,8 @@
       <g class="object-a"><rect x="90" y="30" width="124" height="96"/><polygon/><text x="152" y="83">A</text></g>
       <g class="object-b"><rect y="80" width="124" height="96"/><polygon/><text y="133">B</text></g>
       <path d="M22 193H418" stroke="#a5b7b0" stroke-opacity=".4"/><path class="proj-a"/><path class="proj-b"/>
-    </svg><figcaption><label for="mini-distance">${t('移动 B，观察碰撞','Move B to test contact')}</label><input id="mini-distance" type="range" min="152" max="343" value="250"><output aria-live="polite"></output></figcaption>`;
+    </svg><figcaption><label for="mini-distance">${t('移动 B，观察碰撞','Move B to test contact')}</label><input id="mini-distance" type="range" min="152" max="343" value="250"><output aria-live="polite"></output>
+    <a class="mini-source" style="grid-column:1/-1;justify-self:start" href="https://github.com/siempre-2004/PolyCollision_VisualStudio#start-with-squares" target="_blank" rel="noopener noreferrer">${t('在 C++ 里把多边形换成正方形','Try squares in C++')} ↗</a></figcaption>`;
     top.append(lab);
     const a=diamond(152,78),input=lab.querySelector('input'),status=lab.querySelector('output');
     function update() {

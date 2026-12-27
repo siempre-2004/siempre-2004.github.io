@@ -193,7 +193,7 @@ window.PORTFOLIO.projects.push({
  title:{zh:'小游戏与碰撞实验',en:'Small Games & Collision Studies'},
  type:{zh:'玩法原型 / 碰撞检测',en:'GAMEPLAY / COLLISION'},
  description:{zh:'用 C++ 实现包围盒和分离轴碰撞检测，在射击小游戏中处理子弹命中和目标反馈。',en:'Small prototypes exploring collision detection, game mathematics, and shooting mechanics.'},
- tags:['C++','Unity','SAT'],caseStudy:'projects/mini-games.html',repo:'https://github.com/siempre-2004',
+ tags:['C++','Unity','SAT'],caseStudy:'projects/mini-games.html',repo:'https://github.com/siempre-2004/PolyCollision_VisualStudio',
  notes:{zh:'一组范围明确的小型练习：C++ 碰撞检测、章鱼射击小游戏和 Unity 小行星原型。重点展示具体实现。',en:'Focused small exercises: C++ collision detection, an octopus shooting game, and a Unity asteroid prototype.'},
  bullets:{zh:['AABB 与 SAT 碰撞判定。','2D 射击与基础游戏循环。','围绕单个技术问题制作可运行原型。'],en:['AABB and SAT collision detection.','2D shooting and a basic game loop.','Playable prototypes focused on specific technical questions.']}
 });

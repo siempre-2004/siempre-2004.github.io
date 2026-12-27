@@ -1321,15 +1321,15 @@ window.PROJECT_DETAILS = [
           [
             "F1",
             {
-              "zh": "切换调试显示",
-              "en": "Toggle the debug view"
+              "zh": "切换观察与编辑模式",
+              "en": "Switch view and editor modes"
             }
           ],
           [
             "F2",
             {
-              "zh": "切换观察与编辑模式",
-              "en": "Switch view and editor modes"
+              "zh": "显示或隐藏移动路径",
+              "en": "Show or hide paths"
             }
           ],
           [
@@ -1459,8 +1459,8 @@ window.PROJECT_DETAILS = [
           "en": "Camera locking and map switching"
         },
         "lead": {
-          "zh": "地图大小变化时，观察区域也需要重新约束。C 键切换范围锁定，锁定状态会跨地图切换保留，再按一次 C 才解除。",
-          "en": "Changing map size also changes the relevant view constraints. C toggles camera-range locking; the lock persists across map switches until C is pressed again."
+          "zh": "在 C++ 版的 32 × 32 小地图上按 C，可以限制相机的移动范围。换图后这个设置仍然有效，回到小地图再按 C 就能解除。",
+          "en": "In the C++ version, press C on the 32 × 32 map to limit the camera’s movement. The setting persists when you switch maps. Return to the small map to release it."
         }
       },
       {
@@ -1487,15 +1487,15 @@ window.PROJECT_DETAILS = [
           [
             "F / G",
             {
-              "zh": "切换相关开关并执行可见性剔除",
-              "en": "Toggle the relevant mode and perform visibility culling"
+              "zh": "按 F 开启逐瓦片剔除，再按 G 缩小或还原可见范围。关闭 F 时，G 也会重置。",
+              "en": "F toggles per-tile culling. With F on, G shrinks or restores the visible area. Turning F off resets G."
             }
           ],
           [
             "C",
             {
-              "zh": "锁定或解除相机范围",
-              "en": "Lock or unlock the camera range"
+              "zh": "仅在 32 × 32 小地图上切换相机范围限制",
+              "en": "Toggle the camera limits on the 32 × 32 map only"
             }
           ],
           [
@@ -1507,8 +1507,8 @@ window.PROJECT_DETAILS = [
           ]
         ],
         "lead": {
-          "zh": "通过相同的操作检查不同地图规模下的行为，观察地图数据、相机范围与绘制结果怎样相互影响。",
-          "en": "Use the same controls to inspect behavior across map scales. The focus is the connection between map data, camera behavior, and drawing logic."
+          "zh": "下表是 C++ 版的快捷键。上方的网页演示简化了操作。",
+          "en": "These shortcuts are for the C++ version. The web demo above uses a simpler set of controls."
         }
       }
     ],
@@ -1865,10 +1865,10 @@ window.PROJECT_DETAILS = [
     ],
     "links": [
       {
-        "url": "https://github.com/siempre-2004",
+        "url": "https://github.com/siempre-2004/PolyCollision_VisualStudio",
         "label": {
-          "zh": "更多代码项目",
-          "en": "More code projects"
+          "zh": "多边形碰撞源码",
+          "en": "Polygon collision source"
         }
       }
     ],
