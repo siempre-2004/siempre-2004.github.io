@@ -7,6 +7,7 @@
   <meta name="description" content="Zhehan Hu — game design, gameplay programming, and graphics prototypes.">
   <title>Zhehan Hu — Worlds you can play</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="preload" as="script" href="./game-reels.js?v=folio-1">
   <script src="./language.js?v=english1"></script>
   <script src="./theme.js?v=night-default-1"></script>
   <link rel="stylesheet" href="./style.css?v=clues-1">
@@ -16,6 +17,9 @@
       background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--muted) 6%, transparent) 42%, color-mix(in srgb, var(--muted) 6%, transparent) 58%, transparent);
     }
     .hero-intro br { display: block; }
+    html:lang(zh) .reel-initial [lang="en"],
+    html:not(:lang(zh)) .reel-initial [lang="zh"],
+    #featured-games:has(> .reel-initial):has(~ #project-grid .project) { display:none; }
   </style>
 <link rel="stylesheet" href="./fox-guide.css?v=1">
 <link rel="stylesheet" href="./work-signals.css?v=corridor-notes">
@@ -619,7 +623,39 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   <g class="eos-lamp-brass"><ellipse cx="1496" cy="354" rx="72" ry="65" fill="url(#eos-floor-halo)"/></g>
 </svg></span><h2 id="work-title" data-i18n="workTitle">Selected <em>works.</em></h2><p data-i18n="workIntro">Where do you put a letter<br>so the player notices it?</p></div>
       <div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All projects <sup>08</sup></button><button data-filter="systems" aria-pressed="false" data-i18n="filterSystems">Graphics & systems</button><button data-filter="games" aria-pressed="false" data-i18n="filterGames">Games & interaction</button></div>
-      <div id="featured-games"></div>
+      <div id="featured-games">
+        <!-- Native playback and project links work before the chapter controls load. -->
+        <article class="reel-story reel-initial" data-project="echoes">
+          <video class="film-frame" controls playsinline muted preload="none" aria-label="Echoes of Silence" poster="./assets/projects/echoes-floating-letters.jpg" src="./assets/reels/echoes.mp4"></video>
+          <div class="reel-copy">
+            <div class="reel-kicker">Unreal Engine · Blueprint</div>
+            <h3>Echoes <i>of Silence</i></h3>
+            <div lang="zh">
+              <p>走廊尽头有一封信。读完它，你会拉开十六个抽屉中的哪一个？</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/echoes-of-silence.html?lang=zh#cabinet">试着开抽屉 ↗</a><a href="./projects/echoes-of-silence.html?lang=zh#demo">完整实机</a></div>
+            </div>
+            <div lang="en">
+              <p>A letter waits under a lamp. Which of the sixteen drawers would you open after reading it?</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/echoes-of-silence.html?lang=en#cabinet">Open the drawers ↗</a><a href="./projects/echoes-of-silence.html?lang=en#demo">Full demo</a></div>
+            </div>
+          </div>
+        </article>
+        <article class="reel-story reel-initial" data-project="limbo">
+          <video class="film-frame" controls playsinline muted preload="none" aria-label="Limbo" poster="./assets/projects/limbo-level-1-poster.webp" src="./assets/reels/limbo.mp4"></video>
+          <div class="reel-copy">
+            <div class="reel-kicker">Unity · C#</div>
+            <h3>Limbo <i lang="zh">边缘世界</i></h3>
+            <div lang="zh">
+              <p>隔着一地尖刺就能看见红套娃。等两块平台靠近，跳过去，再带它一起回来。</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=zh#maze">走进迷宫 ↗</a><a href="./projects/limbo.html?lang=zh#demo">完整实机</a></div>
+            </div>
+            <div lang="en">
+              <p>You can see the red doll across the spikes. Wait for the platforms to meet, then jump. On the way back, the doll follows you.</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=en#maze">Walk the maze ↗</a><a href="./projects/limbo.html?lang=en#demo">Full demo</a></div>
+            </div>
+          </div>
+        </article>
+      </div>
       <section id="game-lab" hidden></section>
       <div class="project-grid" id="project-grid"></div>
       <noscript><p>可以直接查看项目：<a href="./projects/echoes-of-silence.html">Echoes of Silence</a>、<a href="./projects/limbo.html">Limbo</a>、<a href="./projects/arcade.html">街机装置</a>、<a href="./projects/ai-prairie.html">AI Prairie</a>、<a href="./projects/skytiles.html">SkyTiles</a>、<a href="./projects/four-kingdoms.html">四国</a>、<a href="./projects/mini-games.html">小游戏</a>、<a href="./projects/mesh-editing.html">网格编辑</a>。</p></noscript>
