@@ -37,7 +37,9 @@
     skyVisibility?.disconnect();
     appearance?.disconnect();
     let additionalStarted=false;
-    $('#project-grid').innerHTML=data.projects.filter(p=>filter==='all'||p.category===filter).map(p=>{
+    const featured=window.GameReels;
+    featured?.home($('#featured-games'),lang,filter);
+    $('#project-grid').innerHTML=data.projects.filter(p=>(filter==='all'||p.category===filter)&&!featured?.has(p.id)).map(p=>{
       const group=p.additional&&!additionalStarted?`<div class="project-group-heading"><span class="eyebrow">${lang==='zh'?'更多作品 / ADDITIONAL WORK':'ADDITIONAL WORK'}</span><p>${lang==='zh'?'桌游规则和碰撞实验。':'Tabletop rules and collision studies.'}</p></div>`:'';
       if(p.additional)additionalStarted=true;
       return `${group}<article class="project ${p.additional?'supporting':'main-work'} ${p.featured?'featured':''}" data-project="${p.id}"><a class="project-image ${p.art?'mesh-art':''} ${p.cover?'project-cover':''}" href="${escape(p.caseStudy)}" aria-label="${escape(p.caseLabel?.[lang]||tr('viewProject'))}: ${escape(p.title[lang])}" ${p.art?'':'data-label="'+escape(p.title[lang])+'"'}>${['prairie','skytiles'].includes(p.id)?'':p.composition?window.renderProjectCover(p.composition,'./',p.alt[lang]):p.art?meshArt():`<img src="./${escape(p.image)}" alt="${escape(p.alt[lang])}" loading="lazy" width="900" height="600" style="object-position:${escape(p.imagePosition||'50% 50%')}"><span class="image-fade"></span>`}${coverSignal(p.id)}<span class="image-number">${p.n}</span><span class="image-action" aria-hidden="true">↗</span></a><div class="project-copy"><div class="project-meta"><span>${escape(p.type[lang])}</span>${p.featured?'<span>'+ (lang==='zh'?'重点项目':'FEATURED') +'</span>':''}</div><h3><a href="${escape(p.caseStudy)}">${escape(p.title[lang])}</a></h3><p class="project-description">${escape(p.description[lang])}</p><div class="tags">${tags(p)}</div><div class="project-links"><a href="${escape(p.caseStudy)}">${escape(p.caseLabel?.[lang]||tr('caseStudy'))} ↗</a>${p.repo?external(p.repo,tr('code')):''}${p.originalSite?external(p.originalSite,tr('lastYear'),p.originalHint?.[lang]):''}</div></div></article>`;}).join('');

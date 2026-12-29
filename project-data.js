@@ -347,8 +347,8 @@ window.PROJECT_DETAILS = [
       "en": "ENVIRONMENTAL STORYTELLING / LEVEL DESIGN"
     },
     "summary": {
-      "zh": "让空间讲故事，让探索推动进度。",
-      "en": "Let spaces tell the story, and exploration move it forward."
+      "zh": "站在这一头就能看见红套娃。平台一直在动，你会在哪一刻起跳？",
+      "en": "You can see the doll. Can you reach it across the moving platforms?"
     },
     "intro": {
       "zh": "主角困在由记忆与欲望构成的边缘世界。玩家穿过锈蚀的房屋、木桩防线和金色迷宫，寻找四个套娃，拼回被忽略的家庭记忆，最终打开出口。",
