@@ -47,3 +47,12 @@ Downloaded existing official thumbnails without editing the image files. The lay
 `data/china-research.json` contains original factual summaries and bibliographic links. It does not include paper PDFs, protected article text, scanned maps, or CNKI full-text exports. The independent Northern Song case uses eight factual values from He Fanneng, Li Meijiao and Liu Haolong (2016), *Reconstruction of cropland area at Lu scale and its spatial-temporal characteristics in the Northern Song Dynasty*, Acta Geographica Sinica 71(11), 1967–1978, DOI [10.11821/dlxb201611008](https://doi.org/10.11821/dlxb201611008), Table 4. The publisher permits noncommercial academic/teaching uses of the article; no claim of unrestricted rights over the article or its maps is made. The display preserves the authors' reconstruction and interpolation caveats, and does not merge these figures into the modern/fixed-China series.
 
 The remaining research references are linked, with abstracts distinguished from full text. CHGIS and Hartwell data have not been redistributed; their individual access and license conditions are discussed in `docs/CHINA_MAP_SOURCES.md`.
+
+
+## 中国专题追加研究（v0.6）
+
+`data/china-periods.json`、`data/china-wars.json`采用项目自行撰写的事实摘要，各条附来源与访问层级。没有复制论文正文、受保护图版或原始网站设计。
+
+`data/china-studies.json`保留三项研究中用于对照的事实数据与出处：曹雪等（2014）表1的部分地区、李屹凯等（2026）正文五个两湖时点、张岩（1999）表3中的登记/模型两列。作者、期刊、原始单位、读取定位和方法限制见[中国人口耕地研究](docs/CHINA_STATISTICAL_STUDIES.md)。这些作者研究数据不意味着本项目对原论文版权或独立数据库权利的许可；文章及图版权利归其权利人。2014原文声明非商业学术研究、交流和教学使用条件，未将原文全文并入本仓库。
+
+新增疆域文件仍适用前述 historical-basemaps GPL-3.0 与固定上游出处；没有使用收费地图集扫描图。

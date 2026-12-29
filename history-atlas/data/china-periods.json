@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-29",
+  "note": "朝代导览是阅读索引，不是连续疆域重建。起讫按具体政权或传统分期标示，可互相重叠；例如南宋与元、明与清曾同时存在。前206至前202、8至25等过渡没有被自动填成单一政权。图层仅提供实际存在的快照，介绍文字不改变地图源数据。",
+  "sources": [
+    {
+      "id": "nmc-qinhan",
+      "title": "古代中国 · 秦汉时期",
+      "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail4.html",
+      "publication": "中国国家博物馆基本陈列",
+      "access": "open",
+      "accessNote": "已读官方展陈全文的王朝更替、制度与经济部分；用于历史背景，不是人口统计表或边界数据。"
+    },
+    {
+      "id": "nmc-weijin",
+      "title": "古代中国 · 三国两晋南北朝时期",
+      "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail5.html",
+      "publication": "中国国家博物馆基本陈列",
+      "access": "open",
+      "accessNote": "已读官方展陈关于多政权并立、人口迁徙与南方经济的说明。"
+    },
+    {
+      "id": "nmc-suitang",
+      "title": "古代中国 · 隋唐五代时期",
+      "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail6.html",
+      "publication": "中国国家博物馆基本陈列",
+      "access": "open",
+      "accessNote": "已读第一、二、五单元；不从定性农业叙述推算耕地或粮食产量。"
+    },
+    {
+      "id": "nmc-songyuan",
+      "title": "古代中国 · 辽宋夏金元时期",
+      "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail7.html",
+      "publication": "中国国家博物馆基本陈列",
+      "access": "open",
+      "accessNote": "已读政权并立、经济与度量衡部分；叙述不表示这些政权具有相同统计口径。"
+    },
+    {
+      "id": "nmc-mingqing",
+      "title": "古代中国 · 明清时期",
+      "url": "https://www.chnmuseum.cn/portals/0/web/zt/gudai/detail8.html",
+      "publication": "中国国家博物馆基本陈列",
+      "access": "open",
+      "accessNote": "已读明朝建立、农业、清朝边疆与晚清部分；未复制展陈图像。"
+    },
+    {
+      "id": "met-songyuan-chronology",
+      "title": "China, 1000–1400 A.D.",
+      "url": "https://www.metmuseum.org/toah/ht/07/eac.html",
+      "publication": "The Metropolitan Museum of Art · Heilbrunn Timeline",
+      "access": "open",
+      "accessNote": "仅核对北宋、南宋、金、元、明的年代与1271年改国号；未采用该页其他有争议的史事细节。"
+    },
+    {
+      "id": "met-five-chronology",
+      "title": "China, 500–1000 A.D.",
+      "url": "https://www.metmuseum.org/toah/ht/06/eac.html",
+      "publication": "The Metropolitan Museum of Art · Heilbrunn Timeline",
+      "access": "open",
+      "accessNote": "仅核对隋唐与五代的分期及政权并立；战争起讫另用独立资料核验。"
+    },
+    {
+      "id": "dpm-xixia",
+      "title": "西夏",
+      "url": "https://www.dpm.org.cn/lemmas/244478.html",
+      "publication": "故宫博物院词条",
+      "access": "open",
+      "accessNote": "已读官方词条，核对1038年建国及宁夏、陕北、甘肃西北、青海东北等大体地域；不能据此描出年度边界。"
+    },
+    {
+      "id": "canal-linan",
+      "title": "梦粱临安——南宋杭州城",
+      "url": "https://www.grandcanalmuseum.cn/yunboxinwen/1049.html",
+      "publication": "扬州中国大运河博物馆，2025-09-26",
+      "access": "open",
+      "accessNote": "已读官方展览说明，核对1127年东京失陷、1138年临安成为统治中心及水运供应。"
+    },
+    {
+      "id": "dpm-beijing-1644",
+      "title": "清廷迁都北京",
+      "url": "https://www.dpm.org.cn/court/event/159873.html",
+      "publication": "故宫博物院 · 宫廷历史",
+      "access": "open",
+      "accessNote": "已读正文与皇太极附注，核对1636年改国号、1644年山海关交战与迁都；未使用页面的戏剧化动机解释。"
+    },
+    {
+      "id": "csgpc-qing-atlas",
+      "title": "从通代到断代的历史性跨越——《清史地图集》的来龙去脉",
+      "url": "https://www.csgpc.org/detail/27067.html",
+      "publication": "中国测绘学会 · 地图集编纂说明",
+      "access": "open",
+      "accessNote": "已读编纂说明，核对四个全国断面1795、1840、1894、1911及将军辖区、土司等不同管理类型；未复制地图或取得其矢量边界。"
+    },
+    {
+      "id": "ccc-qing",
+      "title": "清朝",
+      "url": "https://www.ccc-paris.org/zh/发现中国/清朝/",
+      "publication": "巴黎中国文化中心",
+      "access": "open",
+      "accessNote": "仅使用1636、1644、1912等年代和清前期扩张的概述；不采用文学艺术评价。"
+    },
+    {
+      "id": "chiculture-dynasty-dates",
+      "title": "清帝逊位及中国帝制结束",
+      "url": "https://www.chiculture.org.hk/index.php/sc/photo-story/2169",
+      "publication": "中国文化研究院 · 灿烂的中国文明",
+      "access": "open",
+      "accessNote": "已读关于朝代起讫习惯、1912年2月12日清帝退位的说明；建国、入关、退位分别处理。"
+    },
+    {
+      "id": "he-2016-song-series",
+      "title": "北宋路域耕地面积重建及时空特征分析",
+      "url": "https://www.geog.com.cn/article/2016/0375-5444/0375-5444-71-11-1967.shtml",
+      "publication": "地理学报，71(11)，1967—1978页",
+      "access": "full",
+      "accessNote": "已读公开全文第2—4节及表4。编辑部声明限定学术交流、科研教学等非商业用途；本站仅提取8个事实数值并原创说明，未复制论文全文、地图或图表。"
+    },
+    {
+      "id": "li-2020-ming-land",
+      "title": "明代省域耕地数量重建及时空特征分析",
+      "url": "https://www.dlyj.ac.cn/article/2020/1000-0585/1000-0585-39-2-447.shtml",
+      "publication": "地理研究，39(2)，447—460页",
+      "access": "abstract",
+      "accessNote": "已核对期刊官网摘要与书目；本次方法概述仅限摘要范围，未提取正文中的省域数值。"
+    },
+    {
+      "id": "li-2012-qing-land",
+      "title": "清代西南地区耕地空间格局网格化重建",
+      "url": "https://www.progressingeography.com/CN/abstract/article/1007-6301/13433",
+      "publication": "地理科学进展，31(9)，1196—1203页",
+      "access": "abstract",
+      "accessNote": "官网期刊目录及直接请求文章页均读到摘要；PDF读取未成功，未据未读全文提取具体数值。"
+    },
+    {
+      "id": "dpm-feishui",
+      "title": "淝水之战",
+      "url": "https://www.dpm.org.cn/lemmas/240507.html",
+      "publication": "故宫博物院词条",
+      "access": "open",
+      "accessNote": "已读官方词条，核对383年前秦与东晋交战、晋军获胜；不采用百万兵力等未经交叉核验的量级。"
+    },
+    {
+      "id": "ccpo-anshi",
+      "title": "中国历史学与教笔记 · 隋唐",
+      "url": "https://www.ccpo.gov.hk/media/2025/10/中國歷史學與教筆記-隋唐篇_梁偉傑教師_2025.pdf#page=21",
+      "publication": "梁伟杰，香港中华文化推广办公室公开教学资料，2025年，印刷页20—21",
+      "access": "full",
+      "accessNote": "已读公开PDF有关安史之乱起讫、参战方、范阳起兵与结局的表格；与国博唐朝介绍交叉核验。仅保留年份，不将传统历日换算结果当作精确现代日期。"
+    },
+    {
+      "id": "zhang-2024-chanyuan",
+      "title": "再论澶渊之盟",
+      "url": "https://www.zzxk1979.cn/Uploads/PdfFile/2024-03-01/65e14e2f0cf60.pdf#page=127",
+      "publication": "张希清，《中州学刊》2024年第1期，125—132页",
+      "access": "full",
+      "accessNote": "已读期刊官网PDF中的景德元年战事、和议条款及影响段落。作者对盟约性质有解释立场；本项目只概述交战、议和与边境关系，不把评价当作唯一结论。"
+    },
+    {
+      "id": "jiangmen-yamen",
+      "title": "宋元崖门海战文化旅游区",
+      "url": "https://www.jiangmen.gov.cn/newzjqx/lyzy/lyjd/qxwh/content/post_3545767.html",
+      "publication": "江门市文化广电旅游体育局，2026-09-02",
+      "access": "open",
+      "accessNote": "已读官方遗址介绍，仅采用1279年、宋元交战及南宋覆亡；位置为新会崖门周边，未使用旅游宣传中的排名。"
+    }
+  ],
+  "periods": [
+    {
+      "id": "qin",
+      "title": "秦",
+      "startYear": -221,
+      "endYear": -206,
+      "summary": "前221年兼并六国后，秦把分立的诸侯领地纳入以郡县为骨架的统治体系。这个政权存在很短，制度影响却延续了很久。",
+      "territory": "观察秦的扩张，要区分兼并六国、边地军事推进与郡县设置。本站尚无通过核对的秦代疆域快照，不能用前200年的汉初地图代替。",
+      "peopleLand": "郡县、度量衡与赋役制度改变了管理人口和土地的方式。目前未接入可复核的秦代全国人口、耕地总量，保留空缺。",
+      "turningPoints": [
+        {
+          "year": -221,
+          "title": "兼并六国完成",
+          "description": "从诸侯分立转入秦的郡县统治。"
+        },
+        {
+          "year": -209,
+          "title": "秦末起事",
+          "description": "陈胜、吴广起事，反秦力量迅速扩大。"
+        },
+        {
+          "year": -206,
+          "title": "秦亡",
+          "description": "本页采用国博陈列的前206年分期；此后进入楚汉战争。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-qinhan"
+      ],
+      "mapYearCandidates": []
+    },
+    {
+      "id": "han",
+      "title": "两汉",
+      "startYear": -202,
+      "endYear": 220,
+      "summary": "西汉以长安为都，东汉以洛阳为都。两者之间经历新朝等政权，不能把四百余年看成一段没有中断的统治。",
+      "territory": "从汉初到武帝时期，军事推进、郡县建设和西域联系不断改变政治空间。前200年、公元前1年、100年和200年的地图，是不同阶段的切片。",
+      "peopleLand": "恢复农业、水利建设和生产技术进步，是两汉经济的重要线索。图表中的固定地理范围估计不等于某一年的汉朝户籍，户数也不能直接当成人数。",
+      "turningPoints": [
+        {
+          "year": -202,
+          "title": "西汉建立",
+          "description": "楚汉战争后，刘邦称帝，定都长安。"
+        },
+        {
+          "year": 25,
+          "title": "东汉建立",
+          "description": "刘秀重建汉朝，以洛阳为都。"
+        },
+        {
+          "year": 220,
+          "title": "东汉结束",
+          "description": "曹丕代汉，政权格局进入新的阶段。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-qinhan"
+      ],
+      "mapYearCandidates": [
+        -200,
+        -1,
+        100,
+        200
+      ]
+    },
+    {
+      "id": "weijin",
+      "title": "魏晋南北朝",
+      "startYear": 220,
+      "endYear": 589,
+      "summary": "三国、西晋、东晋、十六国与南北朝接连交错。理解这一时期，先看同一时刻有哪些政权，再看它们如何合并、分裂和迁移。",
+      "territory": "西晋曾短暂统一，此后北方与江南长期由不同政权治理。400年快照只能说明当时的格局，不能代表整个魏晋南北朝。",
+      "peopleLand": "战乱与迁徙推动人口向南流动，也改变南方开发。各政权的户籍覆盖不同，不能把登记人数的下降直接解释为同等规模的死亡。",
+      "turningPoints": [
+        {
+          "year": 220,
+          "title": "东汉结束",
+          "description": "魏、蜀、吴等政权逐步形成鼎立。"
+        },
+        {
+          "year": 383,
+          "title": "淝水之战",
+          "description": "东晋击退前秦的南下攻势。"
+        },
+        {
+          "year": 589,
+          "title": "隋灭陈",
+          "description": "南北分立的格局结束。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-weijin",
+        "nmc-suitang",
+        "dpm-feishui"
+      ],
+      "mapYearCandidates": [
+        400
+      ]
+    },
+    {
+      "id": "sui",
+      "title": "隋",
+      "startYear": 581,
+      "endYear": 618,
+      "summary": "隋于581年建立，589年灭陈。建国与重新统一并非同一年；看地图时也应分清这两个节点。",
+      "territory": "600年快照已在灭陈之后，适合观察南北重新整合的格局。隋的边疆关系仍需与周边政权一同阅读。",
+      "peopleLand": "农业恢复和南北交通联系增强。现有通用曲线并非隋代逐年清查；没有对应统计表的年份，仍会显示缺失或注明邻近参考。",
+      "turningPoints": [
+        {
+          "year": 581,
+          "title": "隋朝建立",
+          "description": "杨坚取代北周。"
+        },
+        {
+          "year": 589,
+          "title": "灭陈",
+          "description": "隋完成南北重新统一。"
+        },
+        {
+          "year": 618,
+          "title": "隋亡与唐兴",
+          "description": "隋末战争尚未立即结束。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-suitang"
+      ],
+      "mapYearCandidates": [
+        600
+      ]
+    },
+    {
+      "id": "tang",
+      "title": "唐",
+      "startYear": 618,
+      "endYear": 907,
+      "summary": "唐前期持续整合疆域，安史之乱后中央与地方的权力关系明显改变。800年与900年的唐，不能按盛唐的最大范围理解。",
+      "territory": "唐的周边还包括吐蕃、南诏、回鹘和渤海等政权。看色块之外，还要区分州县直辖、羁縻关系和军事影响；本图尚未逐层编码这些差别。",
+      "peopleLand": "曲辕犁、筒车和水利推动农业发展，战乱又打断部分地区生产。版图收缩、户籍漏登和真实人口损失是不同问题，不能只凭一条曲线互相替代。",
+      "turningPoints": [
+        {
+          "year": 618,
+          "title": "唐朝建立",
+          "description": "李渊建唐，随后继续平定各地割据力量。"
+        },
+        {
+          "year": 755,
+          "title": "安史之乱开始",
+          "description": "战乱持续至763年。"
+        },
+        {
+          "year": 907,
+          "title": "唐亡",
+          "description": "进入五代十国的多政权格局。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-suitang",
+        "ccpo-anshi"
+      ],
+      "mapYearCandidates": [
+        800,
+        900
+      ]
+    },
+    {
+      "id": "five-dynasties",
+      "title": "五代十国",
+      "startYear": 907,
+      "endYear": 960,
+      "summary": "北方的五个王朝先后更替，南方与河东的政权则并行存在。“五代”描述更替，“十国”描述并立，两者不是先后关系。",
+      "territory": "907—960年是常用五代分期，但960年宋建立并不意味着各地政权同时消失。本站尚无这一时期通过核对的独立快照。",
+      "peopleLand": "中原战乱与江南开发并行，经济变化有明显地域差异。不能拿江南的繁荣概括整个时期，也不把各国零散户籍拼成无口径说明的全国总数。",
+      "turningPoints": [
+        {
+          "year": 907,
+          "title": "唐亡",
+          "description": "北方进入短命王朝相继更替的阶段。"
+        },
+        {
+          "year": 960,
+          "title": "宋建立",
+          "description": "此后仍有对南方及其他地区政权的整合过程。"
+        }
+      ],
+      "sourceIds": [
+        "met-five-chronology",
+        "nmc-suitang"
+      ],
+      "mapYearCandidates": []
+    },
+    {
+      "id": "northern-song",
+      "title": "北宋 · 辽 · 西夏",
+      "startYear": 960,
+      "endYear": 1127,
+      "summary": "宋以汴京为都，辽、西夏等政权同时存在。1000年与1100年可用来观察这套并立格局，而不是一张覆盖各政权的“宋朝全国图”。",
+      "territory": "宋的北方、西北边界与辽、夏相接；西南还有大理等政权。澶渊之盟体现战争与谈判共同作用，边界变化不能只用胜负解释。",
+      "peopleLand": "本站另列976、997、1066、1078年的北宋人口与耕地研究。它采用论文设定的北宋分析范围，不能与现代China范围曲线或辽、夏人口混加。",
+      "turningPoints": [
+        {
+          "year": 960,
+          "title": "北宋建立",
+          "description": "政治中心在汴京，即今开封。"
+        },
+        {
+          "year": 1038,
+          "title": "西夏建国",
+          "description": "李元昊建大夏国，宋、辽、夏关系进一步展开。"
+        },
+        {
+          "year": 1127,
+          "title": "靖康之变",
+          "description": "宋廷失去汴京，政治中心转向南方。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-songyuan",
+        "met-songyuan-chronology",
+        "dpm-xixia",
+        "he-2016-song-series",
+        "zhang-2024-chanyuan"
+      ],
+      "mapYearCandidates": [
+        1000,
+        1100
+      ]
+    },
+    {
+      "id": "southern-song",
+      "title": "南宋 · 金 · 西夏",
+      "startYear": 1127,
+      "endYear": 1279,
+      "summary": "宋廷南迁后，江淮以南与北方的金形成对峙，西夏仍在西北。13世纪蒙古势力扩张，局面再次改变。",
+      "territory": "1127年南宋开始与1138年临安成为稳定统治中心是两个节点。本站暂缺经核对的南宋中期边界；1279年的元代快照不能冒充南宋盛期。",
+      "peopleLand": "人口南迁、临安增长与河运供应相互联系。城市人口、南宋辖境人口、固定现代地理范围估计，应分别阅读；目前没有直接接入南宋全国耕地表。",
+      "turningPoints": [
+        {
+          "year": 1127,
+          "title": "宋廷南迁",
+          "description": "汴京失陷后，赵构政权辗转南方。"
+        },
+        {
+          "year": 1138,
+          "title": "临安成为统治中心",
+          "description": "杭州的城市功能与物资供应网络随之变化。"
+        },
+        {
+          "year": 1279,
+          "title": "崖山海战",
+          "description": "南宋最后的海上政权覆亡。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-songyuan",
+        "met-songyuan-chronology",
+        "canal-linan",
+        "jiangmen-yamen"
+      ],
+      "mapYearCandidates": []
+    },
+    {
+      "id": "yuan",
+      "title": "元",
+      "startYear": 1271,
+      "endYear": 1368,
+      "summary": "1271年忽必烈定国号为元，1279年南宋灭亡。建国、统一与地方治理的展开，需要放在不同节点看。",
+      "territory": "元朝与整个蒙古帝国不能画等号。地图中其他汗国、区域政权以及元朝的不同管辖方式，都不应被同一色块笼统抹平。",
+      "peopleLand": "南北地区重新连接，农业、交通与商业经历调整。不同年份、不同登记系统的人口数字不能直接连成战争死亡曲线；目前没有元代全国耕地的独立案例表。",
+      "turningPoints": [
+        {
+          "year": 1271,
+          "title": "国号大元",
+          "description": "不等于南宋已在这一年灭亡。"
+        },
+        {
+          "year": 1279,
+          "title": "南宋结束",
+          "description": "可对照本年的疆域快照与崖山事件。"
+        },
+        {
+          "year": 1368,
+          "title": "明建立",
+          "description": "元廷退出大都，北方政权仍继续存在。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-songyuan",
+        "met-songyuan-chronology",
+        "chiculture-dynasty-dates"
+      ],
+      "mapYearCandidates": [
+        1279,
+        1300
+      ]
+    },
+    {
+      "id": "ming",
+      "title": "明",
+      "startYear": 1368,
+      "endYear": 1644,
+      "summary": "明初从南京建立统治，1421年迁都北京。北方蒙古诸部、东北后金的兴起和沿海局势，使明代疆域始终处于变化中。",
+      "territory": "1500、1600年是两个晚于明初的切片，不能代表明朝历年的最大范围。边镇、卫所与羁縻管理的性质不同，本图尚未完整区分。",
+      "peopleLand": "明初移民垦荒与水利恢复生产，玉米、甘薯随后传入。研究者重建1393、1583年耕地时会校正册籍和计税口径；“税亩”不能直接当成实测地表面积。",
+      "turningPoints": [
+        {
+          "year": 1368,
+          "title": "明朝建立",
+          "description": "朱元璋在南京称帝。"
+        },
+        {
+          "year": 1421,
+          "title": "迁都北京",
+          "description": "政治中心北移，南北运输体系仍很重要。"
+        },
+        {
+          "year": 1644,
+          "title": "北京政权更替",
+          "description": "明廷在北京结束，南明等政权并未同时消失。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-mingqing",
+        "li-2020-ming-land",
+        "dpm-beijing-1644"
+      ],
+      "mapYearCandidates": [
+        1500,
+        1600
+      ]
+    },
+    {
+      "id": "qing",
+      "title": "清",
+      "startYear": 1636,
+      "endYear": 1912,
+      "summary": "1636年改国号为清，1644年入关并迁都北京；以后仍有长期的统一与边疆整合。1912年退位是另一端点。",
+      "territory": "清前期与晚清的疆域相差很大。省、将军辖区、盟旗、土司等管理类型不能都当作现代省份；1700、1800年两图也不能代表整个清代。",
+      "peopleLand": "清代人口增长与耕地扩展有地域差异。西南耕地重建不能代替全国；册籍、亩制和研究区域一致时，才能计算有意义的增减。",
+      "turningPoints": [
+        {
+          "year": 1636,
+          "title": "改国号为清",
+          "description": "与1644年入关分开记录。"
+        },
+        {
+          "year": 1644,
+          "title": "迁都北京",
+          "description": "此后清朝继续向南和向边疆扩展统治。"
+        },
+        {
+          "year": 1912,
+          "title": "清帝退位",
+          "description": "1911年革命与1912年退位分别记录。"
+        }
+      ],
+      "sourceIds": [
+        "nmc-mingqing",
+        "dpm-beijing-1644",
+        "ccc-qing",
+        "chiculture-dynasty-dates",
+        "csgpc-qing-atlas",
+        "li-2012-qing-land"
+      ],
+      "mapYearCandidates": [
+        1700,
+        1800
+      ]
+    }
+  ]
+}

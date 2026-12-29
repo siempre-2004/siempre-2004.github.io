@@ -16,7 +16,7 @@ from shapely.geometry import box, shape
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT = '2bc211ee968eef5706857a171e68c199ae47c80f'
 BASE = f'https://raw.githubusercontent.com/aourednik/historical-basemaps/{COMMIT}'
-YEARS = [200, 600, 900, 1000, 1100, 1279, 1300, 1500, 1600, 1700, 1800]
+YEARS = [-200, -1, 100, 200, 400, 600, 800, 900, 1000, 1100, 1279, 1300, 1500, 1600, 1700, 1800]
 BOUNDS = [[15, 73], [54, 137]]
 WINDOW = box(73, 15, 137, 54)
 TRANSFORMATION = ('Select whole source features intersecting [73,15,137,54]; '
@@ -26,6 +26,16 @@ TRANSFORMATION = ('Select whole source features intersecting [73,15,137,54]; '
 PRECISION = '保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。'
 GAP_WARNING = '有疑点区域已留空，空白不是无人居住或无政权。未补画、合并或改标为其他政权。'
 SOURCES = {
+    'han': {'title': 'The Met: Han Dynasty (206 B.C.–220 A.D.)',
+            'url': 'https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d'},
+    'nanyue': {'title': '南越王博物院：南越王宫基本陈列',
+               'url': 'https://www.nywmuseum.org.cn/Exhibition/BDetails/jbcl?nid=7695&sid=ztjl'},
+    'northern-liang': {'title': '故宫博物院：北凉（397年段业政权起算）',
+                       'url': 'https://www.dpm.org.cn/lemmas/243294.html'},
+    'tang': {'title': 'The Met: China, 500–1000 A.D.',
+             'url': 'https://www.metmuseum.org/de/toah/ht/06/eac.html'},
+    'xia-formation': {'title': '杜建录：西夏历史与文化，宁夏大学西夏学研究院',
+                      'url': 'https://xixia.nxu.edu.cn/whkf/lswh.htm'},
     'six': {'title': 'Cambridge History of China, Volume 2: chronology',
             'url': 'https://assets.cambridge.org/97811070/20771/frontmatter/9781107020771_frontmatter.pdf'},
     'song': {'title': 'The Met: China, 1000–1400 A.D.',
@@ -44,8 +54,10 @@ SOURCES = {
               'url': 'https://www.dpm.org.cn/court/event/160317.html'},
 }
 EXCLUSIONS = {
+    400: [('Sixteen Kingdoms', '十六国是多个先后并立政权的时段与区域统称，上游将其绘为一个整区，不能作为单一政权疆域展示。暂不展示该聚合要素，未补绘各政权边界。', 'six')],
     900: [('Tibetan Empire', '该整区帝国标签与9世纪中叶后王朝瓦解的年代存在疑点，暂不展示；未重建后继地方势力。', 'tibet')],
-    1000: [('Nan Chao', '南诏902年结束，大理937年建立；不能用改名代替历史疆域校订，暂不展示该要素。', 'nanzhao')],
+    1000: [('Nan Chao', '南诏902年结束，大理937年建立；不能用改名代替历史疆域校订，暂不展示该要素。', 'nanzhao'),
+           ('Xixia', '1000年已有李继迁党项地方政权，但西夏1038年才建国；上游该要素与1100年形状完全相同，不能据此认定1000年的控制范围，暂不展示。未把标签改作党项前身来沿用同一边界。', 'xia-formation')],
     1100: [('Nan Chao', '南诏902年结束，大理937年建立；不能用改名代替历史疆域校订，暂不展示该要素。', 'nanzhao')],
     1700: [('Hong Kong', '上游将香港列为独立政权要素，不能据此解释1700年的归属；不以1841—1842年后的建制倒套。', 'hk'),
            ('Post-Ming Warlords', '1700年仍有明后割据势力整区标签，缺少具体政权及年代依据；结合1681年三藩结束的记录暂不展示。', 'three'),
@@ -53,11 +65,27 @@ EXCLUSIONS = {
     1800: [('Hong Kong', '上游将香港列为独立政权要素，不能据此解释1800年的归属；不以1841—1842年后的建制倒套。', 'hk')],
 }
 UNAVAILABLE = [
+    {'year': -100, 'reason': '上游仍将Nan-Yue（南越）作为政权；与南越在公元前111年结束的记录冲突，暂不展示该中国快照。', 'sources': [SOURCES['nanyue']]},
     {'year': 300, 'reason': '上游出现304年才建立的Han Zhao（汉赵／前赵），暂不展示中国地图。', 'sources': [SOURCES['six']]},
+    {'year': 500, 'reason': '上游南方仍标Jin Empire（晋）；与东晋420年结束、500年处于南齐时期的记录冲突，暂不展示该中国快照。', 'sources': [SOURCES['six']]},
     {'year': 700, 'reason': '上游中原仍标Sui Empire（隋），与618年隋结束存在年代冲突，暂不展示中国地图。', 'sources': [SOURCES['six']]},
     {'year': 1200, 'reason': '上游华北政权标注存在年代冲突（仍标辽），暂不展示中国地图。', 'sources': [SOURCES['song']]},
     {'year': 1400, 'reason': '上游政权标注存在年代冲突（仍标蒙古大汗国），暂不展示中国地图。', 'sources': [SOURCES['ming']]},
 ]
+
+# These notes assess names and period context only, not individual vertices.
+CONTEXT = {
+    -200: ('西汉初期；与南越等周边政权并列。前200年只是该年源快照，不代表汉武帝时期的扩张范围。', ['han', 'nanyue']),
+    -1: ('公元前1年西汉末期。上游文件world_bc1与索引年-1对应，不能显示成公元1年；边界及周边政权范围尚未逐线复核。', ['han']),
+    100: ('东汉时期的离散概貌；不能把100年的轮廓等同整个汉代，也不能由色块面积换算人口。', ['han']),
+    400: ('东晋与十六国时期。北方多个政权在原图中被合成Sixteen Kingdoms整区，此处已排除，未绘制北魏等各国边界。北凉按397年段业阶段起算，不能理解为401年后的完整统治范围。', ['six', 'northern-liang']),
+    800: ('唐后期、安史之乱以后；保留唐、吐蕃、南诏、回鹘等上游轮廓，不是盛唐最大版图。未细分藩镇，也未将中央名义辖境当作逐地实际控制的证明。', ['tang', 'tibet']),
+    1000: ('北宋、辽并立。1000年已有党项地方政权，但上游Xixia边界没有与该阶段对应的校订依据，已留空；西夏1038年建国。', ['xia-formation']),
+}
+
+
+def source_filename(year):
+    return f'world_bc{abs(year)}.geojson' if year < 0 else f'world_{year}.geojson'
 
 
 def sha(data):
@@ -90,7 +118,7 @@ def fetch(relative, cache_dir):
 
 
 def build_year(year, cache_dir):
-    filename = f'world_{year}.geojson'
+    filename = source_filename(year)
     raw = fetch(f'geojson/{filename}', cache_dir)
     upstream = json.loads(raw)
     assert upstream['type'] == 'FeatureCollection'
@@ -132,6 +160,12 @@ def build_year(year, cache_dir):
         'retainedVertexCount': sum(vertex_count(feature['geometry']['coordinates']) for feature in features),
         'transformation': TRANSFORMATION, 'excludedFeatures': exclusions, 'qualityWarnings': warnings,
     }
+    if year in CONTEXT:
+        note, source_keys = CONTEXT[year]
+        record['contextNote'] = note
+        record['chronologySources'] = [SOURCES[key] for key in source_keys]
+        record['reviewLevel'] = 'period-and-label-screening-only'
+        record['reviewedAt'] = '2026-12-29'
     return record, output
 
 
@@ -143,7 +177,7 @@ def main():
     index_raw = fetch('index.json', args.cache_dir)
     available = {entry['year']: entry['filename'] for entry in json.loads(index_raw)['years']}
     for year in YEARS:
-        assert available.get(year) == f'world_{year}.geojson', f'No real upstream snapshot for {year}'
+        assert available.get(year) == source_filename(year), f'No real upstream snapshot for {year}'
     with ThreadPoolExecutor(max_workers=4) as pool:
         built = list(pool.map(lambda year: build_year(year, args.cache_dir), YEARS))
     manifest = {
@@ -154,10 +188,13 @@ def main():
         },
         'bounds': BOUNDS, 'snapshots': [record for record, _ in built],
         'unavailableYears': UNAVAILABLE,
-        'missingYears': [{'year': 220, 'reason': '固定上游没有220年快照；不将200年或其他年份改名代替。'}],
+        'missingYears': [
+            {'year': -221, 'reason': '固定上游没有公元前221年快照；不能将前200年的西汉图改称秦统一时期。'},
+            {'year': 220, 'reason': '固定上游没有220年快照；不将200年或其他年份改名代替。'},
+        ],
         'note': '中国及周边专题窗口；离散近似政权轮廓。保留原始几何细节，未绘制府县行政边界。',
         'qualityWarnings': [PRECISION, GAP_WARNING, '部分年份因明显年代冲突停用；不得静默回退到全球版同年图层。'],
-        'transformation': TRANSFORMATION, 'retrieved': '2026-12-27',
+        'transformation': TRANSFORMATION, 'retrieved': '2026-12-29',
     }
     outputs = [(ROOT / record['file'], output) for record, output in built]
     outputs.append((ROOT / 'data/china-atlas.json', serialized(manifest, indent=2)))

@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-29",
+  "sources": [
+    {
+      "id": "cao-2014-cropland",
+      "title": "近300年中国耕地数据集重建与耕地变化分析",
+      "authors": [
+        "曹雪",
+        "金晓斌",
+        "王金朔",
+        "缪丽娟",
+        "周寅康"
+      ],
+      "year": 2014,
+      "publication": "地理学报 69(7): 896—906",
+      "doi": "10.11821/dlxb201407002",
+      "url": "https://www.geog.com.cn/article/2014/0375-5444/0375-5444-69-7-896.html",
+      "access": "full",
+      "accessNote": "已核对公开全文表1、第1节的省界调整和第4节局限。仅摘录数值事实，不转载论文图表版式。"
+    },
+    {
+      "id": "li-2026-hubei-hunan",
+      "title": "明清时期两湖地区耕地面积重建与时空变化分析",
+      "authors": [
+        "李屹凯",
+        "石羽腾",
+        "叶瑜",
+        "方修琦"
+      ],
+      "year": 2026,
+      "publication": "地理学报 81(3): 825—840",
+      "doi": "10.11821/dlxb202603012",
+      "url": "https://www.geog.com.cn/EN/abstract/article/0375-5444/77492",
+      "access": "full",
+      "accessNote": "已核对公开全文第3.3、4.1、5.3与6节。1391年采用正文和结论的1.97万平方千米；英文摘要为1.96，保留此差异。"
+    },
+    {
+      "id": "zhang-1999-qing-population",
+      "title": "对清代前中期人口发展的再认识",
+      "authors": [
+        "张岩"
+      ],
+      "year": 1999,
+      "publication": "江汉论坛 1999年第1期；中国科学院自然科学史研究所农业史网站公开全文",
+      "url": "https://agri-history.ihns.ac.cn/scholars/zhangyan.htm",
+      "access": "full",
+      "accessNote": "已核对全文表3及第三节；这是作者对统计口径的讨论和模型试算，不代表人口史研究的统一定论。"
+    }
+  ],
+  "studies": [
+    {
+      "id": "qing-regional-cropland",
+      "title": "清代以来，耕地向哪里扩展",
+      "kicker": "1661—1985 · 地区对照",
+      "summary": "选一个地区，比较同一篇研究里的七个断面。各地开垦、抛荒与恢复的节奏并不相同。",
+      "sourceId": "cao-2014-cropland",
+      "sourceLocator": "表1，第1.1—1.3节、第4节",
+      "scopeNote": "按作者调整后的现代省界和合并地区统计，不是各年清朝疆域内的总量。",
+      "methodNote": "作者将赋税田亩订正为耕地，调整省界，并对缺漏资料作引用或插补。这里保留表中的七个年份，不再补算。不同年代基础资料与订正方法有变化，结果是研究重建值。",
+      "unitNote": "原表单位为千公顷（10³ hm²）；图中除以10显示为万公顷。",
+      "years": [
+        1661,
+        1724,
+        1820,
+        1887,
+        1933,
+        1952,
+        1985
+      ],
+      "metrics": [
+        {
+          "id": "cropland",
+          "title": "耕地",
+          "unit": "万公顷",
+          "rawUnit": "千公顷",
+          "divisor": 10,
+          "digits": 1,
+          "kind": "研究重建",
+          "color": "#b8c69b"
+        }
+      ],
+      "regions": [
+        {
+          "id": "paper-total",
+          "label": "论文合计",
+          "canCompare": false,
+          "scopeNote": "原表早期青海、西藏等有空项，合计的覆盖并非完全相同，因此不计算总量增减率。"
+        },
+        {
+          "id": "sichuan-chongqing",
+          "label": "川渝地区",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "northeast",
+          "label": "东北地区",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "shandong",
+          "label": "山东",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "hubei",
+          "label": "湖北",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "hunan",
+          "label": "湖南",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "anhui",
+          "label": "安徽",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        },
+        {
+          "id": "zhejiang",
+          "label": "浙江",
+          "canCompare": true,
+          "scopeNote": "保留论文的地区合并与省界调整口径。"
+        }
+      ],
+      "observations": [
+        {
+          "regionId": "paper-total",
+          "year": 1661,
+          "values": {
+            "cropland": 42448
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1724,
+          "values": {
+            "cropland": 61957
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1820,
+          "values": {
+            "cropland": 81707
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1887,
+          "values": {
+            "cropland": 88570
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1933,
+          "values": {
+            "cropland": 105753
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1952,
+          "values": {
+            "cropland": 144219
+          }
+        },
+        {
+          "regionId": "paper-total",
+          "year": 1985,
+          "values": {
+            "cropland": 136860
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1661,
+          "values": {
+            "cropland": 102
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1724,
+          "values": {
+            "cropland": 3179
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1820,
+          "values": {
+            "cropland": 5291
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1887,
+          "values": {
+            "cropland": 6845
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1933,
+          "values": {
+            "cropland": 10363
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1952,
+          "values": {
+            "cropland": 12241
+          }
+        },
+        {
+          "regionId": "sichuan-chongqing",
+          "year": 1985,
+          "values": {
+            "cropland": 11141
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1661,
+          "values": {
+            "cropland": 429
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1724,
+          "values": {
+            "cropland": 633
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1820,
+          "values": {
+            "cropland": 2718
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1887,
+          "values": {
+            "cropland": 8102
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1933,
+          "values": {
+            "cropland": 11390
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1952,
+          "values": {
+            "cropland": 20638
+          }
+        },
+        {
+          "regionId": "northeast",
+          "year": 1985,
+          "values": {
+            "cropland": 21229
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1661,
+          "values": {
+            "cropland": 4733
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1724,
+          "values": {
+            "cropland": 6708
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1820,
+          "values": {
+            "cropland": 8545
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1887,
+          "values": {
+            "cropland": 8327
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1933,
+          "values": {
+            "cropland": 9772
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1952,
+          "values": {
+            "cropland": 9244
+          }
+        },
+        {
+          "regionId": "shandong",
+          "year": 1985,
+          "values": {
+            "cropland": 9137
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1661,
+          "values": {
+            "cropland": 3112
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1724,
+          "values": {
+            "cropland": 3748
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1820,
+          "values": {
+            "cropland": 4125
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1887,
+          "values": {
+            "cropland": 4592
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1933,
+          "values": {
+            "cropland": 4300
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1952,
+          "values": {
+            "cropland": 4916
+          }
+        },
+        {
+          "regionId": "hubei",
+          "year": 1985,
+          "values": {
+            "cropland": 4437
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1661,
+          "values": {
+            "cropland": 1168
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1724,
+          "values": {
+            "cropland": 1664
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1820,
+          "values": {
+            "cropland": 2817
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1887,
+          "values": {
+            "cropland": 3346
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1933,
+          "values": {
+            "cropland": 3347
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1952,
+          "values": {
+            "cropland": 5325
+          }
+        },
+        {
+          "regionId": "hunan",
+          "year": 1985,
+          "values": {
+            "cropland": 4988
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1661,
+          "values": {
+            "cropland": 2588
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1724,
+          "values": {
+            "cropland": 2894
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1820,
+          "values": {
+            "cropland": 5667
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1887,
+          "values": {
+            "cropland": 3385
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1933,
+          "values": {
+            "cropland": 4875
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1952,
+          "values": {
+            "cropland": 7580
+          }
+        },
+        {
+          "regionId": "anhui",
+          "year": 1985,
+          "values": {
+            "cropland": 6108
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1661,
+          "values": {
+            "cropland": 2764
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1724,
+          "values": {
+            "cropland": 2896
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1820,
+          "values": {
+            "cropland": 3600
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1887,
+          "values": {
+            "cropland": 3708
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1933,
+          "values": {
+            "cropland": 3381
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1952,
+          "values": {
+            "cropland": 3065
+          }
+        },
+        {
+          "regionId": "zhejiang",
+          "year": 1985,
+          "values": {
+            "cropland": 2618
+          }
+        }
+      ],
+      "missingIndicators": [
+        "本研究未提供同一地区、同一年份的人口和粮食产量表，暂不配算人均耕地。"
+      ]
+    },
+    {
+      "id": "ming-qing-hubei-hunan",
+      "title": "两湖：开垦、战乱与恢复",
+      "kicker": "1391—1850 · 县域资料重建",
+      "summary": "从明初到清中期，看湖北、湖南耕地的扩展与一次明显回落。",
+      "sourceId": "li-2026-hubei-hunan",
+      "sourceLocator": "第4.1节与第6节；1681年折算方法见第3.3节",
+      "scopeNote": "两湖地区，即论文研究的湖北与湖南范围；不是整个明朝或清朝。",
+      "methodNote": "平原丘陵以地方志田亩校正，西部山地部分由人口和粮食需求估计。1681年仅约30.56%的县有田亩记录，总量是作者按这些县的相对变化折算，不能视作逐县完整清丈。",
+      "unitNote": "单位为万平方千米。1391年正文、结论写1.97，英文摘要写1.96；此处采用正文值，不用摘要增幅反推更多小数。",
+      "years": [
+        1391,
+        1582,
+        1681,
+        1750,
+        1850
+      ],
+      "metrics": [
+        {
+          "id": "cropland",
+          "title": "耕地",
+          "unit": "万平方千米",
+          "rawUnit": "万平方千米",
+          "divisor": 1,
+          "digits": 2,
+          "kind": "研究重建",
+          "color": "#b8c69b"
+        }
+      ],
+      "regions": [
+        {
+          "id": "hubei-hunan",
+          "label": "湖北与湖南",
+          "canCompare": true,
+          "scopeNote": "同一论文研究区域；各时间断面的重建方法和不确定性不同。"
+        }
+      ],
+      "observations": [
+        {
+          "regionId": "hubei-hunan",
+          "year": 1391,
+          "values": {
+            "cropland": 1.97
+          },
+          "note": "正文明确给出的重建数值。"
+        },
+        {
+          "regionId": "hubei-hunan",
+          "year": 1582,
+          "values": {
+            "cropland": 5.79
+          },
+          "note": "正文明确给出的重建数值。"
+        },
+        {
+          "regionId": "hubei-hunan",
+          "year": 1681,
+          "values": {
+            "cropland": 2.93
+          },
+          "note": "部分有记载县比例折算的区域总量。"
+        },
+        {
+          "regionId": "hubei-hunan",
+          "year": 1750,
+          "values": {
+            "cropland": 6.18
+          },
+          "note": "正文明确给出的重建数值。"
+        },
+        {
+          "regionId": "hubei-hunan",
+          "year": 1850,
+          "values": {
+            "cropland": 6.59
+          },
+          "note": "正文明确给出的重建数值。"
+        }
+      ],
+      "missingIndicators": [
+        "人口、粮食产量：未在本模块录入。部分耕地由人口假设估算，不能再据此反推产量来相互验证。"
+      ]
+    },
+    {
+      "id": "qing-population-method",
+      "title": "清代人口：登记数与估算",
+      "kicker": "1700—1851 · 一项方法讨论",
+      "summary": "同一年也可能有不同数字。把文献登记与作者试算并排看，先分清它们在数什么。",
+      "sourceId": "zhang-1999-qing-population",
+      "sourceLocator": "表3及第三节",
+      "scopeNote": "论文对清代全国人口的讨论；登记覆盖并非固定现代国界，亦不等同于普查。",
+      "methodNote": "作者以1700年约1.5亿人为基数、年均约0.7%增长作推测；这些是论文给出的试算值，不能当作逐年观察或学界共识。另一列为作者概括的《清实录》记载数。两列分开显示，不彼此补缺。",
+      "unitNote": "保留论文表3的约数，统一显示为亿人。1700年原表记录2010万丁，丁是赋税统计单位，人口登记值置为空，不以丁折口。",
+      "years": [
+        1700,
+        1741,
+        1790,
+        1820,
+        1850,
+        1851
+      ],
+      "metrics": [
+        {
+          "id": "populationModel",
+          "title": "作者试算人口",
+          "unit": "亿人",
+          "rawUnit": "亿人",
+          "divisor": 1,
+          "digits": 2,
+          "kind": "模型估计",
+          "color": "#b9cdd8"
+        },
+        {
+          "id": "populationRecorded",
+          "title": "论文所列登记数",
+          "unit": "亿人",
+          "rawUnit": "亿人",
+          "divisor": 1,
+          "digits": 2,
+          "kind": "文献记载约数",
+          "color": "#d9b87e",
+          "missingNote": "1700年只列丁数，不纳入人口比较。"
+        }
+      ],
+      "regions": [
+        {
+          "id": "qing-study-scope",
+          "label": "论文讨论范围",
+          "canCompare": false,
+          "scopeNote": "登记覆盖和模型假设有别；不以此计算真实人口增长率。"
+        }
+      ],
+      "observations": [
+        {
+          "regionId": "qing-study-scope",
+          "year": 1700,
+          "values": {
+            "populationModel": 1.5,
+            "populationRecorded": null
+          },
+          "note": "原文为2010万丁；不可替作2010万人。"
+        },
+        {
+          "regionId": "qing-study-scope",
+          "year": 1741,
+          "values": {
+            "populationModel": 2,
+            "populationRecorded": 1.4
+          },
+          "note": "两列均保留作者表中约数。"
+        },
+        {
+          "regionId": "qing-study-scope",
+          "year": 1790,
+          "values": {
+            "populationModel": 2.8,
+            "populationRecorded": 3
+          },
+          "note": "两列均保留作者表中约数。"
+        },
+        {
+          "regionId": "qing-study-scope",
+          "year": 1820,
+          "values": {
+            "populationModel": 3.5,
+            "populationRecorded": 3.5
+          },
+          "note": "两列均保留作者表中约数。"
+        },
+        {
+          "regionId": "qing-study-scope",
+          "year": 1850,
+          "values": {
+            "populationModel": 4.27,
+            "populationRecorded": 4.1
+          },
+          "note": "两列均保留作者表中约数。"
+        },
+        {
+          "regionId": "qing-study-scope",
+          "year": 1851,
+          "values": {
+            "populationModel": 4.3,
+            "populationRecorded": 4.3
+          },
+          "note": "两列均保留作者表中约数。"
+        }
+      ],
+      "missingIndicators": [
+        "本案例不配接其他研究的耕地，不计算人均耕地或粮食产量。"
+      ]
+    }
+  ]
+}

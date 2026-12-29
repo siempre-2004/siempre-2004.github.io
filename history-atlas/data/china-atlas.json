@@ -20,6 +20,225 @@
   ],
   "snapshots": [
     {
+      "year": -200,
+      "file": "data/china-borders/china_-200.geojson",
+      "features": 37,
+      "sha256": "2e8111ba4cfb123360df549821b7a21dc1327d06524b25621c4558a49c945d8c",
+      "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+      "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_bc200.geojson",
+      "upstreamSha256": "e192a3330a7e51358b61a6bfffaf6ff3e9ebf4eb96b532a23632316e86066a80",
+      "upstreamBytes": 948654,
+      "outputBytes": 176082,
+      "sourceFeatureIndexes": [
+        14,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        55,
+        79,
+        80,
+        81,
+        89,
+        90,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        163,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "regionalSourceFeatures": 37,
+      "unnamedFeatures": 21,
+      "retainedVertexCount": 4909,
+      "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
+      "excludedFeatures": [],
+      "qualityWarnings": [
+        "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+        "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
+        "保留21个上游未命名要素，不据此推定政治归属。"
+      ],
+      "contextNote": "西汉初期；与南越等周边政权并列。前200年只是该年源快照，不代表汉武帝时期的扩张范围。",
+      "chronologySources": [
+        {
+          "title": "The Met: Han Dynasty (206 B.C.–220 A.D.)",
+          "url": "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"
+        },
+        {
+          "title": "南越王博物院：南越王宫基本陈列",
+          "url": "https://www.nywmuseum.org.cn/Exhibition/BDetails/jbcl?nid=7695&sid=ztjl"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
+    },
+    {
+      "year": -1,
+      "file": "data/china-borders/china_-1.geojson",
+      "features": 41,
+      "sha256": "586398388e9368e89e2bb8ff150816d063b71a1224938fe3e2aa7c5a1f8363d3",
+      "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+      "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_bc1.geojson",
+      "upstreamSha256": "830fac0104ebafff7b576333cd5ab4a9bf4b6f732ddf828cec47797cf65047cb",
+      "upstreamBytes": 1185421,
+      "outputBytes": 157025,
+      "sourceFeatureIndexes": [
+        13,
+        14,
+        45,
+        46,
+        66,
+        130,
+        131,
+        134,
+        135,
+        142,
+        152,
+        158,
+        163,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        393,
+        396,
+        417,
+        418,
+        434,
+        437,
+        438,
+        439,
+        440,
+        441
+      ],
+      "regionalSourceFeatures": 41,
+      "unnamedFeatures": 29,
+      "retainedVertexCount": 4414,
+      "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
+      "excludedFeatures": [],
+      "qualityWarnings": [
+        "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+        "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
+        "保留29个上游未命名要素，不据此推定政治归属。"
+      ],
+      "contextNote": "公元前1年西汉末期。上游文件world_bc1与索引年-1对应，不能显示成公元1年；边界及周边政权范围尚未逐线复核。",
+      "chronologySources": [
+        {
+          "title": "The Met: Han Dynasty (206 B.C.–220 A.D.)",
+          "url": "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
+    },
+    {
+      "year": 100,
+      "file": "data/china-borders/china_100.geojson",
+      "features": 41,
+      "sha256": "b83908532c6f05c054dae27b0b26956b8732f96480dc25b3572f57990cd841bf",
+      "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+      "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_100.geojson",
+      "upstreamSha256": "d3dba3d4988e481d6438821b7fad847946f7d549c602ebc5a3b49c508358f6ef",
+      "upstreamBytes": 1182426,
+      "outputBytes": 151112,
+      "sourceFeatureIndexes": [
+        13,
+        14,
+        43,
+        44,
+        64,
+        130,
+        136,
+        152,
+        153,
+        157,
+        158,
+        159,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        402,
+        425,
+        426,
+        429,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438
+      ],
+      "regionalSourceFeatures": 41,
+      "unnamedFeatures": 23,
+      "retainedVertexCount": 4252,
+      "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
+      "excludedFeatures": [],
+      "qualityWarnings": [
+        "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+        "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
+        "保留23个上游未命名要素，不据此推定政治归属。"
+      ],
+      "contextNote": "东汉时期的离散概貌；不能把100年的轮廓等同整个汉代，也不能由色块面积换算人口。",
+      "chronologySources": [
+        {
+          "title": "The Met: Han Dynasty (206 B.C.–220 A.D.)",
+          "url": "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
+    },
+    {
       "year": 200,
       "file": "data/china-borders/china_200.geojson",
       "features": 39,
@@ -80,6 +299,95 @@
         "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
         "保留24个上游未命名要素，不据此推定政治归属。"
       ]
+    },
+    {
+      "year": 400,
+      "file": "data/china-borders/china_400.geojson",
+      "features": 38,
+      "sha256": "fa3dcd0dafb6f34315479c2203a21f5e8c4d31e74f9d0f96667830c0ecc1223d",
+      "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+      "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_400.geojson",
+      "upstreamSha256": "3a3cf57e1d117e81b49b9344af49b73fec0674aa14e7d1d1f1d345d08f9ce1f7",
+      "upstreamBytes": 1123300,
+      "outputBytes": 151782,
+      "sourceFeatureIndexes": [
+        13,
+        44,
+        45,
+        46,
+        47,
+        67,
+        129,
+        130,
+        133,
+        159,
+        160,
+        164,
+        165,
+        166,
+        167,
+        169,
+        170,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        361,
+        365,
+        366
+      ],
+      "regionalSourceFeatures": 39,
+      "unnamedFeatures": 24,
+      "retainedVertexCount": 4290,
+      "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
+      "excludedFeatures": [
+        {
+          "name": "Sixteen Kingdoms",
+          "reason": "十六国是多个先后并立政权的时段与区域统称，上游将其绘为一个整区，不能作为单一政权疆域展示。暂不展示该聚合要素，未补绘各政权边界。",
+          "sources": [
+            {
+              "title": "Cambridge History of China, Volume 2: chronology",
+              "url": "https://assets.cambridge.org/97811070/20771/frontmatter/9781107020771_frontmatter.pdf"
+            }
+          ],
+          "sourceFeatureIndexes": [
+            168
+          ]
+        }
+      ],
+      "qualityWarnings": [
+        "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+        "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
+        "有疑点区域已留空，空白不是无人居住或无政权。未补画、合并或改标为其他政权。",
+        "保留24个上游未命名要素，不据此推定政治归属。"
+      ],
+      "contextNote": "东晋与十六国时期。北方多个政权在原图中被合成Sixteen Kingdoms整区，此处已排除，未绘制北魏等各国边界。北凉按397年段业阶段起算，不能理解为401年后的完整统治范围。",
+      "chronologySources": [
+        {
+          "title": "Cambridge History of China, Volume 2: chronology",
+          "url": "https://assets.cambridge.org/97811070/20771/frontmatter/9781107020771_frontmatter.pdf"
+        },
+        {
+          "title": "故宫博物院：北凉（397年段业政权起算）",
+          "url": "https://www.dpm.org.cn/lemmas/243294.html"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
     },
     {
       "year": 600,
@@ -145,6 +453,84 @@
         "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
         "保留23个上游未命名要素，不据此推定政治归属。"
       ]
+    },
+    {
+      "year": 800,
+      "file": "data/china-borders/china_800.geojson",
+      "features": 42,
+      "sha256": "e61c31b74a4aac7aab68d04a2ee3f80d35f55c8a32355f79180f15704da842c5",
+      "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+      "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_800.geojson",
+      "upstreamSha256": "9d046cdc4662109c3f803ae46e2c8cba941aa092ec86eccc7823e6cf1554920c",
+      "upstreamBytes": 977296,
+      "outputBytes": 167544,
+      "sourceFeatureIndexes": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        43,
+        44,
+        45,
+        49,
+        91,
+        100,
+        101,
+        105,
+        148,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        223,
+        224
+      ],
+      "regionalSourceFeatures": 42,
+      "unnamedFeatures": 20,
+      "retainedVertexCount": 4658,
+      "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
+      "excludedFeatures": [],
+      "qualityWarnings": [
+        "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
+        "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
+        "保留20个上游未命名要素，不据此推定政治归属。"
+      ],
+      "contextNote": "唐后期、安史之乱以后；保留唐、吐蕃、南诏、回鹘等上游轮廓，不是盛唐最大版图。未细分藩镇，也未将中央名义辖境当作逐地实际控制的证明。",
+      "chronologySources": [
+        {
+          "title": "The Met: China, 500–1000 A.D.",
+          "url": "https://www.metmuseum.org/de/toah/ht/06/eac.html"
+        },
+        {
+          "title": "The Met: Himalayan Region, 500–1000 A.D.",
+          "url": "https://www.metmuseum.org/pt/toah/ht/06/ssh"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
     },
     {
       "year": 900,
@@ -238,18 +624,17 @@
     {
       "year": 1000,
       "file": "data/china-borders/china_1000.geojson",
-      "features": 44,
-      "sha256": "81f3ffc3f9c3554a1bd6b38c4ac76d8813d780b88a47cc8f42f7a21a17cec43f",
+      "features": 43,
+      "sha256": "b30ad91d5206163717a225b395a3e98e6f1d6f87433d4617fb777b3966a51418",
       "precisionNote": "保留上游原始几何细节；仍为近似政权轮廓，不是精确历史疆界或省府县界。",
       "upstreamUrl": "https://raw.githubusercontent.com/aourednik/historical-basemaps/2bc211ee968eef5706857a171e68c199ae47c80f/geojson/world_1000.geojson",
       "upstreamSha256": "2140776fd7888c1d4a30e8f6debdaf56192cdf49587f3b6bb67841930ca82d29",
       "upstreamBytes": 1040461,
-      "outputBytes": 123203,
+      "outputBytes": 122502,
       "sourceFeatureIndexes": [
         1,
         4,
         14,
-        22,
         23,
         24,
         25,
@@ -293,7 +678,7 @@
       ],
       "regionalSourceFeatures": 45,
       "unnamedFeatures": 21,
-      "retainedVertexCount": 3824,
+      "retainedVertexCount": 3800,
       "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
       "excludedFeatures": [
         {
@@ -308,6 +693,19 @@
           "sourceFeatureIndexes": [
             26
           ]
+        },
+        {
+          "name": "Xixia",
+          "reason": "1000年已有李继迁党项地方政权，但西夏1038年才建国；上游该要素与1100年形状完全相同，不能据此认定1000年的控制范围，暂不展示。未把标签改作党项前身来沿用同一边界。",
+          "sources": [
+            {
+              "title": "杜建录：西夏历史与文化，宁夏大学西夏学研究院",
+              "url": "https://xixia.nxu.edu.cn/whkf/lswh.htm"
+            }
+          ],
+          "sourceFeatureIndexes": [
+            22
+          ]
         }
       ],
       "qualityWarnings": [
@@ -315,7 +713,16 @@
         "仅完成部分标签年代初筛，其他边界、归属和邻近地区仍需逐要素史料复核。",
         "有疑点区域已留空，空白不是无人居住或无政权。未补画、合并或改标为其他政权。",
         "保留21个上游未命名要素，不据此推定政治归属。"
-      ]
+      ],
+      "contextNote": "北宋、辽并立。1000年已有党项地方政权，但上游Xixia边界没有与该阶段对应的校订依据，已留空；西夏1038年建国。",
+      "chronologySources": [
+        {
+          "title": "杜建录：西夏历史与文化，宁夏大学西夏学研究院",
+          "url": "https://xixia.nxu.edu.cn/whkf/lswh.htm"
+        }
+      ],
+      "reviewLevel": "period-and-label-screening-only",
+      "reviewedAt": "2026-12-29"
     },
     {
       "year": 1100,
@@ -840,8 +1247,28 @@
   ],
   "unavailableYears": [
     {
+      "year": -100,
+      "reason": "上游仍将Nan-Yue（南越）作为政权；与南越在公元前111年结束的记录冲突，暂不展示该中国快照。",
+      "sources": [
+        {
+          "title": "南越王博物院：南越王宫基本陈列",
+          "url": "https://www.nywmuseum.org.cn/Exhibition/BDetails/jbcl?nid=7695&sid=ztjl"
+        }
+      ]
+    },
+    {
       "year": 300,
       "reason": "上游出现304年才建立的Han Zhao（汉赵／前赵），暂不展示中国地图。",
+      "sources": [
+        {
+          "title": "Cambridge History of China, Volume 2: chronology",
+          "url": "https://assets.cambridge.org/97811070/20771/frontmatter/9781107020771_frontmatter.pdf"
+        }
+      ]
+    },
+    {
+      "year": 500,
+      "reason": "上游南方仍标Jin Empire（晋）；与东晋420年结束、500年处于南齐时期的记录冲突，暂不展示该中国快照。",
       "sources": [
         {
           "title": "Cambridge History of China, Volume 2: chronology",
@@ -882,6 +1309,10 @@
   ],
   "missingYears": [
     {
+      "year": -221,
+      "reason": "固定上游没有公元前221年快照；不能将前200年的西汉图改称秦统一时期。"
+    },
+    {
       "year": 220,
       "reason": "固定上游没有220年快照；不将200年或其他年份改名代替。"
     }
@@ -893,5 +1324,5 @@
     "部分年份因明显年代冲突停用；不得静默回退到全球版同年图层。"
   ],
   "transformation": "Select whole source features intersecting [73,15,137,54]; exclude explicitly documented suspect features; preserve all remaining geometries, coordinates and properties exactly as parsed. No clipping, simplification, rounding, relabeling or filling.",
-  "retrieved": "2026-12-27"
+  "retrieved": "2026-12-29"
 }

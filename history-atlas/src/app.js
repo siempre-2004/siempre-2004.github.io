@@ -5,23 +5,28 @@ import {DEFAULT_INDICATORS, DEFAULT_REGIONS, buildTimeline, resolveObservation, 
 import {renderChangeOverview} from './change-charts.js';
 import {renderChinaExplorer, selectChinaMilestone} from './china-explorer.js';
 import {renderSongStudy} from './song-study.js';
+import {renderChinaGuide,renderEraRail,periodsForYear,availablePeriodYears} from './china-guide.js';
+import {renderChinaStudies} from './china-studies.js';
+import {chinaPolityAliases,labelPoint,namedChinaFeatures} from './map-labels.js';
 
 const $ = selector => document.querySelector(selector);
-const state = {index: 3, region: 'world', period: 'all', compare: false, compareIndex: 4, borders: true, events: true, selectedEvent: null, query: '', metric:'population', trendWindow:'all'};
+const state = {index: 3, region: 'world', period: 'near', compare: false, compareIndex: 4, borders: true, events: true, selectedEvent: null, query: '', metric:'population', trendWindow:'all'};
 const regionViews = {world: {center: [23, 18], zoom: 2}, 'east-asia': {center: [34, 111], zoom: 4}, europe: {center: [49, 16], zoom: 4}, china: {center:[34,104],zoom:4}};
 let snapshots = [], borderSnapshots = [], availableYears = [], events = [], indicatorData = null, indicatorError = null, visualStories = [], storiesError = null, manifest, map, compareMap, borderLayer, compareLayer, markerLayer, currentGeoJSON;
 let focusScrollY=0;
+let chinaPeriods=null,chinaWars=null,chinaStudyData=null,chinaPeriodId=null;
+let chinaGuideError=null,chinaWarsError=null,chinaStudyError=null;
 let timer = null, toastTimer = null, renderToken = 0, compareToken = 0, syncing = false, landData;
 let chinaAtlas=null, chinaResearch=null, chinaAtlasError=null, chinaResearchError=null, chinaMarkerLayer=null;
 const cache = new Map();
 const mainLayers = new Map();
-const aliases = {'Han':'汉','Song Empire':'宋','Ming Empire':'明','Qing Empire':'清','Roman Empire':'罗马帝国','Byzantine Empire':'拜占庭帝国','France':'法国','England':'英格兰','Ottoman Empire':'奥斯曼帝国','Great Khanate':'大汗国','Xixia':'西夏','Liao':'辽'};
+const aliases = {...chinaPolityAliases,'Han':'汉','Song Empire':'宋','Ming Empire':'明','Qing Empire':'清','Roman Empire':'罗马帝国','Byzantine Empire':'拜占庭帝国','France':'法国','England':'英格兰','Ottoman Empire':'奥斯曼帝国','Great Khanate':'大汗国','Xixia':'西夏','Liao':'辽'};
 const polityName = feature => feature.properties?.NAME || feature.properties?.name || '资料空缺 / 未命名区域';
 const displayName = name => aliases[name] ? `${aliases[name]} · ${name}` : name;
 function safeURL(url) { try { const parsed = new URL(url); return ['https:','http:'].includes(parsed.protocol) ? parsed.href : '#'; } catch { return '#'; } }
 async function readJSON(path) { const response = await fetch(path); if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`); return response.json(); }
 function activeBorderSnapshots() {return state.region==='china' ? (chinaAtlas?.snapshots || []).map(item=>({...item,sourceKind:'china'})) : borderSnapshots;}
-function unavailableMapMessage(year) {const unavailable=state.region==='china' && chinaAtlas?.unavailableYears?.find(item=>item.year===year);return unavailable?`${year} 年中国专题暂不展示：${unavailable.reason}`:state.region==='china'?'该年暂无中国专题疆域快照，仅显示地理参照与指标':'该年暂无疆域快照，仅显示地理参照与指标';}
+function unavailableMapMessage(year) {const unavailable=state.region==='china' && chinaAtlas?.unavailableYears?.find(item=>item.year===year);return unavailable?`${formatYear(year)} 中国专题暂不展示：${unavailable.reason}`:state.region==='china'?'该年暂无中国专题疆域快照，仅显示地理参照与指标':'该年暂无疆域快照，仅显示地理参照与指标';}
 function mapQualityMessage(snapshot) {if(snapshot.sourceKind==='china') return snapshot.excludedFeatures?.length?'部分区域待核对，暂时留空。空白不代表没有政权。':'近似疆域；边界尚未逐一核对。';const issue=chinaAtlas?.unavailableYears?.find(item=>item.year===snapshot.year);return issue&&snapshot.file?'中国区域的来源标注有年代冲突，该年未纳入中国专题。':'';}
 function getSnapshot(index) { const path = snapshots[index].file; if(!path) return Promise.resolve(null); if (!cache.has(path)) cache.set(path, readJSON(path).catch(error => { cache.delete(path); throw error; })); return cache.get(path); }
 function notify(message) { clearTimeout(toastTimer); $('#toast').textContent = message; $('#toast').hidden = false; toastTimer = setTimeout(() => { $('#toast').hidden = true; }, 3500); }
@@ -46,7 +51,9 @@ function showFeature(feature, year, snapshot=null) {
   const precision = Number(props.BORDERPRECISION);
   const chinese=snapshot?.sourceKind==='china';
   const precisionText = precision === 3 ? '上游标注：国际法划定' : precision === 2 ? '上游标注：较精确' : '近似边界 / 未明确标注';
-  $('#detail').innerHTML = `<span class="detail-kicker">疆域快照 · ${esc(formatYear(year))}</span><h2>${esc(displayName(name))}</h2><p>${name === '资料空缺 / 未命名区域' ? '来源未记录名称。空白不代表无人居住或没有政权。' : `此区域来自 ${esc(formatYear(year))} 的历史疆域数据。${chinese?'边界为近似重建；更多细节不代表更高精度。':'适合观察大范围变化，不能据此判断精确边界。'}`}</p><dl class="detail-meta"><dt>上游名称</dt><dd>${esc(name)}</dd><dt>所属 / 控制</dt><dd>${esc(props.SUBJECTO || '未标注')}</dd><dt>文化区域</dt><dd>${esc(props.PARTOF || '未标注')}</dd><dt>边界精度</dt><dd>${esc(precisionText)}</dd></dl><p class="source-note">虚线表示近似或精度未明的边界。史料中的影响范围、文化区域和政治控制范围，不能一概视为现代国界。</p><h3 class="minor-heading">资料来源</h3>${sourcesHTML([{title:'historical-basemaps · 原始数据与说明',url:(chinese?chinaAtlas?.source?.url:manifest.source?.url) || 'https://github.com/aourednik/historical-basemaps'}])}`;
+  const period=periodsForYear(chinaPeriods?.periods||[],year).find(p=>p.id===chinaPeriodId)||periodsForYear(chinaPeriods?.periods||[],year)[0];
+  $('#detail').innerHTML = `<span class="detail-kicker">疆域快照 · ${esc(formatYear(year))}</span><h2>${esc(displayName(name))}</h2><p>${name === '资料空缺 / 未命名区域' ? '来源未记录名称。空白不代表无人居住或没有政权。' : `此区域来自 ${esc(formatYear(year))} 的历史疆域数据。${chinese?'边界为近似重建；更多细节不代表更高精度。':'适合观察大范围变化，不能据此判断精确边界。'}`}</p>${chinese&&period?`<div class="feature-context"><h3 class="minor-heading">这幅图的时代背景 · ${esc(period.title)}</h3><p>${esc(period.territory)}</p><button class="button" id="feature-era-details">阅读这一时期</button></div>`:''}<dl class="detail-meta"><dt>上游名称</dt><dd>${esc(name)}</dd><dt>所属 / 控制</dt><dd>${esc(props.SUBJECTO || '未标注')}</dd><dt>文化区域</dt><dd>${esc(props.PARTOF || '未标注')}</dd><dt>边界精度</dt><dd>${esc(precisionText)}</dd></dl>${chinese&&snapshot?.contextNote?`<p class="source-note"><strong>这一年的核对记录</strong><br>${esc(snapshot.contextNote)}</p>`:''}<p class="source-note">虚线表示近似或精度未明的边界。史料中的影响范围、文化区域和政治控制范围，不能一概视为现代国界。</p><h3 class="minor-heading">资料来源</h3>${sourcesHTML([{title:'historical-basemaps · 原始数据与说明',url:(chinese?chinaAtlas?.source?.url:manifest.source?.url) || 'https://github.com/aourednik/historical-basemaps'}])}`;
+  $('#feature-era-details')?.addEventListener('click',()=>$('#china-history-guide').scrollIntoView({behavior:'smooth',block:'start'}));
   updateHash();
   highlightEventCard();
   revealEventPanel();
@@ -55,7 +62,7 @@ function showFeature(feature, year, snapshot=null) {
 function showEvent(event, fly = true) {
   state.selectedEvent = event.id;
   const date = event.endYear && event.endYear !== event.year ? `${formatYear(event.year)}—${event.endYear}` : formatYear(event.year);
-  $('#detail').innerHTML = `<span class="detail-kicker">${event.category === 'battle' ? '战争与战役' : '历史事件'} · ${esc(date)}</span><h2>${esc(event.title)}</h2><p>${esc(event.summary)}</p><dl class="detail-meta"><dt>事件年代</dt><dd>${esc(date)}</dd><dt>当前年份</dt><dd>${esc(formatYear(snapshots[state.index].year))}${snapshots[state.index].hasBorders ? ' · 疆域快照' : ' · 无疆域快照'}</dd><dt>位置精度</dt><dd>近似地点 / 区域中心</dd></dl><p class="source-note">${esc(event.locationNote || '位置用于区域定位，不代表经过实地测量的精确坐标。')}</p><button id="event-snapshot" class="button detail-button">查看邻近年份地图</button><h3 class="minor-heading">阅读来源</h3>${sourcesHTML(event.sources || [])}`;
+  $('#detail').innerHTML = `<span class="detail-kicker">${event.category === 'battle' ? '战争与战役' : '历史事件'} · ${esc(date)}</span><h2>${esc(event.title)}</h2><p>${esc(event.summary)}</p><dl class="detail-meta"><dt>事件年代</dt><dd>${esc(date)}</dd><dt>当前年份</dt><dd>${esc(formatYear(snapshots[state.index].year))}${snapshots[state.index].hasBorders ? ' · 疆域快照' : ' · 无疆域快照'}</dd><dt>位置精度</dt><dd>近似地点 / 区域中心</dd></dl><p class="source-note">${esc(event.locationNote || '位置用于区域定位，不代表经过实地测量的精确坐标。')}</p><button id="event-snapshot" class="button detail-button">查看邻近年份地图</button>${event.participants?`<h3 class="minor-heading">交战双方</h3><p>${esc(Array.isArray(event.participants)?event.participants.join(' / '):event.participants)}</p>`:''}${event.outcome?`<h3 class="minor-heading">结果</h3><p>${esc(event.outcome)}</p>`:''}${event.impact?`<h3 class="minor-heading">后续影响</h3><p>${esc(event.impact)}</p>`:''}<h3 class="minor-heading">阅读来源</h3>${sourcesHTML(event.sources || [])}`;
   $('#event-snapshot').addEventListener('click', () => { const candidates=activeBorderSnapshots();const nearest = candidates[nearestSnapshotIndex(candidates,event.year)]; if(!nearest) {notify('该地区尚无可用疆域地图');return;} const index = snapshots.findIndex(item=>item.year===nearest.year); setYear(index); notify(`已切至 ${formatYear(snapshots[index].year)} 快照；事件年代为 ${formatYear(event.year)}`); });
   if(fly && event.coordinates?.length === 2) map.setView([event.coordinates[1],event.coordinates[0]],Math.max(map.getZoom(),4),{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});
   highlightEventCard();
@@ -76,13 +83,13 @@ function drawEvents() {
   }
   if(state.events) markerLayer.addTo(map);
   $('#event-count').textContent = `${selected.length} 个`;
-  $('#event-list').innerHTML = selected.length ? selected.map(event => `<button class="event-card" data-event="${esc(event.id)}" aria-pressed="false"><span class="event-year">${esc(event.year)}</span><span><strong>${esc(event.title)}</strong><small>${event.category === 'battle' ? '战争 / 战役' : '政治 / 历史'} · ${event.region === 'east-asia' ? '东亚' : event.region === 'europe' ? '欧洲' : '世界'}</small></span><span class="event-arrow" aria-hidden="true">↗</span></button>`).join('') : '<p class="empty-events">当前区域与年代范围内暂无收录事件。可切换“全部收录事件”或世界视角。</p>';
+  $('#event-list').innerHTML = selected.length ? selected.map(event => `<button class="event-card" data-event="${esc(event.id)}" aria-pressed="false"><span class="event-year">${esc(event.year<0?`前${Math.abs(event.year)}`:event.year)}</span><span><strong>${esc(event.title)}</strong><small>${event.category === 'battle' ? '战争 / 战役' : '政治 / 历史'} · ${event.region === 'east-asia' ? '东亚' : event.region === 'europe' ? '欧洲' : '世界'}</small></span></button>`).join('') : '<p class="empty-events">当前区域与年代范围内暂无收录事件。可切换“全部收录事件”或世界视角。</p>';
   $('#event-list').querySelectorAll('button').forEach(button => button.addEventListener('click', () => showEvent(events.find(event => event.id === button.dataset.event))));
   highlightEventCard(); drawChinaPlaces();
 }
 function makeBorderLayer(data, target, year, isMain, snapshot=null) {
   if(isMain) mainLayers.clear();
-  return L.geoJSON(data,{style:regionStyle,onEachFeature:(feature, layer) => {
+  const geometryLayer=L.geoJSON(data,{style:regionStyle,onEachFeature:(feature, layer) => {
     const name = polityName(feature);
     if(isMain) { if(!mainLayers.has(name)) mainLayers.set(name,[]); mainLayers.get(name).push(layer); }
     layer.bindTooltip(esc(displayName(name)),{sticky:true});
@@ -90,12 +97,27 @@ function makeBorderLayer(data, target, year, isMain, snapshot=null) {
     layer.on('mouseout', () => layer.setStyle(regionStyle(feature)));
     layer.on('click', () => showFeature(feature,year,snapshot));
   }});
+  if(snapshot?.sourceKind!=='china') return geometryLayer;
+  const group=L.featureGroup([geometryLayer]);
+  for(const feature of namedChinaFeatures(data)) {
+    const point=labelPoint(feature.geometry);if(!point) continue;
+    const name=polityName(feature),label=chinaPolityAliases[name];
+    L.marker([point[1],point[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'map-polity-label',html:esc(label),iconSize:null,iconAnchor:[20,10]})}).addTo(group);
+  }
+  return group;
+}
+function renderPolityKey(data,year) {
+  const key=$('#map-polity-key');const features=state.region==='china'?namedChinaFeatures(data):[];
+  key.hidden=!features.length;const unique=[...new Map(features.map(f=>[polityName(f),f])).entries()];
+  key.innerHTML='<span>图中区域</span>'+unique.map(([name,f],i)=>`<button data-polity-key="${i}"><i style="background:${colorFor(f.properties?.SUBJECTO||name)}"></i>${esc(chinaPolityAliases[name])}</button>`).join('');
+  requestAnimationFrame(refreshMapLayout);
+  key.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const [name,feature]=unique[Number(b.dataset.polityKey)];const layers=mainLayers.get(name);if(layers?.length)map.fitBounds(L.featureGroup(layers).getBounds(),{padding:[50,50],maxZoom:5,animate:false});showFeature(feature,year,snapshots[state.index]);if(matchMedia('(max-width:780px)').matches)$('.story-panel').scrollIntoView({block:'start',behavior:'smooth'});}));
 }
 async function renderYear() {
   const token = ++renderToken;
   const snapshot = snapshots[state.index];
   if(borderLayer) { map.removeLayer(borderLayer); borderLayer=null; }
-  currentGeoJSON=null; mainLayers.clear(); renderSearch(); $('#map-subtitle').textContent='正在读取此年代的疆域资料';
+  currentGeoJSON=null; mainLayers.clear(); renderPolityKey(null,snapshot.year); renderSearch(); $('#map-subtitle').textContent='正在读取此年代的疆域资料';
   $('#map-loading').textContent = '正在载入地图…'; $('#map-loading').hidden = false; $('#map-loading').classList.remove('error');
   $('#year-range').value = String(state.index); $('#year-range').setAttribute('aria-valuetext',formatYear(snapshot.year)); $('#year-select').value = String(state.index);
   $('#map-year').textContent = Math.abs(snapshot.year); $('.map-heading small')?.replaceChildren(document.createTextNode(snapshot.year < 0 ? '公元前' : '公元'));
@@ -108,7 +130,7 @@ async function renderYear() {
   $('#map-availability').textContent=unavailableMapMessage(snapshot.year);
   $('#map-scale-note').textContent=snapshot.sourceKind==='china'?'中国 · 近似疆域':'世界 / 大陆尺度';
   $('#map-quality-note').textContent=mapQualityMessage(snapshot);$('#map-quality-note').hidden=!$('#map-quality-note').textContent;
-  drawEvents(); renderIndicators(); updateHash();
+  updateCurrentPeriod(snapshot.year);drawEvents(); renderIndicators(); updateHash();
   if(!snapshot.file) {
     $('#map-loading').hidden=true; $('#map-subtitle').textContent='地理参照 · 指标年代';
     $('#snapshot-status').textContent=`${formatYear(snapshot.year)} · 无疆域快照`;
@@ -121,9 +143,9 @@ async function renderYear() {
     currentGeoJSON = data;
     borderLayer = makeBorderLayer(data,map,snapshot.year,true,snapshot);
     if(state.borders) borderLayer.addTo(map);
-    drawEvents();
+    renderPolityKey(data,snapshot.year);drawEvents();
     $('#map-loading').hidden = true;
-    $('#map-subtitle').textContent = `${snapshot.sourceKind==='china'?'中国':'世界'} · ${data.features.filter(feature => feature.properties?.NAME || feature.properties?.name).length} 个已命名政权与区域`;
+    $('#map-subtitle').textContent = snapshot.sourceKind==='china'?'中国及周边 · 近似疆域快照':`世界 · ${data.features.filter(feature => feature.properties?.NAME || feature.properties?.name).length} 个已命名政权与区域`;
     if(state.selectedEvent) { const event = events.find(item => item.id === state.selectedEvent); if(event) showEvent(event,false); }
     renderSearch(); updateHash();
   } catch(error) {
@@ -182,6 +204,7 @@ function setRegion(region) {
   if(previousRegion!==region) {snapshots=buildTimeline(activeBorderSnapshots(),[...(indicatorData?.timelineYears || []),mainYear,compareYear]);state.index=Math.max(0,snapshots.findIndex(item=>item.year===mainYear));state.compareIndex=Math.max(0,snapshots.findIndex(item=>item.year===compareYear));refreshTimelineControls();}
   document.querySelectorAll('.region').forEach(button => { const active=button.dataset.region===region; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
   if(region === 'world') map.fitBounds([[-58,-178],[80,178]],{padding:[15,15],maxZoom:2,animate:false});
+  else if(region==='china'&&matchMedia('(max-width:780px)').matches) map.fitBounds(chinaAtlas?.bounds||[[15,73],[54,137]],{padding:[12,28],maxZoom:4,animate:false});
   else map.setView(regionViews[region].center,regionViews[region].zoom,{animate:false});
   drawEvents(); renderIndicators(); updateHash();
   if(previousRegion!==region) {renderYear();if(state.compare)renderCompare();}
@@ -212,7 +235,7 @@ function refreshTimelineControls() {
   $('#year-range').max=String(snapshots.length-1);
   $('#year-range').value=String(state.index);
   $('#year-range').setAttribute('aria-valuetext',formatYear(snapshots[state.index].year));
-  $('#year-ticks').innerHTML=snapshots.map(snapshot=>`<span class="${snapshot.hasBorders ? '' : 'indicator-only'}" title="${snapshot.hasBorders ? '疆域快照' : '该年无疆域快照'}">${esc(snapshot.year)}</span>`).join('');
+  $('#year-ticks').innerHTML=snapshots.map(snapshot=>`<span class="${snapshot.hasBorders ? '' : 'indicator-only'}" title="${snapshot.hasBorders ? '疆域快照' : '该年无疆域快照'}">${esc(snapshot.year<0?`前${Math.abs(snapshot.year)}`:snapshot.year)}</span>`).join('');
   $('#year-ticks').querySelectorAll('span').forEach((tick,index)=>tick.classList.toggle('active',index===state.index));
   $('#snapshot-count').textContent=`${activeBorderSnapshots().length} 幅疆域 · ${snapshots.length} 个节点`;
 }
@@ -311,10 +334,39 @@ function renderIndicators() {
   updateActiveStories(); renderChinaSection();
 }
 
+function studyYears(data) {return (data?.studies||[]).flatMap(study=>study.years||[]).filter(Number.isInteger);}
+function updateCurrentPeriod(year) {
+  const matches=periodsForYear(chinaPeriods?.periods||[],year);
+  if(!matches.some(p=>p.id===chinaPeriodId)) chinaPeriodId=matches[0]?.id||null;
+}
+function selectChinaPeriod(id) {
+  const period=chinaPeriods?.periods?.find(p=>p.id===id);if(!period)return;
+  if(state.region!=='china')setRegion('china');chinaPeriodId=id;
+  const years=availablePeriodYears(period,chinaAtlas),preferred=(period.mapYearCandidates||[]).find(y=>years.includes(y));
+  selectChinaYear(preferred??years[0]??period.startYear,{scroll:false});
+}
+function openChinaWar(event) {
+  if(!event)return;if(state.region!=='china')setRegion('china');
+  selectChinaYear(event.year,{scroll:false});showEvent(event,true);
+  (matchMedia('(max-width:780px)').matches?$('.story-panel'):$('.map-workspace')).scrollIntoView({behavior:'smooth',block:'start'});
+}
 function renderChinaSection() {
   const visible=state.region==='china';
   $('#china-explorer').hidden=!visible;$('#china-panel-link').hidden=!visible;$('#china-legend').hidden=!visible || !chinaResearch?.milestones?.length;
+  $('#china-era-bar').hidden=!visible;$('#china-history-guide').hidden=!visible;$('#china-studies').hidden=!visible;
   if(!visible) return;
+  renderEraRail($('#china-era-bar'),{data:chinaPeriods,atlas:chinaAtlas,periodId:chinaPeriodId,onPeriodSelect:selectChinaPeriod});
+  renderChinaGuide($('#china-history-guide'),{data:chinaPeriods,atlas:chinaAtlas,wars:chinaWars,year:snapshots[state.index].year,periodId:chinaPeriodId,onPeriodSelect:selectChinaPeriod,onYearSelect:year=>selectChinaYear(year),onCompare:(year,compareYear)=>setStoryView({year,compareYear,region:'china',metric:state.metric}),onEventSelect:openChinaWar});
+  const readings=$('#china-era-readings');
+  if(readings) {
+    const currentYear=snapshots[state.index].year;
+    readings.innerHTML=`<div class="era-readings-title"><span>${esc(formatYear(currentYear))} · 同年数据</span><small>中国地区口径，不是当前王朝总量</small></div><div class="era-reading-cards">${(indicatorData?.indicators||DEFAULT_INDICATORS).map(metric=>{const item=resolveObservation(indicatorData?.observations||[],{indicatorId:metric.id,regionId:'china',year:currentYear}).exact;const value=item?formatMetricValue(item.value,item.unit):null;return `<button data-era-metric="${esc(metric.id)}"><span>${esc(metric.label)}</span><strong>${value?esc(value.value):'缺失'}</strong><small>${value?esc(value.unit)+' · '+(item.status==='reconstruction'?'研究重建':'统计/估计'):'该年没有资料'}</small></button>`;}).join('')}</div><p>点指标查看完整趋势与来源。下方专门研究保留各自地域、年代和方法。</p>`;
+    readings.querySelectorAll('[data-era-metric]').forEach(button=>button.addEventListener('click',()=>{state.metric=button.dataset.eraMetric;renderIndicators();$('#indicators-overview').scrollIntoView({behavior:'smooth',block:'start'});}));
+  }
+  renderChinaStudies($('#china-studies'),chinaStudyData,{selectedYear:snapshots[state.index].year,onSelectYear:(year,options)=>selectChinaYear(year,{scroll:options?.revealMap===true})});
+  if(chinaGuideError) $('#china-history-guide').innerHTML='<p class="china-load-warning">朝代说明未能载入，请刷新重试。已有地图仍可使用。</p>';
+  if(chinaStudyError) $('#china-studies').innerHTML='<p class="china-load-warning">专门研究数据未能载入，请刷新重试。通用人口与农业数据仍可使用。</p>';
+  if(chinaWarsError) $('#china-history-guide').insertAdjacentHTML('beforeend','<p class="china-load-warning">新增战争资料未能载入。</p>');
   renderChinaExplorer($('#china-explorer'),{atlas:chinaAtlas,research:chinaResearch,year:snapshots[state.index].year,compareYear:state.compare?snapshots[state.compareIndex].year:null,onYearSelect:year=>selectChinaYear(year),onMilestoneSelect:showChinaMilestone,onCompareSelect:(year,compareYear)=>setStoryView({year,compareYear,region:'china',metric:state.metric})});
   renderSongStudy($('#song-study'),chinaResearch?.songCaseStudy,chinaResearch?.sources || []);
   if(chinaAtlasError || chinaResearchError) {
@@ -345,7 +397,7 @@ function drawChinaPlaces() {
   chinaMarkerLayer=null;
   if(state.region!=='china' || !chinaResearch?.milestones?.length) return;
   chinaMarkerLayer=L.layerGroup();
-  for(const item of chinaResearch.milestones) {
+  for(const item of chinaResearch.milestones.filter(item=>state.period!=='near'||(item.year<=snapshots[state.index].year+100&&(item.endYear??item.year)>=snapshots[state.index].year-100))) {
     if(item.location?.coordinates?.length!==2) continue;
     const marker=L.circleMarker([item.location.coordinates[1],item.location.coordinates[0]],{radius:5,color:'#18242e',weight:1.6,fillColor:'#adc4d8',fillOpacity:.9});
     marker.bindTooltip(`${esc(item.location.name)} · ${esc(item.title)} · ${esc(formatYear(item.year))}`,{direction:'top',offset:[0,-5],className:'china-place-tooltip'});
@@ -402,11 +454,13 @@ function setMapFocus(active) {
 
 function openSources() { $('#source-dialog').showModal(); }
 function bindControls() {
+  $('#event-filter').value=state.period;
   $('#immersive-toggle')?.addEventListener('click',()=>setMapFocus(!document.body.classList.contains('is-map-focus')));
   $('#immersive-exit')?.addEventListener('click',()=>setMapFocus(false));
   document.addEventListener('keydown',event=>{if(event.key==='Escape' && document.body.classList.contains('is-map-focus') && !$('#source-dialog').open) setMapFocus(false);});
-  $('#china-nav')?.addEventListener('click',()=>{setRegion('china');if(!snapshots[state.index]?.file && chinaAtlas?.snapshots?.some(item=>item.year===1000))selectChinaYear(1000,{scroll:false});$('#china-explorer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
-  $('#china-panel-link').addEventListener('click',()=>$('#china-explorer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+  $('#china-nav')?.addEventListener('click',()=>{setRegion('china');if(!snapshots[state.index]?.file && chinaAtlas?.snapshots?.some(item=>item.year===1000))selectChinaYear(1000,{scroll:false});$('#china-history-guide').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  $('#china-panel-link').addEventListener('click',()=>$('#china-history-guide').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+  document.querySelectorAll('[data-mobile-section]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.mobileSection;if(document.body.classList.contains('is-map-focus'))setMapFocus(false);if(['periods','studies','wars'].includes(key)&&state.region!=='china'){setRegion('china');selectChinaYear(1000,{scroll:false});}const target={map:$('#china-era-bar').hidden?$('.toolbar'):$('#china-era-bar'),periods:$('#china-era-bar'),studies:$('#china-studies'),wars:$('#china-wars')||$('#china-history-guide'),about:$('#about-atlas')}[key];target?.scrollIntoView({behavior:'smooth',block:'start'});}));
   $('#china-explorer').addEventListener('china:render',()=>renderSongStudy($('#song-study'),chinaResearch?.songCaseStudy,chinaResearch?.sources || []));
   document.querySelectorAll('.skip-link, .masthead nav a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
     const target=document.querySelector(link.getAttribute('href'));
@@ -445,11 +499,11 @@ function bindControls() {
 }
 async function initialize() {
   try {
-    const [snapshotData,eventData,land,indicators,stories,chinaMaps,chinaStudies]=await Promise.all([readJSON('data/snapshots.json'),readJSON('data/events.json'),readJSON('data/land.geojson'),readJSON('data/indicators.json').catch(error=>{indicatorError=error;return null;}),readJSON('data/visual-stories.json').catch(error=>{storiesError=error;return null;}),readJSON('data/china-atlas.json').catch(error=>{chinaAtlasError=error;return null;}),readJSON('data/china-research.json').catch(error=>{chinaResearchError=error;return null;})]);
-    chinaAtlas=chinaMaps;chinaResearch=chinaStudies;
-    visualStories=stories?.stories || []; manifest=snapshotData; borderSnapshots=manifest.snapshots; indicatorData=indicators; snapshots=buildTimeline(borderSnapshots,indicators?.timelineYears || []); events=eventData.events; landData=land;
+    const [snapshotData,eventData,land,indicators,stories,chinaMaps,chinaStudies,periodData,warData,studyData]=await Promise.all([readJSON('data/snapshots.json'),readJSON('data/events.json'),readJSON('data/land.geojson'),readJSON('data/indicators.json').catch(error=>{indicatorError=error;return null;}),readJSON('data/visual-stories.json').catch(error=>{storiesError=error;return null;}),readJSON('data/china-atlas.json').catch(error=>{chinaAtlasError=error;return null;}),readJSON('data/china-research.json').catch(error=>{chinaResearchError=error;return null;}),readJSON('data/china-periods.json').catch(error=>{chinaGuideError=error;return null;}),readJSON('data/china-wars.json').catch(error=>{chinaWarsError=error;return null;}),readJSON('data/china-studies.json').catch(error=>{chinaStudyError=error;return null;})]);
+    chinaAtlas=chinaMaps;chinaResearch=chinaStudies;chinaPeriods=periodData;chinaWars=warData;chinaStudyData=studyData;
+    visualStories=stories?.stories || []; manifest=snapshotData; borderSnapshots=manifest.snapshots; indicatorData=indicators; snapshots=buildTimeline(borderSnapshots,indicators?.timelineYears || []); events=[...new Map([...eventData.events,...(chinaWars?.events||[])].map(e=>[e.id,e])).values()].sort((a,b)=>a.year-b.year); if(chinaWars)chinaWars={...chinaWars,events:events.filter(e=>e.category==='battle'&&(e.country==='china'||e.id==='jingkang-1127')).sort((a,b)=>a.year-b.year)};landData=land;
     if(!snapshots?.length) throw new Error('No snapshots available');
-    availableYears=[...new Set([...snapshots.map(item=>item.year),...(indicatorData?.observations || []).map(item=>item.year),...(chinaAtlas?.snapshots || []).map(item=>item.year),...(chinaAtlas?.unavailableYears || []).map(item=>item.year)])].sort((a,b)=>a-b);
+    availableYears=[...new Set([...snapshots.map(item=>item.year),...(indicatorData?.observations || []).map(item=>item.year),...(chinaAtlas?.snapshots || []).map(item=>item.year),...(chinaAtlas?.unavailableYears || []).map(item=>item.year),...(chinaPeriods?.periods||[]).flatMap(p=>[p.startYear,p.endYear]),...(chinaWars?.events||[]).map(e=>e.year),...studyYears(chinaStudyData)])].sort((a,b)=>a-b);
     const sharedYear=Number(new URLSearchParams(location.hash.slice(1)).get('year'));
     const sharedRegion=new URLSearchParams(location.hash.slice(1)).get('region');if(regionViews[sharedRegion]) state.region=sharedRegion;
     snapshots=buildTimeline(activeBorderSnapshots(),[...(indicators?.timelineYears || []),...(availableYears.includes(sharedYear)?[sharedYear]:[])]);
@@ -460,8 +514,8 @@ async function initialize() {
     const availableOptions=availableYears.map(year=>`<option value="${year}">${esc(formatYear(year))}</option>`).join('');
     $('#indicator-year').innerHTML=availableOptions;
     $('#indicator-compare-year').innerHTML=availableOptions;
-    $('#source-content').innerHTML=`<h3>疆域：年代快照，而非连续推演</h3><p>${esc(manifest.note || '疆域来自公开历史地图数据。每个节点代表一个已有年代快照；时间轴节点等距，但年代间隔不等。未对中间年份插值。')}</p><p>数据来源：<a href="${esc(safeURL(manifest.source?.url || 'https://github.com/aourednik/historical-basemaps'))}" target="_blank" rel="noopener noreferrer">${esc(manifest.source?.title || 'historical-basemaps')}</a>。许可：${esc(manifest.source?.license || '见仓库 THIRD_PARTY_NOTICES.md')}。数据仍在修订，名称与边界可能有错误。</p><h3>事件：日期和地点分别说明</h3><p>事件按自身年代记录。默认显示全部收录事件，亦可筛选快照前后 100 年。城市或战场标记采用近似位置，不表示精确战线；每条事件附有阅读来源。</p><h3>阅读边界时，保留一点余地</h3><ul><li>虚线：上游标注近似、较精确或未标明精度。</li><li>实线：上游标注为国际法划定。此标签不等于已被本项目复核。</li><li>颜色仅用于区分区域，同色不必然表示同一政权或政治关系。</li><li>古代政治控制、文化与势力范围可能重叠，也不等同于现代国界。</li><li>Natural Earth 底图展示现代地理轮廓，历史河道与海岸线可能不同。</li></ul><h3>中国专题：保留几何细节与质量记录</h3><p>中国专题使用独立的真实年份快照，按地域视窗选取完整要素，不按现代国界裁切。已发现年代冲突的快照停用，有疑点的个别要素留空，不补画。空白不表示无人居住或无政权；原始几何细节也不表示历史边界已经核准。研究节点的事件年份与所示地图年份分别列出。</p><p>北宋人口与耕地案例保留单篇论文的研究范围、单位及重建方法，独立于下方固定“中国地区”的全球资料系列。</p><h3>人口、耕地与谷物产量</h3><p>指标按世界、东亚、欧洲或中国地理范围展示，不是点击的历史政权估算。当前年份没有观测时标注“该年缺失”；邻近资料单独列出真实年份，历史参考最多相差 100 年，1961 年起最多相差 10 年。趋势只连接相近且同来源、同口径的观测，较大空缺保留断点，曲线不是逐年估计。</p><p>新加入的指标年代未必具备疆域快照。此时只显示地理参照，绝不沿用旧边界冒充该年的疆域。</p>`;
-    bindControls(); renderStories(); setRegion(state.region); await renderYear();
+    $('#source-content').innerHTML=`<h3>疆域：年代快照，而非连续推演</h3><p>${esc(manifest.note || '疆域来自公开历史地图数据。每个节点代表一个已有年代快照；时间轴节点等距，但年代间隔不等。未对中间年份插值。')}</p><p>数据来源：<a href="${esc(safeURL(manifest.source?.url || 'https://github.com/aourednik/historical-basemaps'))}" target="_blank" rel="noopener noreferrer">${esc(manifest.source?.title || 'historical-basemaps')}</a>。许可：${esc(manifest.source?.license || '见仓库 THIRD_PARTY_NOTICES.md')}。数据仍在修订，名称与边界可能有错误。</p><h3>事件：日期和地点分别说明</h3><p>事件按自身年代记录。默认显示快照前后100年的事件，也可切换为全部收录事件。城市或战场标记采用近似位置，不表示精确战线；每条事件附有阅读来源。</p><h3>阅读边界时，保留一点余地</h3><ul><li>虚线：上游标注近似、较精确或未标明精度。</li><li>实线：上游标注为国际法划定。此标签不等于已被本项目复核。</li><li>颜色仅用于区分区域，同色不必然表示同一政权或政治关系。</li><li>古代政治控制、文化与势力范围可能重叠，也不等同于现代国界。</li><li>Natural Earth 底图展示现代地理轮廓，历史河道与海岸线可能不同。</li></ul><h3>中国专题：保留几何细节与质量记录</h3><p>中国专题使用独立的真实年份快照，按地域视窗选取完整要素，不按现代国界裁切。已发现年代冲突的快照停用，有疑点的个别要素留空，不补画。空白不表示无人居住或无政权；原始几何细节也不表示历史边界已经核准。研究节点的事件年份与所示地图年份分别列出。</p><p>北宋人口与耕地案例保留单篇论文的研究范围、单位及重建方法，独立于下方固定“中国地区”的全球资料系列。</p><h3>人口、耕地与谷物产量</h3><p>指标按世界、东亚、欧洲或中国地理范围展示，不是点击的历史政权估算。当前年份没有观测时标注“该年缺失”；邻近资料单独列出真实年份，历史参考最多相差 100 年，1961 年起最多相差 10 年。趋势只连接相近且同来源、同口径的观测，较大空缺保留断点，曲线不是逐年估计。</p><p>新加入的指标年代未必具备疆域快照。此时只显示地理参照，绝不沿用旧边界冒充该年的疆域。</p>`;
+    updateCurrentPeriod(snapshots[state.index].year);bindControls(); renderStories(); setRegion(state.region); await renderYear();
     if('ResizeObserver' in window) {const layoutObserver=new ResizeObserver(()=>requestAnimationFrame(refreshMapLayout));layoutObserver.observe($('.map-workspace'));}
   } catch(error) { $('#map-loading').hidden=false; $('#map-loading').classList.add('error'); $('#map-loading').textContent='地图未能启动。请通过本地 HTTP 服务打开本项目，并检查数据文件。'; console.error('Atlas initialization failed',error); }
 }
