@@ -337,7 +337,9 @@ function renderIndicators() {
 function studyYears(data) {return (data?.studies||[]).flatMap(study=>study.years||[]).filter(Number.isInteger);}
 function updateCurrentPeriod(year) {
   const matches=periodsForYear(chinaPeriods?.periods||[],year);
-  if(!matches.some(p=>p.id===chinaPeriodId)) chinaPeriodId=matches[0]?.id||null;
+  const mapped=matches.filter(p=>p.mapYearCandidates?.includes(year));
+  const candidates=mapped.length?mapped:matches;
+  if(!candidates.some(p=>p.id===chinaPeriodId)) chinaPeriodId=candidates[0]?.id||null;
 }
 function selectChinaPeriod(id) {
   const period=chinaPeriods?.periods?.find(p=>p.id===id);if(!period)return;
