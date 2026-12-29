@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "note": "这是一组经过来源核对的入门事件，不是完整战争数据库。摘要为本项目重新撰写；来源网页与图片未被复制。坐标均为城市或区域的人工近似定位，不代表古城边界、战场范围或军队位置。事件发生年份与地图疆域快照年份可能不同。",
+  "events": [
+    {
+      "id": "hadrians-wall-122",
+      "title": "哈德良长城开始修建",
+      "year": 122,
+      "category": "politics",
+      "region": "europe",
+      "coordinates": [
+        -2.3,
+        55.0
+      ],
+      "summary": "哈德良访问不列颠后，罗马军队开始修建横贯岛屿北部的边防工程。一般将开工时间放在公元 122 年前后，工程持续多年。",
+      "locationNote": "标记位于英格兰北部长城沿线的近似区域，只作定位；不是城墙线形，也不代表整个罗马边界。年份为约数。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "English Heritage · History of Hadrian’s Wall",
+          "url": "https://www.english-heritage.org.uk/visit/places/hadrians-wall/hadrians-wall-history-and-stories/history"
+        }
+      ]
+    },
+    {
+      "id": "tang-founded-618",
+      "title": "唐朝建立",
+      "year": 618,
+      "category": "politics",
+      "region": "east-asia",
+      "coordinates": [
+        108.9,
+        34.3
+      ],
+      "summary": "李渊建立唐朝，以长安为都。长安随后成为人员、商品和文化往来的重要中心。",
+      "locationNote": "坐标近似定位今西安，用于指示长安所在区域；不对应唐长安宫城或城墙的精确位置。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "The Metropolitan Museum of Art · China, 500–1000 A.D.",
+          "url": "https://www.metmuseum.org/toah/ht/06/eac.html"
+        }
+      ]
+    },
+    {
+      "id": "northern-song-960",
+      "title": "北宋时期开始",
+      "year": 960,
+      "category": "politics",
+      "region": "east-asia",
+      "coordinates": [
+        114.3,
+        34.8
+      ],
+      "summary": "宋朝开始，前期以汴京为都，史称北宋。汴京就是今天的开封。",
+      "locationNote": "坐标近似定位今开封城区，仅指示北宋都城所在区域；不代表宋代宫城、城门或街道位置。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "The Metropolitan Museum of Art · Northern Song Dynasty (960–1127)",
+          "url": "https://www.metmuseum.org/essays/northern-song-dynasty-960-1127"
+        }
+      ]
+    },
+    {
+      "id": "hastings-1066",
+      "title": "黑斯廷斯战役",
+      "year": 1066,
+      "category": "battle",
+      "region": "europe",
+      "coordinates": [
+        0.5,
+        50.9
+      ],
+      "summary": "1066 年 10 月 14 日，诺曼底公爵威廉击败英格兰国王哈罗德的军队。威廉随后在同年加冕，英格兰进入诺曼统治时期。",
+      "locationNote": "坐标粗略指向今 Battle 镇及修道院一带。战役虽以黑斯廷斯命名，战场并不在黑斯廷斯市中心；具体作战范围仍有不确定性。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "English Heritage · History of Battle Abbey and Battlefield",
+          "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/"
+        }
+      ]
+    },
+    {
+      "id": "jingkang-1127",
+      "title": "靖康之变",
+      "year": 1127,
+      "category": "battle",
+      "region": "east-asia",
+      "coordinates": [
+        114.3,
+        34.8
+      ],
+      "summary": "靖康二年，宋徽宗与宋钦宗被金军俘获。赵构随后在南京应天府，也就是今天的商丘，即位；宋廷此后逐渐向南迁移。",
+      "locationNote": "标记近似放在汴京所在的今开封城区，用于表示靖康事件的核心地点；摘要中的赵构即位发生在商丘，不在此标记位置。未绘制围城线或行军路线。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "故宫博物院 · 余辉《李唐与后李唐时代的山水画》，《故宫学刊》2019，第 198 页",
+          "url": "https://img.dpm.org.cn/Uploads/File/2020/11/13/u5fae08116da4e.pdf#page=2"
+        },
+        {
+          "title": "The Metropolitan Museum of Art · Northern Song Dynasty (960–1127)",
+          "url": "https://www.metmuseum.org/essays/northern-song-dynasty-960-1127"
+        }
+      ]
+    },
+    {
+      "id": "constantinople-1453",
+      "title": "君士坦丁堡陷落",
+      "year": 1453,
+      "category": "battle",
+      "region": "europe",
+      "coordinates": [
+        29.0,
+        41.0
+      ],
+      "summary": "奥斯曼苏丹穆罕默德二世攻取拜占庭帝国首都君士坦丁堡。此后，这座城市成为奥斯曼帝国的首都。",
+      "locationNote": "坐标近似定位今伊斯坦布尔旧城区所在区域，不代表城墙、炮兵阵地或进攻方向。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "The Metropolitan Museum of Art · The Ottoman Empire",
+          "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire"
+        }
+      ]
+    },
+    {
+      "id": "waterloo-1815",
+      "title": "滑铁卢战役",
+      "year": 1815,
+      "category": "battle",
+      "region": "europe",
+      "coordinates": [
+        4.4,
+        50.7
+      ],
+      "summary": "1815 年 6 月 18 日，拿破仑的法军与威灵顿、布吕歇尔领导的联军交战。法军战败，拿破仑复辟后的统治走向终结。",
+      "locationNote": "坐标粗略指向今比利时滑铁卢以南的战场区域；未精确标注各军阵地或冲锋路线。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "National Army Museum · Battle of Waterloo",
+          "url": "https://www.nam.ac.uk/explore/battle-waterloo"
+        }
+      ]
+    },
+    {
+      "id": "somme-1916",
+      "title": "索姆河战役",
+      "year": 1916,
+      "category": "battle",
+      "region": "europe",
+      "coordinates": [
+        2.7,
+        50.0
+      ],
+      "summary": "英法联军于 1916 年 7 月在索姆河地区发动进攻。战斗持续到 11 月，双方付出巨大代价，协约国未能取得原先设想的突破。",
+      "locationNote": "坐标近似放在法国北部索姆河战役区域；战线跨越多个城镇，这个点不代表完整战场范围。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "National Army Museum · Battle of the Somme",
+          "url": "https://www.nam.ac.uk/explore/battle-somme"
+        }
+      ]
+    },
+    {
+      "id": "japan-surrender-1945",
+      "title": "日本签署投降书",
+      "year": 1945,
+      "category": "politics",
+      "region": "east-asia",
+      "coordinates": [
+        139.8,
+        35.4
+      ],
+      "summary": "1945 年 9 月 2 日，日本代表在东京湾的密苏里号战列舰上签署投降书，接受《波茨坦公告》条款，并命令日军停止敌对行动。",
+      "locationNote": "坐标只近似指示东京湾，不是密苏里号当天锚位的测绘记录。各地区另有受降程序，不能由单个标记推断全部受降地点。",
+      "precision": "approximate",
+      "sources": [
+        {
+          "title": "U.S. National Archives · Japanese Instrument of Surrender",
+          "url": "https://www.archives.gov/college-park/highlights/japanese-surrender"
+        }
+      ]
+    }
+  ]
+}

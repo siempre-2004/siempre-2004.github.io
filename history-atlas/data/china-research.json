@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-27",
+  "sources": [
+    {
+      "id": "wu-1996-migration",
+      "title": "唐后期五代江南地区的北方移民",
+      "authors": [
+        "吴松弟"
+      ],
+      "year": 1996,
+      "publication": "中国历史地理论丛，1996年第3期",
+      "url": "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/32b2e51130d66dba2b684a0a485ae8a2",
+      "access": "abstract",
+      "scopeNote": "复旦大学历史地理研究所作者研究唐后期至五代江南移民。",
+      "accessNote": "知网技术支持的期刊官网可读书目和截断摘要；页面提示全文需访问CNKI，未读取全文。"
+    },
+    {
+      "id": "an-2023-administration",
+      "title": "重建秩序：北宋初期对南方政区的调整",
+      "authors": [
+        "安北江"
+      ],
+      "year": 2023,
+      "publication": "宋史研究论丛，2023年第4期，3—17页",
+      "url": "https://soyj.cbpt.cnki.net/portal/journal/portal/client/paper/83a4df248aa0296da0e7c834978ff9de",
+      "doi": "10.16764/b.cnki.ssyjlc.2023.0109",
+      "access": "abstract",
+      "scopeNote": "中国社会科学院中国边疆研究所作者研究宋初南方政区改革；摘要强调各地区政策差异。",
+      "accessNote": "已读期刊官网公开摘要及书目；未读取CNKI全文。"
+    },
+    {
+      "id": "bu-2020-song-liao",
+      "title": "“澶渊之盟”以前宋辽战争交通道路考",
+      "authors": [
+        "卜凡"
+      ],
+      "year": 2020,
+      "publication": "中国历史地理论丛，35(3)，101—111页",
+      "url": "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/36a4baf16709b7808032f1d57ac2489c",
+      "access": "abstract",
+      "scopeNote": "北京大学历史地理研究所作者讨论960—1005年宋辽战争使用的陆路与海路。",
+      "accessNote": "已读中英文公开摘要；未读取正文或路线图，不能据此绘制精确行军轨迹。"
+    },
+    {
+      "id": "dpm-xixia",
+      "title": "西夏",
+      "authors": [
+        "故宫博物院"
+      ],
+      "year": null,
+      "publication": "故宫博物院词条",
+      "url": "https://www.dpm.org.cn/lemmas/244478.html",
+      "access": "open",
+      "scopeNote": "提供1038年建国及大体活动地域的机构知识说明，不是年度边界数据。",
+      "accessNote": "官方短篇说明全文公开；页面未标个人作者和发表年份，年份保留空值。"
+    },
+    {
+      "id": "li-2016-song-land",
+      "title": "北宋中期路域耕地面积的再估算",
+      "authors": [
+        "李美娇",
+        "何凡能",
+        "刘浩龙"
+      ],
+      "year": 2016,
+      "publication": "地理研究，35(12)，2322—2332页",
+      "url": "https://www.dlyj.ac.cn/CN/abstract/article/1000-0585/38857",
+      "doi": "10.11821/dlyj201612011",
+      "access": "full",
+      "scopeNote": "北宋中期路域耕地重建；讨论税亩、隐田及南北方订正方法。",
+      "accessNote": "官网页面含完整正文，已核对第2节、数据年代注释及局限；不把论文估值当作原始清丈总数。"
+    },
+    {
+      "id": "tang-wu-2022-bashu",
+      "title": "北宋至南宋前期巴蜀地区的人口迁徙流动",
+      "authors": [
+        "唐春生",
+        "吴家旭"
+      ],
+      "year": 2022,
+      "publication": "四川文理学院学报，32(3)，65—73页",
+      "url": "https://dxsz.cbpt.cnki.net/portal/journal/portal/client/paper/51909dc4bb9d50a0555d429f0557e7f4",
+      "access": "abstract",
+      "scopeNote": "重庆师范大学作者区分巴蜀内部迁移与靖康之乱后外来人口迁入。",
+      "accessNote": "已读中英文公开摘要与书目；未读取全文，不引用人口规模或绘制精确迁移路线。"
+    },
+    {
+      "id": "canal-museum-2025-linan",
+      "title": "新展预告｜梦粱临安——南宋杭州城",
+      "authors": [
+        "扬州中国大运河博物馆"
+      ],
+      "year": 2025,
+      "publication": "官方展览说明，2025-09-26",
+      "url": "https://www.grandcanalmuseum.cn/yunboxinwen/1049.html",
+      "access": "open",
+      "scopeNote": "1127年东京陷落、1138年临安成为统治中心，以及城市水运与物资供应。",
+      "accessNote": "已读官方展览说明；展览性概述不能代替临安户籍人口或城市边界的专门考证。"
+    },
+    {
+      "id": "beijing-history-dadu",
+      "title": "北京老城故事丨忽必烈兴建元大都",
+      "authors": [
+        "中共北京市委党史研究室",
+        "北京市地方志编纂委员会办公室"
+      ],
+      "year": 2022,
+      "publication": "《北京老城故事》，北京出版社2022年版；北京市社科联官网2023-06-08节选",
+      "url": "https://www.bjskpj.cn/beijing/25-history/18449-2023-06-08-11-57-20",
+      "access": "open",
+      "scopeNote": "核对1267年营建、1272年改名及元大都城市规划；不把更名年等同于全部工程完工年。",
+      "accessNote": "已读地方志机构编写作品的官网节选，不是整本书全文。"
+    },
+    {
+      "id": "yang-2023-jiaolai",
+      "title": "元代胶莱河的形成及其在河海联运中的作用",
+      "authors": [
+        "杨霄"
+      ],
+      "year": 2023,
+      "publication": "中国历史地理论丛，38(1)，50—57、49页",
+      "url": "https://zgld.cbpt.cnki.net/portal/journal/portal/client/paper/9406945b279a8e6a83b9ae2391583622",
+      "access": "abstract",
+      "scopeNote": "复旦大学历史地理研究中心作者提出胶莱河1282—1289年通航及其与会通河替代关系的解释。",
+      "accessNote": "已读中英文公开摘要；有关通航时间以作者研究结论表述，未据摘要复制古河道。"
+    },
+    {
+      "id": "li-2020-ming-land",
+      "title": "明代省域耕地数量重建及时空特征分析",
+      "authors": [
+        "李美娇",
+        "何凡能",
+        "杨帆",
+        "赵亮"
+      ],
+      "year": 2020,
+      "publication": "地理研究，39(2)，447—460页",
+      "url": "https://www.dlyj.ac.cn/article/2020/1000-0585/1000-0585-39-2-447.shtml",
+      "doi": "10.11821/dlyj020181315",
+      "access": "abstract",
+      "scopeNote": "研究1393、1583年省域耕地，辨别册籍讹误、屯田分类及计税非耕地。",
+      "accessNote": "已核对期刊官网摘要与书目；本次方法概述仅限摘要范围，未提取正文中的省域数值。"
+    },
+    {
+      "id": "nmc-beijing",
+      "title": "北京的繁华梦",
+      "authors": [
+        "苏生文"
+      ],
+      "year": null,
+      "publication": "《文物里的古代中国》下册，中国国家博物馆官网文章",
+      "url": "https://www.chnmuseum.cn/yj/xscg/xslw/201812/t20181224_33244.shtml",
+      "access": "open",
+      "scopeNote": "介绍1421年明迁都及明代北京的政治、商业空间，结合馆藏绘画解说。",
+      "accessNote": "已读官方文章全文；页面正文未给出版年，不能用URL路径日期代替原作出版年。"
+    },
+    {
+      "id": "li-2012-qing-land",
+      "title": "清代西南地区耕地空间格局网格化重建",
+      "authors": [
+        "李士成",
+        "何凡能",
+        "陈屹松"
+      ],
+      "year": 2012,
+      "publication": "地理科学进展，31(9)，1196—1203页",
+      "url": "https://www.progressingeography.com/CN/abstract/article/1007-6301/13433",
+      "doi": "10.11820/dlkxjz.2012.09.011",
+      "access": "abstract",
+      "scopeNote": "清代西南地区耕地网格化重建；1724年是研究分期节点，不是单一政策的实施日期。",
+      "accessNote": "官网期刊目录及直接请求文章页均读到摘要；PDF读取未成功，未据未读全文提取具体数值。"
+    },
+    {
+      "id": "he-2016-song-series",
+      "title": "北宋路域耕地面积重建及时空特征分析",
+      "authors": [
+        "何凡能",
+        "李美娇",
+        "刘浩龙"
+      ],
+      "year": 2016,
+      "publication": "地理学报，71(11)，1967—1978页",
+      "url": "https://www.geog.com.cn/article/2016/0375-5444/0375-5444-71-11-1967.shtml",
+      "doi": "10.11821/dlxb201611008",
+      "access": "full",
+      "scopeNote": "采用北宋中期1府18路分析单元；本文的北宋研究范围不同于固定现代中国地理范围。",
+      "accessNote": "已读公开全文第2—4节及表4。编辑部声明限定学术交流、科研教学等非商业用途；本站仅提取8个事实数值并原创说明，未复制论文全文、地图或图表。"
+    },
+    {
+      "id": "chgis-intro",
+      "title": "Intro to CHGIS",
+      "authors": [
+        "China Historical GIS project"
+      ],
+      "year": null,
+      "publication": "哈佛大学CHGIS项目官方说明",
+      "url": "https://chgis.fas.harvard.edu/pages/intro/",
+      "access": "open",
+      "scopeNote": "历史地名、行政等级、治所及其时间属性的研究平台。时序层与1911单年切片不同，覆盖地域并不完全一致。",
+      "accessNote": "已读官方介绍；本轮仅作为方法参考与后续接入入口，未声称已取得或加载完整CHGIS边界。"
+    }
+  ],
+  "topics": [
+    {
+      "id": "administration-capitals",
+      "title": "政区与都城",
+      "summary": "以宋初南方政区调整、临安与大都的都城变化为线索，把地名、行政等级、治所和控制范围分别看待。城市更名、成为统治中心和完成营建可能发生在不同年份。专题提供文献导读与地点定位；现有世界级疆域快照仍需单独标注年代，不据文字摘要补画州县边界。",
+      "sourceIds": [
+        "an-2023-administration",
+        "canal-museum-2025-linan",
+        "beijing-history-dadu",
+        "nmc-beijing",
+        "chgis-intro"
+      ]
+    },
+    {
+      "id": "population-migration",
+      "title": "人口南迁",
+      "summary": "从安史之乱后的江南移民到靖康之乱后的巴蜀人口流动，观察战争、赋役与地方开发如何影响迁徙。南迁并非同一批人在同一年沿一条路线移动，各地经历也不同。这里区分人口迁移研究、册载户数与后人的人口估计，不把多个地区或朝代的不同口径相加为全国总量。",
+      "sourceIds": [
+        "wu-1996-migration",
+        "tang-wu-2022-bashu"
+      ]
+    },
+    {
+      "id": "cropland-agriculture",
+      "title": "耕地与农业",
+      "summary": "通过宋代税亩订正、明代册籍辨误和清代西南开垦研究，理解历史土地数字怎样形成。官府登记可能服务于征税，计量单位也会变化；登记面积不能直接当成实耕地，更不能推成粮食产量。北宋四年案例保留单篇论文的范围和单位，其他研究作为方法及空间差异的导读。",
+      "sourceIds": [
+        "li-2016-song-land",
+        "li-2020-ming-land",
+        "li-2012-qing-land",
+        "he-2016-song-series"
+      ]
+    },
+    {
+      "id": "war-transport",
+      "title": "战争与交通",
+      "summary": "以宋辽战争道路、元代山东运河及临安物资供应为入口，理解交通与政治中心之间的关系。山地通道、平原道路和河海运输各有条件，路线也会随局势与水系改变。现阶段呈现文献支持的地区和时间线；没有读到并核验具体地理证据时，不生成逐段行军线或精确古河道。",
+      "sourceIds": [
+        "bu-2020-song-liao",
+        "yang-2023-jiaolai",
+        "canal-museum-2025-linan"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "tang-755-migration",
+      "title": "战乱与江南移民",
+      "year": 755,
+      "snapshotYear": 900,
+      "period": "唐后期至五代",
+      "region": "江南",
+      "location": {
+        "name": "江南（南京一带）",
+        "coordinates": [
+          118.8,
+          32.06
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "755年安史之乱之后，北方人口向江南迁移成为长期过程。吴松弟的研究把这种流动放在唐后期至五代的连续战乱和赋役压力下理解，而不是一次完成的整齐迁徙。这个节点用于打开江南人口与地方开发的历史背景；现有摘要不足以确定每批移民的人数、到达年份或逐段路线，因此不生成精确迁移箭头。",
+      "sourceIds": [
+        "wu-1996-migration"
+      ],
+      "topicIds": [
+        "population-migration",
+        "war-transport"
+      ],
+      "dateNote": "755为安史之乱爆发年；研究叙述延续至五代，并非所有迁移都发生在此年。 可浏览的900年地图晚于事件145年，仅供唐后期区域参照。",
+      "limitations": "仅有截断摘要；不提供人数、具体路段或新增人口总量。"
+    },
+    {
+      "id": "song-960-administration",
+      "title": "宋初重整南方政区",
+      "year": 960,
+      "snapshotYear": 1000,
+      "period": "北宋初期",
+      "region": "南方诸地区",
+      "location": {
+        "name": "开封（制度叙事入口）",
+        "coordinates": [
+          114.31,
+          34.8
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "960年作为北宋建立后的时段入口，展示随后平定南方与调整地方行政的过程。安北江指出，府州军县等设置与官吏安排，需要回应各地幅员、户口及既有政治结构。地方改革并非一套方案同时覆盖所有区域。阅读地图时，应把政权控制范围与内部行政层级区分开，也不能把数十年的调整都标成960年的单一行动。",
+      "sourceIds": [
+        "an-2023-administration",
+        "he-2016-song-series"
+      ],
+      "topicIds": [
+        "administration-capitals"
+      ],
+      "dateNote": "960是时期起点；所述改革发生于宋初多个年份，非精确单年事件。",
+      "limitations": "仅核对政区研究摘要；未取得逐县沿革表，不能补造州县多边形。"
+    },
+    {
+      "id": "song-liao-1005-roads",
+      "title": "宋辽战争的交通网络",
+      "year": 1005,
+      "snapshotYear": 1000,
+      "period": "宋辽",
+      "region": "华北与渤黄海沿岸",
+      "location": {
+        "name": "澶州一带（今濮阳）",
+        "coordinates": [
+          115.03,
+          35.76
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1005年澶渊之盟为考察此前宋辽战争提供一个时间界标。卜凡的研究讨论海路、河北平原、太行山间及河东等通道，说明军队利用道路与地形条件和战略目标有关。这个视角提醒我们，边境战争不能只看政权色块，也要理解交通条件；当前公开摘要只能支持通道类型与研究范围，不能重绘某场战役的完整行军线路。",
+      "sourceIds": [
+        "bu-2020-song-liao"
+      ],
+      "topicIds": [
+        "war-transport"
+      ],
+      "dateNote": "1005为论文研究时段960—1005的终点及盟约年份。",
+      "limitations": "未读全文路线考证；节点不表示现代濮阳中心就是会盟地点的精确坐标。"
+    },
+    {
+      "id": "xia-1038-foundation",
+      "title": "西夏进入并立格局",
+      "year": 1038,
+      "snapshotYear": 1000,
+      "period": "宋辽夏",
+      "region": "西北地区",
+      "location": {
+        "name": "宁夏银川一带",
+        "coordinates": [
+          106.23,
+          38.48
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1038年李元昊建立大夏，宋人通常称其为西夏。故宫博物院的词条将其活动地域概括在今宁夏、陕北、甘肃西北和青海东北一带。将西夏作为独立历史主体，有助于理解宋代西北并非单一政权控制的空间。这里的现代地名只用于帮助定位，不能直接转成1038年的精确边界，也不能把后来与金并立的情形提前放到这一年。",
+      "sourceIds": [
+        "dpm-xixia"
+      ],
+      "topicIds": [
+        "administration-capitals",
+        "war-transport"
+      ],
+      "dateNote": "1038为建国节点；后续疆域和与金的关系属于其他时段。",
+      "limitations": "机构词条只提供大体地域，不足以决定某年边界或全部州县归属。"
+    },
+    {
+      "id": "song-1072-land-survey",
+      "title": "从方田清丈认识税亩",
+      "year": 1072,
+      "snapshotYear": 1100,
+      "period": "北宋",
+      "region": "北方五路及宋境",
+      "location": {
+        "name": "开封一带",
+        "coordinates": [
+          114.31,
+          34.8
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1072年推行方田均税法后的清丈记录，为后人重新理解北宋田亩数字提供了线索。李美娇等将清丈与册载资料对照，并讨论隐田、户均耕地及区域差异，说明税册中的田亩不能直接当作实际耕地。这个节点呈现的是史料校正问题，既不等于全国在同一年完成土地普查，也不能从面积变化直接推出粮食产量变化。",
+      "sourceIds": [
+        "li-2016-song-land"
+      ],
+      "topicIds": [
+        "cropland-agriculture"
+      ],
+      "dateNote": "1072为论文所述方田均税法推行节点；使用的清丈材料跨越后续年份。 可浏览的1100年地图晚于事件28年，不是1072年清丈范围图。",
+      "limitations": "重建依赖隐田比例与需求假设；原始税亩、宋亩和今亩必须区分。"
+    },
+    {
+      "id": "song-1127-bashu",
+      "title": "靖康之后的巴蜀迁入",
+      "year": 1127,
+      "snapshotYear": 1100,
+      "period": "宋金之际",
+      "region": "巴蜀",
+      "location": {
+        "name": "四川盆地（成都一带）",
+        "coordinates": [
+          104.07,
+          30.67
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1127年东京陷落后的人口流动，并不只朝向江南。唐春生、吴家旭的研究指出，南宋前期避乱人口也通过三峡或四川盆地北部进入巴蜀，并把这类外来迁入与此前巴蜀内部的流动区分。选择四川盆地可以看到南迁叙事中的区域差异；由于这里只核对到摘要，专题保留方向性解释，不给出迁入总数，也不把所有迁徙归到1127一年。",
+      "sourceIds": [
+        "tang-wu-2022-bashu",
+        "canal-museum-2025-linan"
+      ],
+      "topicIds": [
+        "population-migration",
+        "war-transport"
+      ],
+      "dateNote": "1127为靖康之变节点；迁入过程延续至南宋前期。 可浏览的1100年图早于事件27年，仍属北宋，不能称为南宋或1127年疆域图。",
+      "limitations": "摘要不提供可直接制图的迁徙坐标、逐年规模或同口径人口序列。"
+    },
+    {
+      "id": "song-1138-linan",
+      "title": "临安成为统治中心",
+      "year": 1138,
+      "snapshotYear": 1100,
+      "period": "南宋",
+      "region": "两浙与运河沿线",
+      "location": {
+        "name": "临安（今杭州）",
+        "coordinates": [
+          120.16,
+          30.25
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1138年是观察临安成为南宋统治中心的重要节点。大运河博物馆的展览说明将这一变化放在1127年之后朝廷辗转南下的背景中，并强调杭州原有的水陆交通基础。都城的存在又使运河疏浚、粮饷供应和海外贸易更受重视。这里把城市政治地位与交通功能联系起来阅读，不以展览概述中的人口描述替代可比的城市人口统计。",
+      "sourceIds": [
+        "canal-museum-2025-linan"
+      ],
+      "topicIds": [
+        "administration-capitals",
+        "war-transport"
+      ],
+      "dateNote": "1138按机构说明作为临安都城变化节点；不意味着宫城与城市建设同时全部完成。 可浏览的1100年图早于事件38年，仍属北宋，不是临安成为统治中心时的南宋疆域。",
+      "limitations": "城市政治名义、建成范围和人口统计需分别考证；1100年图属于北宋，不能作为1138年南宋疆域。"
+    },
+    {
+      "id": "yuan-1272-dadu",
+      "title": "中都改名大都",
+      "year": 1272,
+      "snapshotYear": 1279,
+      "period": "元",
+      "region": "北京地区",
+      "location": {
+        "name": "大都（今北京）",
+        "coordinates": [
+          116.4,
+          39.91
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1272年中都改称大都，是北京都城发展中的明确地名节点。地方志机构编写的《北京老城故事》说明，新城在此前已经开工，宫城、皇城与街道等工程则经历较长建设过程。因此，更名年份不等于城市在一年内从无到有。专题以都城名称和空间组织为阅读入口，不把后来的北京城墙或现代城区范围直接当作元大都原貌。",
+      "sourceIds": [
+        "beijing-history-dadu"
+      ],
+      "topicIds": [
+        "administration-capitals"
+      ],
+      "dateNote": "1272为改名年；1267已开始营建，工程持续多年。",
+      "limitations": "官方节选不等于完整考古城址数据；地点仅为区域中心。"
+    },
+    {
+      "id": "yuan-1289-waterways",
+      "title": "会通河与河海联运",
+      "year": 1289,
+      "snapshotYear": 1279,
+      "period": "元",
+      "region": "山东与南北运输通道",
+      "location": {
+        "name": "胶莱地区（胶州一带）",
+        "coordinates": [
+          120.01,
+          36.27
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1289年可作为观察元代南北粮运路线调整的节点。杨霄研究胶莱河的水源与河道变迁，提出其曾承担河海联运，并在会通河建成后被替代的解释。粮运并非一条永远固定的运河线，而与水系条件和都城供给需求相连。当前只读取到公开摘要，所述通航时期保留为作者结论，不据此描绘精确古河道或计算运输能力。",
+      "sourceIds": [
+        "yang-2023-jiaolai"
+      ],
+      "topicIds": [
+        "war-transport"
+      ],
+      "dateNote": "1289为该研究讨论会通河建成与胶莱河停航的节点。",
+      "limitations": "学术解释来自摘要，未复核全文史料和古河道图；不将结论表示为无争议定论。"
+    },
+    {
+      "id": "ming-1393-cropland",
+      "title": "明代册籍中的耕地",
+      "year": 1393,
+      "snapshotYear": 1500,
+      "period": "明",
+      "region": "明代研究省域",
+      "location": {
+        "name": "长江中下游（南京定位）",
+        "coordinates": [
+          118.8,
+          32.06
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1393年是明代省域耕地研究采用的历史切片之一。李美娇等对册籍、屯田和土地赋役资料进行辨析，指出登记讹误、不同土地分类，以及部分非耕地进入税册，都会影响直接相加的结果。这个节点展示研究者如何从档册走向重建，而不把税额等同于土地测量。研究区域与北宋案例、现代中国统计范围不同，因此不拼成一条跨朝代总量曲线。",
+      "sourceIds": [
+        "li-2020-ming-land"
+      ],
+      "topicIds": [
+        "cropland-agriculture"
+      ],
+      "dateNote": "1393为研究重建年份，不是宣布某项政策或全国统一清丈的日期。 可浏览的1500年图晚于研究切片107年，不代表1393年省域界线。",
+      "limitations": "这里只介绍方法，不转载论文省域表或将其估值接入现有China指标。"
+    },
+    {
+      "id": "ming-1421-beijing",
+      "title": "明朝政治中心北移",
+      "year": 1421,
+      "snapshotYear": 1500,
+      "period": "明",
+      "region": "北京与南京",
+      "location": {
+        "name": "北京",
+        "coordinates": [
+          116.4,
+          39.91
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1421年明成祖迁都北京，政治中心由南京转向北方。国家博物馆的文章把这次迁都与元大都基础上的长期营建联系起来，并借馆藏绘画讨论北京政治空间与商业空间的关系。城市图像能够帮助提出空间问题，却不是某一年的精确人口或街道测绘。此节点用于比较都城角色与城市功能，不把现有晚于事件的地图快照当作迁都当年的边界。",
+      "sourceIds": [
+        "nmc-beijing"
+      ],
+      "topicIds": [
+        "administration-capitals"
+      ],
+      "dateNote": "1421为迁都年份；馆藏图像描绘的明代中后期城市不能混作1421实景。 可浏览的1500年图晚于迁都79年，不代表1421年精确疆域。",
+      "limitations": "官网文章未标原文发表年份；本轮不提取绘画中的精确空间几何。"
+    },
+    {
+      "id": "qing-1724-reclamation",
+      "title": "清代西南开垦的阶段",
+      "year": 1724,
+      "snapshotYear": 1700,
+      "period": "清",
+      "region": "四川盆地与云贵高原",
+      "location": {
+        "name": "四川盆地（成都一带）",
+        "coordinates": [
+          104.07,
+          30.67
+        ],
+        "precision": "approximate",
+        "note": "坐标为现代城市或区域中心的编辑定位，仅用于浏览；不是古代城址、迁移路径或疆界的测绘坐标。"
+      },
+      "summary": "1724年在清代西南耕地研究中是分期节点，用来区分前期恢复垦殖与随后较缓慢的拓展过程。李士成等结合地形、气候条件和人口密度建立空间重建模型，强调开垦范围与垦殖强度并非同一件事。这个时间点不是全国同步发生的政策转折；当前仅核对公开摘要，地图不直接套用模型网格，也不把西南地区的变化推及整个清朝疆域。",
+      "sourceIds": [
+        "li-2012-qing-land"
+      ],
+      "topicIds": [
+        "cropland-agriculture"
+      ],
+      "dateNote": "1724为作者的研究分期与重建节点，不是单一历史事件发生年。",
+      "limitations": "只读摘要，未提取模型网格、误差或省级数量；不能以现代耕地位置当作清代实测位置。"
+    }
+  ],
+  "songCaseStudy": {
+    "title": "北宋人口与耕地：单篇研究的四个重建时点",
+    "sourceId": "he-2016-song-series",
+    "scopeNote": "采用论文中的北宋研究范围及中期1府18路分析单元；不含对辽、夏、金等政权人口的加总，也不等于固定现代中国地理范围。",
+    "methodNote": "摘录表4已发表估值。作者订正税亩并建模分配耕地；976、997年路域户额使用线性插值和相互校正，1078为作者选定的资料断年。本站不另补年份，不将重建值称为普查。",
+    "tableReference": "表4及正文4.1；范围见2.1，户额处理见2.3.2。",
+    "unitNote": "populationWan 为万人；croplandMillionModernMu 为百万今亩。表4已经使用今亩，不再次按宋亩换算，也不换算粮食产量。",
+    "status": "reconstruction",
+    "allowMergeWithGeneralIndicators": false,
+    "records": [
+      {
+        "year": 976,
+        "populationWan": 2982.7,
+        "croplandMillionModernMu": 468.27
+      },
+      {
+        "year": 997,
+        "populationWan": 3988.5,
+        "croplandMillionModernMu": 495.53
+      },
+      {
+        "year": 1066,
+        "populationWan": 6791.9,
+        "croplandMillionModernMu": 697.65
+      },
+      {
+        "year": 1078,
+        "populationWan": 8730.4,
+        "croplandMillionModernMu": 731.94
+      }
+    ]
+  },
+  "coverageNotes": [
+    "此专题为文献导读与独立研究案例，不是新增逐年中国疆域数据库。",
+    "milestones.year 为事件年或研究节点；snapshotYear 仅是可浏览的邻近现有地图，不能冒充事件当年疆界。",
+    "公开可读不表示开放许可；不转载论文全文、原始地图、图片或完整表格。",
+    "所有摘要为原创概述；仅有摘要的论文不据此提取未读全文中的数字。"
+  ]
+}

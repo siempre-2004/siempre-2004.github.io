@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "stories": [
+    {
+      "id": "song-cities-population-land",
+      "title": "宋代城市背后的人口与土地",
+      "subtitle": "从1000年看到1100年，对照疆域快照与中国地区的人口、耕地估计。",
+      "year": 1000,
+      "compareYear": 1100,
+      "region": "china",
+      "metric": "population",
+      "image": {
+        "src": "assets/history/qingming-bridge.jpg",
+        "alt": "《清明上河图》中木拱桥横跨河道，桥上行人密集，桥边有船只、摊棚和屋舍。",
+        "caption": "张择端《清明上河图》原作的虹桥局部，约12世纪北宋绘画。用于观察宋代城市生活，不是1000年或1100年的城市实景记录或测绘证据。",
+        "creator": "张择端（Zhang Zeduan，1085—1145）",
+        "date": "北宋，约12世纪；确切创作年未定",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg",
+        "license": "公有领域（PD-Art / PD-old-100）",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sha256": "06c8aa10fe67305c790a8bf5c60ccd7be905709ed7d9cfddbeed8c1a497035d7",
+        "bytes": 225476
+      },
+      "sources": [
+        {
+          "title": "Wikimedia Commons：《清明上河图》原作局部与公有领域说明",
+          "url": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg"
+        },
+        {
+          "title": "Our World in Data：人口历史序列与原始来源",
+          "url": "https://ourworldindata.org/grapher/population"
+        },
+        {
+          "title": "HYDE 经 Our World in Data 整理：长期耕地面积重建",
+          "url": "https://ourworldindata.org/grapher/cropland-use-over-the-long-term"
+        },
+        {
+          "title": "Historical Basemaps：离散历史疆域快照",
+          "url": "https://github.com/aourednik/historical-basemaps"
+        }
+      ]
+    },
+    {
+      "id": "europe-1815-1914",
+      "title": "1815—1914：欧洲的一个世纪",
+      "subtitle": "从滑铁卢所在的时代出发，对照一个世纪前后的疆域与人口。",
+      "year": 1815,
+      "compareYear": 1914,
+      "region": "europe",
+      "metric": "population",
+      "image": {
+        "src": "assets/history/waterloo-sadler.jpg",
+        "alt": "滑铁卢战役绘画中，骑兵与步兵密集交战，远处战场被烟雾笼罩。",
+        "caption": "威廉·萨德勒的《滑铁卢战役》，19世纪绘画。画作是对战役的艺术再现，不用于确定精确战线、军队位置或疆界。",
+        "creator": "威廉·萨德勒二世（William Sadler II，1782—1839）",
+        "date": "1815年6月（来源页面标注）",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815_(cropped).jpg",
+        "license": "公有领域（PD-Art / PD-old-100-expired）",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "sha256": "7fc5ffcd392b28b8204c6d9a75bbe41ccb6cbd24851e4fc3f553241509bb91f4",
+        "bytes": 211097
+      },
+      "sources": [
+        {
+          "title": "Wikimedia Commons：《滑铁卢战役》绘画与公有领域说明",
+          "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815_(cropped).jpg"
+        },
+        {
+          "title": "Our World in Data：人口历史序列与原始来源",
+          "url": "https://ourworldindata.org/grapher/population"
+        },
+        {
+          "title": "Historical Basemaps：离散历史疆域快照",
+          "url": "https://github.com/aourednik/historical-basemaps"
+        }
+      ]
+    },
+    {
+      "id": "world-cereals-1961-2024",
+      "title": "1961—2024：世界谷物产量",
+      "subtitle": "对照两年的谷物产量与长期趋势，观察现代农业生产规模的变化。",
+      "year": 1961,
+      "compareYear": 2024,
+      "region": "world",
+      "metric": "cereal_production",
+      "image": {
+        "src": "assets/history/harvesters-bruegel.jpg",
+        "alt": "勃鲁盖尔《收割者》中，农人在金黄色麦田里收割，另一些人在树荫下吃饭休息。",
+        "caption": "老彼得·勃鲁盖尔《收割者》，1565年，传统农耕主题图。它不是1961年或2024年的生产现场，也不作为谷物产量数据依据。",
+        "creator": "老彼得·勃鲁盖尔（Pieter Bruegel the Elder）",
+        "date": "1565年",
+        "sourceUrl": "https://www.metmuseum.org/art/collection/search/435809",
+        "license": "公有领域作品；大都会艺术博物馆开放图像 CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sha256": "082495d2d32af8717666d8535ca1d73642e4e7849ca86e8a01787109d226efa5",
+        "bytes": 116837
+      },
+      "sources": [
+        {
+          "title": "大都会艺术博物馆：《收割者》作品与公有领域图像",
+          "url": "https://www.metmuseum.org/art/collection/search/435809"
+        },
+        {
+          "title": "FAOSTAT：作物与畜牧产品生产数据",
+          "url": "https://www.fao.org/faostat/en/#data/QCL"
+        }
+      ]
+    }
+  ]
+}
