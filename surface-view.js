@@ -93,7 +93,7 @@
     if(pose.cutout){
       ctx.save();
       ctx.globalCompositeOperation='destination-in';
-      ctx.fillStyle='rgba(0,0,0,.72)';
+      ctx.fillStyle=ctx.canvas?.id==='cg-hero-canvas'?'rgba(0,0,0,.32)':'rgba(0,0,0,.72)';
       ctx.fillRect(0,0,w,h);
       ctx.restore();
     }
