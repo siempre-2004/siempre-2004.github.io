@@ -206,7 +206,7 @@
       stop();found.clear();readPage(-1);won=false;trail=[];place(start);display();
       q('.mn-history').setAttribute('d','');q('.mn-way').setAttribute('d','')
     };
-    q('.mn-watch').onclick=()=>document.querySelector('#demo [data-case-video="'+(won?3:2)+'"]')?.click();
+    q('.mn-watch').onclick=()=>document.querySelector('#original-footage [data-case-video="'+(won?3:2)+'"]')?.click();
     const aim=(el)=>{
       if(el.closest('.mn-gate')){go(exit);return true}
       const doll=el.closest('[data-goal]');
