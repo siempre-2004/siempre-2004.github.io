@@ -528,9 +528,12 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
 #portfolio-pdf a[download]{flex:0 0 44px;justify-content:center;padding:0;font-size:17px}
 #portfolio-pdf a:hover,#pdf-toggle:hover{opacity:.65}
 html:lang(zh) .pdf-ui [lang=en],html:not(:lang(zh)) .pdf-ui [lang=zh]{display:none}
-@media(max-width:1000px){.header.wrap nav{gap:12px}.header.wrap .brand-name{display:none}}
-@media(max-width:640px){.header.wrap nav{gap:7px}.header.wrap nav>a:first-child{display:none}}
-@media(max-width:400px){.header.wrap nav{gap:4px}#pdf-toggle{font-size:11px}.header.wrap .contact-nav{padding:7px}}
+@media(max-width:1000px){.header.wrap nav{gap:clamp(21px,3.7vw,36px)}.header.wrap .brand-name{display:none}}
+@media(min-width:1001px){.header.wrap nav{gap:clamp(30px,3.4vw,54px)}}
+@media(min-width:641px) and (max-width:760px){.header.wrap nav{gap:18px}}
+@media(max-width:640px){.header.wrap nav{gap:clamp(9px,3vw,18px)}.header.wrap nav>a:first-child{display:none}}
+@media(max-width:400px){.header.wrap nav{gap:7px}#pdf-toggle{font-size:11px}.header.wrap .contact-nav{padding:7px}}
+@media(max-width:365px){.header.wrap .contact-nav>span:first-child{display:none}.header.wrap .contact-nav>span:last-child{display:inline}.header.wrap .contact-nav{padding:7px 10px}}
 </style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -848,7 +851,7 @@ html:lang(zh) .pdf-ui [lang=en],html:not(:lang(zh)) .pdf-ui [lang=zh]{display:no
   <script src="./covers.js?v=86cc5dda7c" defer></script>
   <script src="./prairie-cover.js?v=meadow1" defer></script>
   <script defer src="./surface.js?v=curves-27e"></script>
-<script defer src="./surface-view.js?v=aurora-1"></script>
+<script defer src="./surface-view.js?v=silk-2"></script>
 <script defer src="./curve-editor.js?v=72da5c0160"></script>
 <script src="./game-reels.js?v=bf51fc2818" defer></script>
 <script src="./app.js?v=dc1880732f" defer></script>
