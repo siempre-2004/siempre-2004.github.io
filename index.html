@@ -516,7 +516,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   .header .contact-nav>span:last-child{display:none}
 }
 </style><link rel="stylesheet" href="./playground.css?v=44b3ff47ce"><link rel="stylesheet" href="./curve-editor.css?v=18e55293e3">
-<link rel="stylesheet" href="./game-reels.css?v=a016b58a7d">
+<link rel="stylesheet" href="./game-reels.css?v=73bb7bbd14">
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -642,8 +642,21 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
           </div>
         </article>
         <article id="vespers" class="project reel-story vespers-note" data-project="limbo">
-          <a class="vespers-photo" href="./projects/limbo.html" aria-label="Limbo · Vespers">
-            <img alt="Jakob" width="1088" height="612" loading="lazy" decoding="async" src="./assets/previews/vespers.webp">
+          <a class="vespers-photo" href="./projects/limbo.html">
+            <img class="jakob-original" alt="Jakob" width="1280" height="720" loading="lazy" decoding="async" src="./assets/previews/jakob-first.webp">
+            <img class="jakob-fountain" alt="" width="1280" height="720" loading="lazy" decoding="async" src="./assets/previews/court.webp">
+            <img class="jakob-current" alt="Jakob" width="1280" height="720" loading="lazy" decoding="async" src="./assets/previews/jakob-vespers.webp">
+            <span class="jakob-legend">
+              <span><span lang="en">Original</span><span lang="zh">边缘世界</span></span>
+              <svg viewBox="0 0 40 56" width="26" height="36" aria-hidden="true" fill="none" stroke="#edcd96" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 2C11 2 6 10 8 19C9 24 2 28 2 38C2 48 8 53 20 53S38 48 38 38C38 28 31 24 32 19C34 10 29 2 20 2Z" fill="#842922" stroke-width="1.5"/>
+                <circle cx="20" cy="16" r="9" fill="#e7c491"/>
+                <path d="M11 16Q16 15 20 10Q23 14 29 16Q27 7 20 7Q13 7 11 16" fill="#512e20" stroke="none"/>
+                <path d="M16 18h.2m7.6 0h.2" stroke="#562116" stroke-width="2.4"/>
+                <path d="M20 47V35M20 45Q12 46 9 38Q17 38 20 45M20 45Q28 46 31 38Q23 38 20 45M20 36Q9 35 13 29Q16 26 20 31Q24 26 27 29Q31 35 20 36Z" fill="#e7c491"/>
+              </svg>
+              <span><span lang="en">Vespers</span><span lang="zh">晚祷</span></span>
+            </span>
           </a>
           <div class="reel-copy">
             <div class="reel-kicker">Unity · C# &nbsp; / &nbsp; <span lang="en">Level design & movement</span><span lang="zh">关卡与角色动作</span></div>
@@ -813,7 +826,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
-  <script src="./content.js?v=824283bbde" defer></script>
+  <script src="./content.js?v=e800bb569e" defer></script>
   <script src="./world.js?v=77a29efc2c" defer></script>
   <script src="./ambient.js?v=0829d24ad6" defer></script>
   <script src="./covers.js?v=86cc5dda7c" defer></script>
@@ -822,7 +835,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
 <script defer src="./surface-view.js?v=3f7a6a5e75"></script>
 <script defer src="./curve-editor.js?v=72da5c0160"></script>
 <script src="./game-reels.js?v=bf51fc2818" defer></script>
-<script src="./app.js?v=a06523de97" defer></script>
+<script src="./app.js?v=dc1880732f" defer></script>
 <script src="./playground.js?v=0b227ea86f" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
   <script defer src="./fox-guide.js?v=1"></script>

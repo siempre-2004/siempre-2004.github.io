@@ -201,7 +201,7 @@ window.PORTFOLIO.projects.push({
 // Six main projects follow the portfolio sequence; supporting studies remain accessible.
 Object.assign(window.PORTFOLIO.translations.en,{discoverGames:'Explore the games',labLink:'Playground'});
 Object.assign(window.PORTFOLIO.translations.zh,{discoverGames:'看看我做的游戏',labLink:'游戏实验室'});
-const workOrder = ['echoes','limbo','mesh','arcade','prairie','skytiles','kingdoms','mini'];
+const workOrder = ['echoes','limbo','arcade','kingdoms','prairie','skytiles','mini','mesh'];
 window.PORTFOLIO.projects.sort((a,b)=>workOrder.indexOf(a.id)-workOrder.indexOf(b.id));
 window.PORTFOLIO.projects.forEach((p,i)=>{p.n=String(i+1).padStart(2,'0');p.additional=i>=6;});
 

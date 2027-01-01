@@ -6,7 +6,76 @@
 #featured-games{display:grid;row-gap:clamp(44px,6vw,80px);margin-bottom:clamp(46px,6vw,88px)}
 #work .reel-story{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(282px,1fr);align-items:center;gap:clamp(28px,4.2vw,66px);padding:0;opacity:1;transform:none}
 #work .reel-story[data-project=limbo]{grid-template-columns:minmax(292px,1fr) minmax(0,1.32fr)}
-#work .vespers-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+/* A live layout of unretouched game captures. The court joins the two horizons. */
+#work .vespers-photo {
+  display:block;position:relative;isolation:isolate;overflow:hidden;
+  aspect-ratio:16/9;background:linear-gradient(115deg,#372921,#a68961 47%,#263738);
+  color:#f7e2bf;container-type:inline-size;
+}
+#work .vespers-photo img{
+  position:absolute;display:block;max-width:none;width:128%;height:auto;top:-2%;
+  pointer-events:none;
+}
+#work .vespers-photo .jakob-original{
+  left:-40%;filter:brightness(1.21) sepia(.27) saturate(.86);
+  mask-image:linear-gradient(90deg,#000 56%,transparent 69%);
+}
+#work .vespers-photo .jakob-fountain{
+  left:22.2%;width:84%;top:11%;filter:sepia(.33) saturate(.86);
+  mask-image:radial-gradient(ellipse 25% 70% at 33% 45%,black 44%,transparent 98%),
+    linear-gradient(transparent,black 12%,black 69%,transparent 99%);
+  mask-composite:intersect;
+}
+#work .vespers-photo .jakob-current{
+  right:-40%;transform:scaleX(-1);filter:saturate(.92);
+  mask-image:linear-gradient(90deg,black 56%,transparent 69%);
+}
+.vespers-photo::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(0deg,#111510 0%,#161913d9 9%,transparent 44%),
+    radial-gradient(ellipse at 50% 30%,#ffdaa449,transparent 31%),
+    radial-gradient(ellipse at 50% 48%,transparent 46%,#14191277 78%,#121612b0),
+    linear-gradient(107deg,#ac572622 7%,#edc98712 46%,#203d441a 71%,#15393a44);
+}
+.jakob-legend{
+  position:absolute;z-index:3;inset:auto 0 7%;display:grid;align-items:center;
+  grid-template-columns:33% 1fr auto 1fr 33%;gap:2%;padding:0 10%;
+  text-align:center;font:normal clamp(10px,2.18cqw,17px)/1.3 var(--serif);
+  text-transform:uppercase;letter-spacing:.21em;text-shadow:0 1px 4px #000;
+}
+.jakob-legend:lang(zh){font-size:clamp(12px,2.55cqw,19px);letter-spacing:.24em}
+.jakob-legend::before,.jakob-legend::after{
+  content:"";grid-row:1;height:1px;background:linear-gradient(90deg,transparent,#e2bf81);
+}
+.jakob-legend::before{grid-column:2}
+.jakob-legend::after{grid-column:4;transform:scaleX(-1)}
+.jakob-legend svg{height:clamp(22px,6cqw,42px);width:auto}
+.jakob-legend>span{padding-left:.21em}
+/* Pick up a different colour along the rim of each cover, in either theme. */
+#work [data-project=echoes]{--rim:#c18a5d}
+#work [data-project=limbo]{--rim:#c8a471}
+#work [data-project=arcade]{--rim:#ab775a}
+#work [data-project=kingdoms]{--rim:#c5a575}
+#work [data-project=prairie]{--rim:#91ac62}
+#work [data-project=skytiles]{--rim:#b58056}
+#work [data-project=mini]{--rim:#817da6}
+#work [data-project=mesh]{--rim:#629c8d}
+#work .project :is(.film-frame,.vespers-photo,.project-image){
+  border-radius:clamp(6px,1vw,14px);isolation:isolate;overflow:hidden;position:relative;
+  box-shadow:0 8px 32px -16px color-mix(in srgb,var(--rim) 28%,transparent);
+}
+#work .project :is(.film-frame,.vespers-photo,.project-image)::after{
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:3;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rim) 30%,transparent),
+    inset 0 0 clamp(15px,3vw,45px) color-mix(in srgb,var(--paper) 38%,transparent);
+  background:radial-gradient(ellipse 80% 77% at 50% 46%,transparent 57%,color-mix(in srgb,var(--rim) 13%,transparent));
+}
+#work .supporting[data-project=mesh] .project-image{border-radius:clamp(6px,1vw,14px)}
+#work .supporting[data-project=mini] .project-image{mask-image:none}
+#work .project .project-image:is(:hover,:focus-visible){
+  box-shadow:0 12px 30px #0002,0 0 0 1px color-mix(in srgb,var(--rim) 56%,transparent);
+}
 #work .reel-story[data-project=limbo] .reel-copy{grid-column:1;grid-row:1}
 .reel-film,.reel-copy{min-width:0}
 .reel-kicker{font:12px/1.5 var(--mono);color:var(--muted);letter-spacing:.05em}
