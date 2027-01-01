@@ -89,6 +89,14 @@
       if(face[0]>=guide&&face[0]<guide+16&&face[1]-face[0]===stride)
         line(ctx,pts.slice(0,2),'#f6dcc0',size*2);
     }
+    // Fade the hero as one surface so shared triangle edges stay even.
+    if(pose.cutout){
+      ctx.save();
+      ctx.globalCompositeOperation='destination-in';
+      ctx.fillStyle='rgba(0,0,0,.72)';
+      ctx.fillRect(0,0,w,h);
+      ctx.restore();
+    }
     for(const i of M.perimeter)if(i%2===0)spot(ctx,points[i],1.65*size,edit.pinned?'#f3c088':'#e8ffe29c');
     const trace=points.slice(guide,guide+17);
     const handles=edit.target.map((val,i)=>{
