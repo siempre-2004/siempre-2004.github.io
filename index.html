@@ -7,7 +7,7 @@
   <meta name="description" content="Zhehan Hu — game design, gameplay programming, and graphics prototypes.">
   <title>Zhehan Hu — Worlds you can play</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="preload" as="script" href="./game-reels.js?v=folio-1">
+  <link rel="preload" as="script" href="./game-reels.js?v=bf51fc2818">
   <script src="./language.js?v=english1"></script>
   <script src="./theme.js?v=night-default-1"></script>
   <link rel="stylesheet" href="./style.css?v=clues-1">
@@ -17,9 +17,8 @@
       background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--muted) 6%, transparent) 42%, color-mix(in srgb, var(--muted) 6%, transparent) 58%, transparent);
     }
     .hero-intro br { display: block; }
-    html:lang(zh) .reel-initial [lang="en"],
-    html:not(:lang(zh)) .reel-initial [lang="zh"],
-    #featured-games:has(> .reel-initial):has(~ #project-grid .project) { display:none; }
+    html:lang(zh) #featured-games [lang="en"],
+    html:not(:lang(zh)) #featured-games [lang="zh"] { display:none; }
   </style>
 <link rel="stylesheet" href="./fox-guide.css?v=1">
 <link rel="stylesheet" href="./work-signals.css?v=corridor-notes">
@@ -36,11 +35,12 @@ html[data-theme=dark] .page-rails {--edge-wash:rgba(4,16,12,.48)}
 }
 @keyframes atlas-travel{0%{transform:scale(.94) translate(32px,16px)}55%{transform:scale(1.21) translate(-32px,-12px)}100%{transform:scale(1.52) translate(-80px,-40px)}}
 .page-rails .song-cloud{position:absolute;right:.6vw;inset-block:0;width:clamp(20px,3vw,43px);background:#ad986c;opacity:.76;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2254%22%20height%3D%22118%22%20viewBox%3D%220%200%2054%20118%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23aa9367%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M33%200v13c0%208-4%2011-10%2012-6-8-17-4-17%203%200%205%205%208%2010%206%204-2%203-7%200-7-2%200-3%202-2%203m2%204c4%204%2011%204%2016%200%207-6%2016-3%2016%204%200%205-6%209-13%208-10-1-15%204-15%2010%200%207%207%2011%2015%2011%207%200%209%204%207%208-2%204-8%204-12%201-8-6-19-3-19%204%200%206%207%2010%2014%208%207-2%2011%201%209%207-1%205-1%2010-1%2023%22%2F%3E%3Cpath%20d%3D%22M37%200v14c0%209-4%2014-11%2015m8%2021c-6%200-10%202-10%206%200%204%205%207%2011%207m-20%2019c2%203%206%204%2010%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") top center/100% auto repeat-y;pointer-events:none}
-.page-rails .song-cloud::before{content:"";position:absolute;inset:0;background:linear-gradient(172deg,transparent 39%,#ffeabc 48%,transparent 58%) 0 0/100% 520px repeat-y;opacity:.4}
+.page-rails .song-cloud{overflow:hidden}
+.page-rails .song-cloud::before{content:"";position:absolute;inset:-520px 0 0;background:linear-gradient(172deg,transparent 39%,#ffeabc 48%,transparent 58%) 0 0/100% 520px repeat-y;opacity:.4}
 #home .page-rails::after,.page-rails:has(.song-cloud)::after{display:none}
 @media(max-width:720px){.page-rails .song-cloud{right:1px;width:14px}}
 @media(prefers-reduced-motion:no-preference){body:not(:has(#project-grid.motion-paused)) .song-cloud::before{animation:cloud-glint 12s linear infinite}}
-@keyframes cloud-glint{to{background-position:0 520px}}
+@keyframes cloud-glint{to{transform:translateY(520px)}}
 </style>
 <style>
 #work .work-bottom,#in-progress .dj-topline{border-top:0}
@@ -114,6 +114,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
 #portrait-talk .talk-label{display:inline-block;border-bottom:1px solid var(--line);font:.8rem/1.8 var(--sans)}
 #portrait-talk[aria-expanded=true] .talk-label,#portrait-talk:hover .talk-label{color:var(--ink)}
 </style><style>
+#work .kingdoms-cover-card{background-image:var(--board-art,url("./assets/previews/cards.webp"))}
 @media (hover:hover) and (pointer:fine) {
   #work .kingdoms-cover-card {
     background-image:none;
@@ -125,7 +126,7 @@ html .page-rails::before,html[data-theme=dark] .page-rails::before{opacity:.24;f
     inset:0;
     pointer-events:none;
     border-radius:inherit;
-    background-image:var(--board-art,url("./assets/projects/kingdoms-cards-original.png"));
+    background-image:var(--board-art,url("./assets/previews/cards.webp"));
     background-position:inherit;
     background-size:300% 200%;
     box-shadow:0 2px 3px #1c1a1640;
@@ -461,16 +462,16 @@ body{--portal:#705539}html[data-theme=dark] body,body[data-theme=dark]{--portal:
 #home #beichen-entry:is(:hover,:focus-visible) .beichen-light{opacity:1;filter:drop-shadow(0 0 2px #edcb89)}
 #home .song-chart.beichen-layer:has(a:is(:hover,:focus-visible)){opacity:1}
 #home.under-portrait .song-chart{opacity:.065;animation:none}
-#home.under-portrait .beichen-layer:not(:focus-within){opacity:0;visibility:hidden}
+#home.under-portrait .beichen-layer:not(:focus-within),#home.reading-games .beichen-layer:not(:focus-within){opacity:0;visibility:hidden}
 #home [data-project="mini"] .project-image{isolation:isolate}
 
 [data-project="mini"] .image-action{z-index:2}
-</style><script defer src="./sentinel-art.js?v=turret1"></script><script defer src="./orbital-mesh.js?v=turret1"></script><style>
+</style><script defer src="./sentinel-art.js?v=turret1"></script><script defer src="./orbital-mesh.js?v=2471446504"></script><style>
 #portrait-talk .study-scan,#portrait-atlas .portrait-frame{isolation:isolate}
 #home #work .work-bottom:has(#math-link){display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px clamp(20px,3vw,45px)}
 #home #work .work-bottom:has(#math-link) a{white-space:nowrap;font-size:13px!important}
 @media(max-width:500px){#home #work .work-bottom:has(#math-link){gap:0 12px}}
-</style><script defer src="./face-trace.js?v=flow-2"></script><style>
+</style><script defer src="./face-trace.js?v=265b525df0"></script><style>
 #playground:not(.is-playing) #world-mode{visibility:hidden}
 #home [data-project="mini"] .project-image:has(.orbit-preview) img{opacity:0}
 #home [data-project="mini"] .orbit-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -514,8 +515,8 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
   .header .contact-nav{padding:8px 9px}
   .header .contact-nav>span:last-child{display:none}
 }
-</style><link rel="stylesheet" href="./playground.css?v=curves-27e"><link rel="stylesheet" href="./curve-editor.css?v=curves-27e">
-<link rel="stylesheet" href="./game-reels.css?v=folio-1">
+</style><link rel="stylesheet" href="./playground.css?v=44b3ff47ce"><link rel="stylesheet" href="./curve-editor.css?v=18e55293e3">
+<link rel="stylesheet" href="./game-reels.css?v=a016b58a7d">
 </head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
@@ -625,7 +626,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
       <div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All projects <sup>08</sup></button><button data-filter="systems" aria-pressed="false" data-i18n="filterSystems">Graphics & systems</button><button data-filter="games" aria-pressed="false" data-i18n="filterGames">Games & interaction</button></div>
       <div id="featured-games">
         <!-- Native playback and project links work before the chapter controls load. -->
-        <article class="reel-story reel-initial" data-project="echoes">
+        <article class="project reel-story reel-initial" data-project="echoes">
           <video class="film-frame" controls playsinline muted preload="none" aria-label="Echoes of Silence" poster="./assets/projects/echoes-floating-letters.jpg" src="./assets/reels/echoes.mp4"></video>
           <div class="reel-copy">
             <div class="reel-kicker">Unreal Engine · Blueprint</div>
@@ -640,18 +641,22 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
             </div>
           </div>
         </article>
-        <article class="reel-story reel-initial" data-project="limbo">
-          <video class="film-frame" controls playsinline muted preload="none" aria-label="Limbo" poster="./assets/projects/limbo-level-1-poster.webp" src="./assets/reels/limbo.mp4"></video>
+        <article id="vespers" class="project reel-story vespers-note" data-project="limbo">
+          <a class="vespers-photo" href="./projects/limbo.html" aria-label="Limbo · Vespers">
+            <img alt="Jakob" width="1088" height="612" loading="lazy" decoding="async" src="./assets/previews/vespers.webp">
+          </a>
           <div class="reel-copy">
-            <div class="reel-kicker">Unity · C#</div>
-            <h3>Limbo <i lang="zh">边缘世界</i></h3>
+            <div class="reel-kicker">Unity · C# &nbsp; / &nbsp; <span lang="en">Level design & movement</span><span lang="zh">关卡与角色动作</span></div>
+            <h3><a href="./projects/limbo.html">Limbo <i>Vespers</i></a></h3>
             <div lang="zh">
-              <p>隔着一地尖刺就能看见红套娃。等两块平台靠近，跳过去，再带它一起回来。</p>
-              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=zh#maze">走进迷宫 ↗</a><a href="./projects/limbo.html?lang=zh#demo">完整实机</a></div>
+              <p>最早做《边缘世界》时，四个红套娃用来开一扇门。到了《晚祷》，每找到一个，雅各布就能翻开一页旧相册。</p>
+              <p class="reel-credit">我把脚步声和实际走过的距离绑在一起。试着顶着墙往前走，鞋底就安静了。</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=zh#maze">走迷宫，翻相册 ↗</a><a href="./projects/limbo.html?lang=zh#demo">初版实机</a></div>
             </div>
             <div lang="en">
-              <p>You can see the red doll across the spikes. Wait for the platforms to meet, then jump. On the way back, the doll follows you.</p>
-              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=en#maze">Walk the maze ↗</a><a href="./projects/limbo.html?lang=en#demo">Full demo</a></div>
+              <p>In our first build, four red dolls opened a gate. In <em>Vespers</em>, each one opens a page of Jakob’s family album.</p>
+              <p class="reel-credit">I tied his footsteps to the distance he travels. Walk into a wall and his boots go quiet.</p>
+              <div class="reel-choices"><a class="play-excerpt" href="./projects/limbo.html?lang=en#maze">Find the memories ↗</a><a href="./projects/limbo.html?lang=en#demo">Original footage</a></div>
             </div>
           </div>
         </article>
@@ -808,17 +813,17 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="eyebrow" data-i18n="contactEyebrow">03 — THE NEXT LEVEL</div><div class="contact-main"><h2 id="contact-title" data-i18n="contactTitle">Long after the credits roll,<br><em>who</em> do you still think about?</h2><a class="contact-orb" href="https://moonfall-notes.zhehanhu.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="进入月落之间读者空间，注册登录后阅读手记" title="月落之间 · Moonfall"><b>月落之间 · 读者登录</b><span aria-hidden="true">↗</span></a></div><div class="contact-bottom"><a class="email" href="mailto:huzhehanhuzhehan@gmail.com">huzhehanhuzhehan@gmail.com</a><p data-i18n="contactNote">Games, graphics, or something<br>we haven't imagined yet.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year">2026</span> 胡哲瀚 · Zhehan Hu</span><span data-i18n="footerNote">Built with curiosity. Best explored by playing.</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动画">Ⅱ</button><a href="#home"><span data-i18n="backTop">Back to top</span> ↑</a></footer>
-  <script src="./content.js?v=folio-1" defer></script>
-  <script src="./world.js?v=facets8" defer></script>
-  <script src="./ambient.js?v=folio-1" defer></script>
-  <script src="./covers.js" defer></script>
+  <script src="./content.js?v=824283bbde" defer></script>
+  <script src="./world.js?v=77a29efc2c" defer></script>
+  <script src="./ambient.js?v=0829d24ad6" defer></script>
+  <script src="./covers.js?v=86cc5dda7c" defer></script>
   <script src="./prairie-cover.js?v=meadow1" defer></script>
   <script defer src="./surface.js?v=curves-27e"></script>
-<script defer src="./surface-view.js?v=curves-27e"></script>
-<script defer src="./curve-editor.js?v=curves-27e"></script>
-<script src="./game-reels.js?v=folio-1" defer></script>
-<script src="./app.js?v=folio-1" defer></script>
-<script src="./playground.js?v=curves-27e" defer></script>
+<script defer src="./surface-view.js?v=3f7a6a5e75"></script>
+<script defer src="./curve-editor.js?v=72da5c0160"></script>
+<script src="./game-reels.js?v=bf51fc2818" defer></script>
+<script src="./app.js?v=a06523de97" defer></script>
+<script src="./playground.js?v=0b227ea86f" defer></script>
   <script defer src="./fox-trail.js?v=1"></script>
   <script defer src="./fox-guide.js?v=1"></script>
   <script src="./dongjing.js?v=bianjing1" defer></script>
@@ -857,7 +862,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
 if('IntersectionObserver' in window){
  const root=document.getElementById('project-grid')
  if(root){
- const observer=new IntersectionObserver(list=>list.forEach(item=>{if(item.isIntersecting){item.target.style.removeProperty('--board-art');observer.unobserve(item.target)}}),{rootMargin:'1550px'})
+ const observer=new IntersectionObserver(list=>list.forEach(item=>{if(item.isIntersecting){item.target.style.removeProperty('--board-art');observer.unobserve(item.target)}}),{rootMargin:'450px'})
  function deferArt(){observer.disconnect();root.querySelectorAll('.kingdoms-cover').forEach(node=>{node.style.setProperty('--board-art','none');observer.observe(node)})}
  new MutationObserver(deferArt).observe(root,{childList:true});deferArt()
  }

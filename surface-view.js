@@ -4,6 +4,12 @@
   const M=typeof module!=='undefined'&&module.exports?require('./surface.js'):window.CurveSurface;
   const {sin,cos,hypot,abs,min,max}=Math;
   const clamp=(n,lo=0,hi=1)=>max(lo,min(hi,n));
+  // A small cover may sample every second vertex of the solved 17 × 17 grid.
+  const thumbnail=[];
+  for(let r=0;r<16;r+=2)for(let c=0;c<16;c+=2){
+    const i=r*17+c;
+    thumbnail.push([i,i+2,i+34],[i+2,i+36,i+34]);
+  }
   function project(pose,edit,w,h){
     const {yaw,pitch}=pose,a=cos(yaw),b=sin(yaw),c=cos(pitch),s=sin(pitch);
     function rotate([x,y,z]){
@@ -67,7 +73,8 @@
     shadow.addColorStop(0,pose.cutout?'#06131455':'#061314ba');shadow.addColorStop(1,'#0a161700');
     ctx.fillStyle=shadow;ctx.fillRect(0,0,w,h);
     const depth=face=>points[face[0]][2]+points[face[1]][2]+points[face[2]][2];
-    const tris=M.faces.slice().sort((a,b)=>depth(b)-depth(a));
+    const stride=pose.thumbnail?2:1;
+    const tris=(pose.thumbnail?thumbnail:M.faces).slice().sort((a,b)=>depth(b)-depth(a));
     const guide=edit.row*17;
     const wire=pose.wire!==false;
     for(const face of tris){
@@ -77,9 +84,9 @@
       if(wire){
         line(ctx,pts,'#0423275c',size*.76,true);
         const [p,q,r]=pts;
-        line(ctx,face[1]-face[0]===1?[q,p,r]:[p,q,r],'#d2fff45a',size*.95);
+        line(ctx,face[1]-face[0]===stride?[q,p,r]:[p,q,r],'#d2fff45a',size*.95);
       }
-      if(face[0]>=guide&&face[0]<guide+16&&face[1]-face[0]===1)
+      if(face[0]>=guide&&face[0]<guide+16&&face[1]-face[0]===stride)
         line(ctx,pts.slice(0,2),'#f6dcc0',size*2);
     }
     for(const i of M.perimeter)if(i%2===0)spot(ctx,points[i],1.65*size,edit.pinned?'#f3c088':'#e8ffe29c');

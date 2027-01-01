@@ -1,4 +1,4 @@
-/* The exit gate supplies the light and colour for the opening spread. */
+/* Vespers opens in the courtyard. Keep the gold gate in the original maze. */
 [data-project="limbo"] { --ochre:#956127; }
 [data-theme="dark"] [data-project="limbo"] { --ochre:#d4aa71; }
 .case-top.wrap {
@@ -10,13 +10,40 @@
 .case-top::before {
   content:""; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(90deg,#201c1afa 2%,#201c1ae6 26%,#201c1a6b 55%,transparent 83%),
-             url("assets/projects/limbo-gate-display.webp") 70% 47% / cover;
+             url("assets/previews/court.webp") 62% 58% / cover;
 }
-.case-top.wrap h1 { font:400 clamp(3rem,6.5vw,7rem)/1.1 var(--serif); letter-spacing:-.045em; margin:.28em 0; }
+.case-top.wrap h1 { font:400 clamp(2.35rem,5.2vw,6rem)/1.1 var(--serif); letter-spacing:-.045em; margin:.28em 0; }
+.case-top .case-actions {max-width:38rem;gap:16px 24px}
+.case-top .case-actions a.text-link {font-size:.9rem;color:#ffebcd}
+.case-top .case-actions a[href="#maze"] {border-bottom:1px solid #d4aa71}
 .case-top .case-back,.case-top .eyebrow,.case-top .case-summary,.case-top .text-link { color:#f1e4d1; }
 .case-top .tag { border-color:#b99c78; color:#fff3db; background:#30251dd9; }
 .case-top .button.dark { color:#211c19; background:#f1dfc0; border-color:transparent; }
-.case-top .case-summary { max-width:31ch; }
+.case-top .case-summary { max-width:min(33ch,90%);line-height:1.45;text-wrap:pretty }
+.case-top .case-summary:lang(zh) {max-width:19em;line-height:1.7}
+.case-video-hero .archive-heading {font:400 clamp(26px,3vw,46px)/1.2 var(--serif);letter-spacing:-.02em;margin:.4em 0 .8em}
+.mn-album {
+  color:#30261e;background:linear-gradient(100deg,#dac9ad,#f6eddb 36%,#eee1ca 98%);
+  display:grid;grid-template-columns:clamp(120px,15vw,202px) minmax(0,1fr);
+  align-items:center;gap:clamp(26px,5vw,80px);padding:clamp(26px,3.4vw,42px) clamp(32px,8vw,120px);
+}
+.mn-photo {
+  width:100%;aspect-ratio:3/4;background:url("assets/previews/album.webp") no-repeat 0 0 / 300% 200%;
+  outline:6px solid #fffaf0;box-shadow:0 4px 12px 6px #3e261d36;transform:rotate(-2deg);
+}
+.mn-index {font:12px/1.4 var(--mono);color:#823b2a;letter-spacing:.09em}
+.mn-page h3 {font:normal clamp(27px,2.5vw,38px)/1.22 var(--serif);letter-spacing:-.02em;margin:.37em 0}
+.mn-page p {font:normal clamp(17px,1.38vw,21px)/1.48 var(--serif);margin:.62em 0;max-width:55ch}
+.mn-page p:lang(zh) {line-height:1.7;max-width:26em}
+.mn-tabs {display:flex;gap:10px;margin-top:14px}
+.mn-tabs button {background:none;font:15px/1 var(--mono);width:44px;height:42px;border:none;border-bottom:1px solid;color:#584330;cursor:pointer}
+.mn-tabs button[aria-pressed=true] {color:#8c2514;font-weight:bold;border-bottom:3px solid}
+.mn-tabs button:disabled {color:#807461;cursor:default;opacity:.67}
+.mn-progress{display:flex;align-items:center;gap:14px;min-height:42px}
+.mn-jump{color:var(--ochre);font-size:14px;border-bottom:1px solid currentColor}
+.mn-tabs a {margin-left:auto;color:#693224;font:14px/44px var(--sans);white-space:nowrap}
+.mn-album{scroll-margin-block-start:20px}
+.mn-tabs button:focus-visible {outline:2px solid #842b19;outline-offset:2px}
 .case-video-hero { padding-top:clamp(2rem,5vw,5rem); }
 .case-video-group { display:grid; grid-template-columns:minmax(0,3fr) minmax(12rem,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
 .case-video-tabs { grid-template-columns:1fr; margin:0; gap:0; }
@@ -34,16 +61,21 @@
 .case-gallery figcaption { border-left:2px solid var(--ochre); padding:0 0 0 .75rem; margin:.8rem 0 0; line-height:1.65; }
 #spaces .case-gallery { grid-template-columns:1.23fr 1fr; }
 #spaces .case-figure:nth-child(even) { margin-top:clamp(2rem,5vw,5rem); }
-@media(prefers-reduced-motion:no-preference) {
-  .case-top::before { animation:limbo-arrival 1.8s ease-out both; }
-  @keyframes limbo-arrival { from { transform:scale(1.035); opacity:.65; } to { transform:none; opacity:1; } }
-}
 @media(max-width:760px) {
-  .case-top.wrap { width:96%; padding:8rem 1.25rem 1.8rem; }
-  .case-top::before { background:linear-gradient(0deg,#201c1a 1%,#201c1ad9 53%,transparent 95%),url("assets/projects/limbo-gate-display.webp") 63% 20% / cover; }
+  .case-top.wrap { width:96%; padding:clamp(8rem,39vw,16rem) 1.25rem 1.8rem; }
+  .case-top::before {background:linear-gradient(0deg,#201c1a,transparent 58%) top / 100% 54vw no-repeat,url("assets/previews/court.webp") center top / 100% auto no-repeat}
+  .case-top .case-summary {max-width:100%}
   .case-top .case-back { margin-bottom:1rem; }
   .case-video-group { grid-template-columns:minmax(0,1fr); }
   .case-video-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
   #spaces .case-gallery,.case-content .case-gallery { grid-template-columns:1fr; }
   #spaces .case-figure:nth-child(even) { margin-top:0; }
+}
+@media(max-width:600px){
+  .mn-album{display:block;padding:24px 20px 16px}
+  .mn-photo{float:right;width:27%;margin:5px 5px 18px 20px;outline-width:4px}
+  .mn-page h3{font-size:24px}
+  .mn-page p{font-size:16px}
+  .mn-tabs{clear:both;gap:4px}
+  .mn-tabs button{height:44px}
 }

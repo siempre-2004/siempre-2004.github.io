@@ -203,9 +203,10 @@
     ctx.restore();
   }
   function size() {
+    if(!visible)return;
     width=host.clientWidth;
     if(!width) return;
-    const pixels=Math.round(width*Math.min(3,Math.max(2,window.devicePixelRatio||1)));
+    const pixels=Math.round(width*Math.min(2,Math.max(1.5,window.devicePixelRatio||1)));
     layer.width=layer.height=pixels;
     ctx.setTransform(pixels/620,0,0,pixels/620,0,0);
     ink=Math.max(.83,Math.min(1.54,318/width));
@@ -224,7 +225,7 @@
     cancelAnimationFrame(frame);
     last=0;
     if(visible && !document.hidden && !paused()) frame=requestAnimationFrame(tick);
-    else draw();
+    else if(visible&&!document.hidden) draw();
   }
   function track(e) {
     const r=host.getBoundingClientRect();
@@ -237,7 +238,7 @@
   for(const event of ['pointerleave','pointercancel','blur']) link.addEventListener(event,()=>{hover=false;draw()});
   link.addEventListener('focus',()=>{hover=true;pointer=spot=[303,303];draw()});
   new ResizeObserver(size).observe(host);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(host);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)size();sync()}).observe(host);
   if(ambient) new MutationObserver(sync).observe(ambient,{attributes:true,attributeFilter:['data-motion']});
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener('change',sync);

@@ -1,4 +1,4 @@
-// Short, silent cuts from the full Unreal and Unity playthroughs.
+// Chapter controls for the short Echoes of Silence playthrough.
 (() => {
   'use strict';
   const films={
@@ -11,16 +11,6 @@
         '试玩时，有人径直走过地上的信。我们把信挪到灯下。等玩家读完，我又开始看他们会去拉哪一个抽屉。'],
       role:['I wrote the letters and piano score and built some of the puzzle interactions in Blueprint.',
         '我写了信件和钢琴配乐，也用蓝图做了部分谜题交互。']
-    },
-    limbo:{
-      title:'Limbo',slug:'limbo',stage:'maze',tech:'Unity · C#',repo:'Limbo',
-      poster:'limbo-level-1-poster.webp',times:[0,6.1667,10.6667],
-      cues:[['Moving platforms','移动平台'],['Pavilion','金色亭台'],['The maze','金色迷宫']],
-      action:['Walk the maze','走进迷宫'],credit:['Level design','关卡设计'],
-      story:['You can see the red doll from across the spikes. Getting there means timing a jump onto a moving platform. On the way back, the doll follows you.',
-        '隔着一地尖刺，你已经能看见对面的红套娃了。得等脚下的平台和下一块靠近，才跳得过去。回来时，套娃会跟着你。'],
-      role:['I joined three areas into one level and wrote the C# that keeps track of the four dolls at the gate.',
-        '我把三个区域连成了一张地图，写了 C# 脚本，让门上的套娃跟着收集进度逐个出现。']
     }
   };
   const media=matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,11 +33,11 @@
       '<div class="reel-film"><a class="film-frame" href="'+url+'" aria-label="'+f.title+'">'+movie+'</a>'+
       '<div class="film-strip" role="group" aria-label="'+label+'">'+f.cues.map((c,i)=>'<button class="film-chapter" type="button" data-chapter="'+i+'"><span>'+t(c)+'</span></button>').join('')+control+'</div></div>'+
       '<div class="reel-copy"><div class="reel-kicker">'+f.tech+' &nbsp; / &nbsp; '+t(f.credit)+'</div>'+
-      '<h3><a href="'+url+'">'+(id==='echoes'?'Echoes <i>of Silence</i>':zh?'Limbo <i>边缘世界</i>':'Limbo')+'</a></h3>'+
+      '<h3><a href="'+url+'">Echoes <i>of Silence</i></a></h3>'+
       '<p>'+t(f.story)+'</p><p class="reel-credit">'+t(f.role)+'</p>'+
       '<div class="reel-choices"><a class="play-excerpt" href="'+url+'#'+f.stage+'">'+t(f.action)+' <span>↗</span></a>'+
       '<a href="'+url+'#demo">'+(zh?'完整实机':'Full demo')+'</a>'+
-      '<a href="https://github.com/siempre-2004/'+f.repo+'">'+(id==='echoes'?(zh?'蓝图':'Blueprints'):'C#')+' ↗</a></div></div></article>';
+      '<a href="https://github.com/siempre-2004/'+f.repo+'">'+(zh?'蓝图':'Blueprints')+' ↗</a></div></div></article>';
   };
   function wire(el,lang,detail){
     const id=el.dataset.reel,film=films[id],zh=lang==='zh',v=el.querySelector('video'),toggle=el.querySelector('.reel-toggle');
@@ -95,25 +85,30 @@
     };
     toggle.onclick=()=>{if(v.paused)start();else{choices[id]=false;sync()}};
     tabs.forEach((b,i)=>b.onclick=()=>start(film.times[i]));
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{rootMargin:'0px',threshold:0});
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.18;sync()},{threshold:[0,.18]});
     const stopOnLongVideo=e=>{if(e.target.matches?.('video[controls]')){choices[id]=false;sync()}};
     if(detail)document.addEventListener('play',stopOnLongVideo,true);
     const ctl={sync,dispose(){
       disposed=true;observer.disconnect();document.removeEventListener('play',stopOnLongVideo,true);
       positions[id]=v.currentTime||0;v.onerror=null;v.pause();v.removeAttribute('src');v.load()
     }};
-    controllers.add(ctl);label();mark(seek);observer.observe(el);
+    controllers.add(ctl);label();mark(seek);observer.observe(v);
   }
   const home=(root,lang,filter)=>{
-    reset();root.replaceChildren();
+    const note=root.querySelector('.vespers-note');
     const lab=document.getElementById('game-lab');
     lab.classList.toggle('lab-filtered',filter==='games');
     root.hidden=filter==='systems';
+    if(note)note.querySelectorAll('.vespers-photo, h3 a').forEach(a=>a.href='./projects/limbo.html?lang='+lang);
+    if(!root.hidden&&root.dataset.reelLang===lang&&root.querySelector('[data-reel]'))return;
+    reset();
+    root.querySelectorAll('[data-reel],.reel-initial').forEach(el=>el.remove());
     if(root.hidden)return;
-    root.innerHTML=Object.keys(films).map(id=>filmUI(id,lang)).join('');
+    root.dataset.reelLang=lang;
+    root.insertAdjacentHTML('afterbegin',filmUI('echoes',lang));
     root.querySelectorAll('[data-reel]').forEach(el=>wire(el,lang,false));
   };
-  window.GameReels={home,has:id=>Object.hasOwn(films,id)};
+  window.GameReels={home};
   const id=document.body.dataset.project;
   if(!films[id]){
     document.querySelector('.open-lab')?.addEventListener('click',()=>{

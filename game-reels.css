@@ -5,13 +5,14 @@
 #featured-games[hidden]{display:none}
 #featured-games{display:grid;row-gap:clamp(44px,6vw,80px);margin-bottom:clamp(46px,6vw,88px)}
 #work .reel-story{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(282px,1fr);align-items:center;gap:clamp(28px,4.2vw,66px);padding:0;opacity:1;transform:none}
-#work .reel-story[data-project=limbo]{grid-template-columns:minmax(282px,1fr) minmax(0,1.7fr)}
+#work .reel-story[data-project=limbo]{grid-template-columns:minmax(292px,1fr) minmax(0,1.32fr)}
+#work .vespers-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9}
 #work .reel-story[data-project=limbo] .reel-copy{grid-column:1;grid-row:1}
 .reel-film,.reel-copy{min-width:0}
 .reel-kicker{font:12px/1.5 var(--mono);color:var(--muted);letter-spacing:.05em}
 #work .reel-story h3{font:normal clamp(42px,4.5vw,72px)/.99 var(--serif);max-width:none;letter-spacing:-.045em;margin:16px 0}
 #work .reel-story h3 i{display:inline-block;white-space:nowrap}
-#work .reel-story[data-project=limbo] h3 i{font-size:.57em;letter-spacing:.015em;color:var(--muted);font-style:normal}
+#work .reel-story[data-project=limbo] h3 i{font-size:.76em;letter-spacing:-.035em;color:var(--muted)}
 .reel-copy p{font-size:clamp(15px,1.1vw,18px);line-height:1.6;margin:10px 0;text-wrap:pretty}
 .reel-copy p:lang(zh){line-height:1.82}
 .reel-copy .reel-credit{color:var(--muted);font-size:.9rem}

@@ -369,7 +369,8 @@
     pause.hidden=stopped||media.matches||(mode===2&&manual[2]);
     pause.textContent=userPause?'▶':'Ⅱ';
     pause.setAttribute('aria-label',userPause?tr('继续播放','Resume animation'):tr('暂停动画','Pause animation'));
-    render();sync();
+    if(active)render();
+    sync();
   }
   function tick(now){
     if(prev&&now-prev<31){frame=requestAnimationFrame(tick);return;}
@@ -445,7 +446,7 @@
   window.addEventListener('portfolio-motion',e=>{stopped=e.detail.paused;update();});
   media.addEventListener('change',update);
   document.addEventListener('visibilitychange',sync);
-  if('IntersectionObserver' in window)new IntersectionObserver(items=>{active=items[0].isIntersecting;sync();}).observe(root);
+  if('IntersectionObserver' in window)new IntersectionObserver(items=>{active=items[0].isIntersecting;if(active)render();sync();}).observe(root);
   else active=true;
   root.hidden=false;
   update();

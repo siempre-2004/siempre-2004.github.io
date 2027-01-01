@@ -9,23 +9,32 @@
   const motes = [], sparks = [], rings = [];
   let width = 1, height = 1, time = 0, last = 0, raf = 0;
   let paused = reduced.matches, measured = false, zones = [];
+  let pageRects = [], lastScroll = -Infinity, offset = NaN, scrollEnd = 0;
+  const refreshZones = () => {
+    offset = scrollY;
+    zones = pageRects.filter(r => r.bottom > offset && r.top < offset + height)
+      .map(r => ({...r, top:r.top-offset, bottom:r.bottom-offset}));
+  };
   let dark = document.documentElement.dataset.theme === 'dark';
   const rand = (a, b) => a + Math.random() * (b - a);
   const blocked = (x, y) => zones.some(r => x > r.left && x < r.right && y > r.top && y < r.bottom);
   function measure() {
     // Leave the artwork and reading areas clear; particles occupy the spaces between them.
     zones = [...document.querySelectorAll('.header,.footer,.level-view,.reel-story,.narrative-play,.echo-cover,#game-lab,.cg-editor,.cg-legacy,.fox-walker,.dj-scroll,.dj-journal article,.hero h1,.hero-intro,.hero-actions,.eyebrow,.hero-footer,.section-heading,.project-image,.project-copy,.project-group-heading,.about-visual,.about-copy,.contact-main,.contact-bottom,.filters,.work-bottom,.scene-top,.scene-controls,.scene-sticker,.scene-hud,.scene-message.visible,.playground figcaption,.case-top,.case-figure,.case-sidebar,.case-intro,.case-facts,.case-cards,.case-section h2,.case-lead,.case-flow,.case-code,.case-table-wrap,.case-resources,.case-next')]
-      .filter(el => el.getClientRects().length)
-      .map(el => { const r = el.getBoundingClientRect(); return {left:r.left-7, top:r.top-5, right:r.right+7, bottom:r.bottom+5}; });
+      .map(el => el.getBoundingClientRect())
+      .filter(r => r.width && r.height);
+    pageRects = zones.map(r => ({left:r.left-7, top:r.top+scrollY-5, right:r.right+7, bottom:r.bottom+scrollY+5}));
+    refreshZones();
     measured = true;
   }
   function resize() {
     width = innerWidth; height = innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    // Fine dust sits behind the artwork. Keep its backing store near 2 MP.
+    const dpr = Math.min(devicePixelRatio || 1, 1.25, Math.sqrt(2100000 / (width * height)));
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     motes.length = 0;
-    const count = Math.min(width < 600 ? 72 : 180, Math.round(width * height / 6000));
+    const count = Math.min(width < 600 ? 56 : 128, Math.round(width * height / 7200));
     for (let i = 0; i < count; i++) motes.push({ x:rand(0,width), y:rand(0,height), phase:rand(0,Math.PI*2), speed:rand(6,16), radius:i%5===0 ? rand(2.1,3.1) : rand(.9,1.8), accent:i%5===0 });
     measured = false; paint();
   }
@@ -48,6 +57,8 @@
   });
   const walker = document.querySelector('.fox-walker');
   const foxTrack = walker?.parentElement;
+  let foxInView = false;
+  if(foxTrack)new IntersectionObserver(([e])=>{foxInView=e.isIntersecting},{rootMargin:'60px'}).observe(foxTrack);
   const legs = walker ? [...walker.querySelectorAll('[data-leg]')] : [];
   const foxBody = walker?.querySelector('.fox-form');
   const foxHead = walker?.querySelector('.fox-head');
@@ -68,11 +79,11 @@
   }).observe(foxTrack);
   const rails = document.querySelector('.page-rails');
   const riders = rails ? [...rails.querySelectorAll('.rail-rider')] : [];
-  let railTop = 0, railHeight = 0, riderWidth = 0, railWidth = 0, railInset = 0;
+  let railTop = 0, railHeight = 0, riderWidth = 0, railWidth = 0, railInset = 0, railsWidth = 0;
   function sizeRails(){
     if (!riders.length) return;
     const r = rails.getBoundingClientRect(), track = getComputedStyle(rails,'::before');
-    railTop = r.top + scrollY; railHeight = r.height;
+    railTop = r.top + scrollY; railHeight = r.height; railsWidth = r.width;
     riderWidth = riders[0].clientWidth || 36;
     railWidth = parseFloat(track.width); railInset = parseFloat(track.left);
   }
@@ -99,7 +110,7 @@
       const gripY=y+riderWidth*.47;
       const wave=Math.sin(gripY/(railWidth*104/42)*Math.PI*2)*railWidth*.13;
       const axis=railInset+railWidth*.5;
-      const x=i?rails.clientWidth-railInset-railWidth*(1-32/52)-riderWidth*.24:axis+wave-riderWidth*.74;
+      const x=i?railsWidth-railInset-railWidth*(1-32/52)-riderWidth*.24:axis+wave-riderWidth*.74;
       r.style.visibility='visible';
       r.style.opacity=String(Math.min(1,phase*30,(1-phase)*30));
       r.style.transform='translate('+x+'px,'+y+'px) rotate('+((i?-1:1)*4*Math.sin(u*Math.PI))+'deg)';
@@ -148,7 +159,7 @@
       node.setAttribute('cx', rx * Math.cos(angle));
       node.setAttribute('cy', ry * Math.sin(angle));
     }
-    if (!walker || !foxTravel || !foxScale) return;
+    if (!walker || !foxTravel || !foxScale || (!foxInView && !hop)) return;
     // Distances are measured at the centre of the fox; the stone is at track centre.
     const halfTrip = 16;
     if(moonVisit())return;
@@ -221,10 +232,13 @@
     }
   }
   function paint() {
+    if (!reduced.matches) {
+      if (!measured) measure();
+      else if (offset !== scrollY) refreshZones();
+    }
     drawAlmanac();
     ctx.clearRect(0,0,width,height);
     if (reduced.matches) return;
-    if (!measured) measure();
     if(!paused){drawShower();drawTransfers();paintSky();}
     for (const p of motes) {
       if (blocked(p.x,p.y)) continue;
@@ -290,7 +304,8 @@
   function frame(now) {
     raf=0; if(covered||paused || document.hidden || reduced.matches)return;
     const elapsed=now-last;
-    if(elapsed>=1000/30){update(Math.min(elapsed/1000,.05));paint();last=now;}
+    const interval = now-lastScroll<145 ? 100 : 1000/24;
+    if(elapsed>=interval-1){update(Math.min(elapsed/1000,.1));paint();last=now;}
     raf=requestAnimationFrame(frame);
   }
   function run() {if(!raf&&!paused&&!document.hidden&&!reduced.matches){last=performance.now();raf=requestAnimationFrame(frame);}}
@@ -467,12 +482,20 @@
   window.addEventListener('portfolio-motion',e=>motion(e.detail.paused));
   window.addEventListener('portfolio-theme',()=>{dark=document.documentElement.dataset.theme==='dark';paint();});
   window.addEventListener('portfolio-language',()=>{measured=false;if(paused)paint();});
-  window.addEventListener('scroll',()=>{measured=false;if(paused)paint();},{passive:true});
+  window.addEventListener('scroll',()=>{
+    if(reduced.matches)return;
+    // Use cached document coordinates while scrolling. Recheck sticky and
+    // animated elements once after the viewport settles.
+    lastScroll=performance.now();
+    clearTimeout(scrollEnd);
+    scrollEnd=setTimeout(()=>{measured=false;if(paused)paint()},155);
+  },{passive:true});
   window.addEventListener('resize',resize);
   window.addEventListener('blur',()=>{clearComet();pointer.x=-1000;pointer.y=-1000;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){clearComet();if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
   reduced.addEventListener('change',()=>motion(reduced.matches));
   const content=document.getElementById('project-grid')||document.getElementById('case-app');
   if(content){new MutationObserver(()=>{measured=false;}).observe(content,{childList:true});new ResizeObserver(()=>{measured=false;}).observe(content);}
+  new ResizeObserver(()=>{measured=false}).observe(document.body);
   resize();motion(paused);
 })();

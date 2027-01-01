@@ -182,26 +182,32 @@
   window.mountCurveCover=(canvas,slot='grid')=>{
     stopCover[slot]?.();if(!canvas)return;
     const ctx=canvas.getContext('2d');if(!ctx)return;
-    const solve=M.factor({bending:true,pinned:true}),angle=camera();
+    const angle=camera();
+    let solve, slowFrames=0;
     angle.cutout=slot==='hero';
     let visible=false,frame=0,time=0,prev=0,hover=0,height=0,aimX=0,aimY=0;
     function draw(){
       const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-      const ratio=Math.min(1.7,devicePixelRatio||1);
+      if(!visible||document.hidden)return;
+      solve??=M.factor({bending:true,pinned:true});
+      angle.thumbnail=w<480||slowFrames>=4;
+      const ratio=Math.min(1.4,devicePixelRatio||1);
       if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
         canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
       }
       const lift=.48*Math.cos(time*.7),wave=.46*Math.sin(time*.7);
       const points=M.target('quartic',lift).map((v,i)=>v+wave*M.basis('wave',i)+height*M.basis('parabola',i));
       angle.yaw=.59+Math.sin(time*.35)*.42+hover*.96;
+      const t0=performance.now();
       V.draw(ctx,w,h,solve(points),angle);
+      if(!angle.thumbnail)slowFrames=Math.max(0,slowFrames+(performance.now()-t0>14?1:-1));
     }
     function tick(now){
       if(!visible||document.hidden||reduced.matches||still)return;
-      if(now-prev>(angle.cutout?32:48)){time+=Math.min(.1,(now-prev)/1000);prev=now;hover+=(aimX-hover)*.17;height+=(aimY-height)*.17;draw();}
+      if(now-prev>(angle.cutout?40:62)){time+=Math.min(.1,(now-prev)/1000);prev=now;hover+=(aimX-hover)*.22;height+=(aimY-height)*.22;draw();}
       frame=requestAnimationFrame(tick);
     }
-    function sync(){cancelAnimationFrame(frame);if(visible){draw();prev=performance.now();frame=requestAnimationFrame(tick)}}
+    function sync(){cancelAnimationFrame(frame);if(visible&&!document.hidden){draw();prev=performance.now();if(!reduced.matches&&!still)frame=requestAnimationFrame(tick)}}
     const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()});io.observe(canvas);
     const resize=new ResizeObserver(draw);resize.observe(canvas);
     const link=canvas.closest('a');

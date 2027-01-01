@@ -7,16 +7,16 @@
   home.classList.toggle('under-portrait',box.top<y+110&&box.bottom>y-110&&box.left<x+140&&box.right>x-140)
  }
  function resize(){
-  avoid();if(!canvas)return;
+  avoid();if(!canvas||!visible)return;
   canvas.width=Math.min(1050,cover.clientWidth*1.6);canvas.height=canvas.width*cover.clientHeight/Math.max(1,cover.clientWidth);draw()
  }
- const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.target===cover)visible=e.isIntersecting});
+ const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.target===cover){visible=e.isIntersecting;if(visible)resize()}});
  function mount(){
   const el=home.querySelector('[data-project="mini"] .project-image');
   if(cover===el&&canvas?.isConnected)return;
   io.disconnect();visible=false;hover=false;cover=el;canvas=null;if(!el)return;
   canvas=document.createElement('canvas');canvas.className='orbit-preview';canvas.setAttribute('aria-hidden','true');el.append(canvas);
-  ctx=canvas.getContext('2d');art=SentinelArt.painter(ctx);io.observe(el);resize();
+  ctx=canvas.getContext('2d');art=null;io.observe(el);
   el.onpointerenter=()=>{hover=true};
   el.onpointerleave=()=>{hover=false}
  }
@@ -24,6 +24,7 @@
  const headingAt=t=>t*1.13+1.4, {muzzle}=SentinelArt;
  function draw(){
   if(!canvas.width||!canvas.height)return;
+  art??=SentinelArt.painter(ctx);
   const c=ctx,t=orbit,spin=t*.62,angle=headingAt(t);
   const {dot,glow}=art;
   c.save();c.scale(canvas.width/1080,canvas.height/720);
@@ -64,13 +65,20 @@
    const dt=Math.min(.09,(now-last)/1000);time+=dt;orbit+=dt*(hover?2:1);last=now;
    const move='translate('+(-4+5*Math.sin(time*.13))+'%,'+6*Math.cos(time*.17)+'%) rotate('+8*Math.sin(time*.1)+'deg)';
    for(const el of charts)el.style.transform=move;
-   if(visible&&canvas)draw();if(Math.floor(time*3)!==Math.floor((time-.05)*3))avoid()
+   if(visible&&canvas)draw();if(nearPortrait&&Math.floor(time*3)!==Math.floor((time-.05)*3))avoid()
   }
   raf=requestAnimationFrame(tick)
  }
  function sync(){cancelAnimationFrame(raf);if(!document.hidden&&!motion.matches&&ambient?.dataset.motion!=='paused')raf=requestAnimationFrame(tick)}
  new MutationObserver(mount).observe(document.querySelector('#work'),{childList:true,subtree:true});
  if(ambient)new MutationObserver(sync).observe(ambient,{attributes:true,attributeFilter:['data-motion']});
- addEventListener('resize',resize);addEventListener('scroll',avoid,{passive:true});document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
+ // The portrait only needs collision checks while it is near the fixed star.
+ let nearPortrait=false,queued=0;
+ const games=document.getElementById('featured-games');
+ if(games)new IntersectionObserver(([e])=>home.classList.toggle('reading-games',e.isIntersecting),
+   {rootMargin:'-12% 0px -28%'}).observe(games);
+ new IntersectionObserver(([entry])=>{nearPortrait=entry.isIntersecting;avoid()}, {rootMargin:'150px'}).observe(portrait);
+ function onScroll(){if(nearPortrait&&!queued)queued=requestAnimationFrame(()=>{queued=0;avoid()})}
+ addEventListener('resize',resize);addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
  mount();avoid();sync()
 })();

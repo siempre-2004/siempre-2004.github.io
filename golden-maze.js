@@ -42,7 +42,22 @@
   }
   const dolls=goals.map(p=>nearest(...p)),start=nearest(...home),exit=nearest(...gate);
   if(typeof module!=='undefined'&&module.exports){module.exports={route,dolls,free,start,exit,xy};return}
-  let current=start,found=new Set(),won=false,trail=[],dispose=()=>{};
+  let current=start,found=new Set(),won=false,trail=[],dispose=()=>{},page=-1;
+  // The same four album pages and tile order as the Unity build of Vespers.
+  const memories=[
+    {title:['The shutter clicked','快门响了'],
+      then:['For our portrait, Father laid a hand on my shoulder. The instant the shutter clicked, he let go.','拍全家福时，父亲把手放在我肩上。快门一响，他就松开了。'],
+      now:['Today, the photographer asked me to hold my son. I looked down. My hands were full of ledgers.','今天，摄影师让我抱抱孩子。我这才发现，手里还攥着账本。']},
+    {title:['A voice in the crowd','迷路的人'],
+      then:['I lost my way at the market. I called and called. Father was counting coins in the shop.','小时候在集市走丢，我一声声喊爸爸。父亲在铺子里数钱，没听见。'],
+      now:['Years later, my boy called for me at the station. I was halfway through a sale.','后来，在车站，孩子也这样喊过我。我正忙着谈一笔生意。']},
+    {title:['Across the bridge','桥的那一头'],
+      then:['I was afraid of the river below. From the far bank Father called, “You can cross on your own.”','我怕脚下的河水。父亲站在桥那头说，“你自己走过来。”'],
+      now:["Yesterday, my boy reached for me on the stairs. I opened my mouth. Out came my father's voice.",'昨天，孩子站在台阶上，朝我伸出手。我一开口，竟是父亲的声音。']},
+    {title:['A piece of candy','一颗糖'],
+      then:['Father left a sweet on my pillow when he came in late. I pretended to sleep, hoping he would stay.','父亲每次晚归，都在我枕边放一颗糖。我常常装睡，盼他多坐一会儿。'],
+      now:['Last night my boy set my gift aside and moved over, leaving room for me on the bed.','昨晚，孩子把我带回的糖放到一边，往床里挪了挪，给我腾出一个位置。']}
+  ];
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const path=walls.map(([a,b,c,d])=>'M'+a+' '+b+'L'+c+' '+d).join('');
   const line=steps=>steps.length?'M'+steps.map(i=>xy(i).join(' ')).join('L'):'';
@@ -101,12 +116,22 @@
     const zh=lang==='zh',t=(en,cn)=>zh?cn:en;
     const section=document.createElement('section');section.className='narrative-play maze-play';section.id='maze';
     section.setAttribute('aria-labelledby','maze-title');
-    section.innerHTML=`<div class="story-head"><span>${t('Golden maze   /   Web adaptation','金色迷宫   /   网页改编')}</span><button type="button" class="restart">${t('Start over','重新开始')} ↺</button></div>
-      <div class="maze-row"><h2 id="maze-title">${t('Four dolls. One way out.','把四个套娃带到门前')}</h2><div class="mn-count" role="status"></div></div>
-      <p class="play-instruction">${t('Pick a doll or a spot on the floor. The light follows the corridors. Use the arrow keys to steer it yourself.','点套娃或地面，光点会沿着通道走。也可以点一下地图，用方向键自己走。')}</p>
+    section.innerHTML=`<div class="story-head"><span>${t('Original maze   /   Vespers album   /   Web adaptation','初版迷宫   /   晚祷相册   /   网页改编')}</span><button type="button" class="restart">${t('Start over','重新开始')} ↺</button></div>
+      <div class="maze-row"><h2 id="maze-title">${t("Jakob's family album",'雅各布的家庭相册')}</h2><a class="mn-progress" href="#memory"><span class="mn-count" role="status"></span> <span class="mn-jump">${t('Album ↓','翻相册 ↓')}</span></a></div>
+      <p class="play-instruction">${t('Pick a red doll to open a memory below. You can also steer with the arrow keys. Bring all four to the gate.','点一个红套娃，下面的相册就会翻开一段回忆。也可以用方向键走。集齐四个，再去门前。')}</p>
       <div class="mn-table" tabindex="0" role="group" aria-label="${t('Maze. Arrow keys move the light.','迷宫，用方向键移动光点。')}">${artwork(zh)}</div>
-      <div class="story-after"><p>${t('In Unity the four dolls are scattered across the world. I traced the map from the third level and brought all four here for this short version. Watch the empty spaces on the gate fill in.','原作里的套娃散在不同区域。这一小段沿用第三关的迷宫图，把四个套娃放进同一关。每找到一个，门上就会多一个。')}</p><a href="#demo" class="mn-watch">${t('Watch level three','看第三关实机')} ↓</a></div>`;
+      <div class="mn-album" id="memory">
+        <div class="mn-photo" aria-hidden="true"></div>
+        <div class="mn-page"><div class="mn-index">${t('Vespers   /   Family album','晚祷   /   家庭相册')}</div>
+          <div aria-live="polite" aria-atomic="true"><h3></h3><p class="mn-then"></p><p class="mn-now"></p></div>
+          <div class="mn-tabs" role="group" aria-label="${t('Read a found memory again','重读已找回的记忆')}">${memories.map((_,i)=>'<button type="button">0'+(i+1)+'</button>').join('')}<a href="#maze">${t('Maze ↑','迷宫 ↑')}</a></div>
+        </div>
+      </div>
+      <div class="story-after"><p>${t('I traced this maze from our original third level and brought all four dolls here. The memories are from Vespers. In the Windows build, you pick your own route from the fountain.','我沿着初版第三关的墙线画了这张地图，把四个套娃放到了一起。相册里的故事来自《晚祷》。在 Windows 版里，你可以从喷泉出发，自己选路。')}</p><a href="#demo" class="mn-watch"></a></div>`;
     hero.after(section);
+    const link=document.createElement('a');
+    link.href='#maze';link.className='text-link';link.textContent=t('Play the maze ↓','试玩迷宫 ↓');
+    hero.querySelector('[href="#demo"]').before(link);
     const q=s=>section.querySelector(s),svg=q('.mn-world'),board=q('.mn-board'),table=q('.mn-table');
     const narrow=matchMedia('(max-width:600px)');
     function layout(){
@@ -117,6 +142,23 @@
     layout();narrow.addEventListener('change',layout);
     const targets=[...section.querySelectorAll('.mn-target')];
     const hud=q('.mn-count'),heroLight=q('.mn-player');
+    const pages=[...section.querySelectorAll('.mn-tabs button')];
+    function readPage(i){
+      page=i;
+      const m=memories[i];
+      q('.mn-photo').style.backgroundPosition=['0% 0%','50% 0%','100% 0%','0% 100%'][i]||'0% 0%';
+      q('.mn-page h3').textContent=m?t(...m.title):t("When I'm done",'等我忙完');
+      q('.mn-then').textContent=m?t(...m.then):t('As a boy I begged him to stay. “When I’m done,” he’d say.','小时候我总求他陪我一会儿。他总说“等我忙完”。');
+      q('.mn-now').textContent=m?t(...m.now):t('Tonight my son brought me his doll. I heard myself say those same words before I even looked up.','今晚，儿子又抱着套娃来找我。我脱口而出那四个字，才从账本里抬起头。');
+      pages.forEach((btn,k)=>{
+        btn.disabled=!found.has(k);
+        btn.setAttribute('aria-label',btn.disabled?t('Memory '+(k+1)+' missing','还没找到第'+(k+1)+'段记忆'):t(...memories[k].title));
+        btn.setAttribute('aria-pressed',String(k===i));
+      });
+    }
+    pages.forEach((btn,i)=>btn.onclick=()=>readPage(i));
+    function collect(i){if(!found.has(i)){found.add(i);readPage(i);display()}}
+    readPage(page);
     let raf=0;
     const stop=()=>{cancelAnimationFrame(raf);raf=0};
     dispose=()=>{stop();narrow.removeEventListener('change',layout)};
@@ -129,12 +171,12 @@
       q('.mn-gate').classList.toggle('mn-ready',ready);
       table.classList.toggle('mn-win',won);
       hud.textContent=won?t('Gate open','大门已开'):found.size+' / 4'+(ready?t('   ·   Head to the gate','　·　去出口'):t('   collected','　已找到'));
-      q('.mn-watch').textContent=won?t('See the ending ↓','看结尾实机 ↓'):t('Watch level three ↓','看第三关实机 ↓')
+      q('.mn-watch').textContent=won?t('Original ending ↓','看初版结尾 ↓'):t('Original level three ↓','看初版第三关 ↓')
     }
     function place(k){
       current=k;
       const i=dolls.indexOf(k);
-      if(i>=0&&!found.has(i)){found.add(i);display()}
+      if(i>=0)collect(i);
       if(k===exit&&found.size===4&&!won){won=true;display()}
       const [x,y]=xy(k);heroLight.setAttribute('transform','translate('+x+' '+y+')')
     }
@@ -161,7 +203,7 @@
       raf=requestAnimationFrame(draw)
     }
     q('.restart').onclick=()=>{
-      stop();found.clear();won=false;trail=[];place(start);display();
+      stop();found.clear();readPage(-1);won=false;trail=[];place(start);display();
       q('.mn-history').setAttribute('d','');q('.mn-way').setAttribute('d','')
     };
     q('.mn-watch').onclick=()=>document.querySelector('#demo [data-case-video="'+(won?3:2)+'"]')?.click();
@@ -188,7 +230,7 @@
         trail.push(current);place(current+dir)
       }
       if(Math.hypot(xy(current)[0]-865,xy(current)[1]-260)<16&&found.size===4)place(exit);
-      dolls.forEach((k,i)=>{if(!found.has(i)&&Math.hypot(xy(current)[0]-xy(k)[0],xy(current)[1]-xy(k)[1])<14){found.add(i);display()}});
+      dolls.forEach((k,i)=>{if(!found.has(i)&&Math.hypot(xy(current)[0]-xy(k)[0],xy(current)[1]-xy(k)[1])<14)collect(i)});
       q('.mn-history').setAttribute('d',line(trail.slice(-1600)))
     };
     place(current);display();q('.mn-history').setAttribute('d',line(trail))

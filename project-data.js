@@ -339,20 +339,20 @@ window.PROJECT_DETAILS = [
     "id": "limbo",
     "slug": "limbo",
     "title": {
-      "zh": "Limbo · 边缘世界",
-      "en": "Limbo"
+      "zh": "Limbo · 晚祷",
+      "en": "Limbo · Vespers"
     },
     "kicker": {
       "zh": "环境叙事 / 关卡设计",
       "en": "ENVIRONMENTAL STORYTELLING / LEVEL DESIGN"
     },
     "summary": {
-      "zh": "站在这一头就能看见红套娃。平台一直在动，你会在哪一刻起跳？",
-      "en": "You can see the doll. Can you reach it across the moving platforms?"
+      "zh": "小时候，雅各布总在等父亲合上账本。现在他坐在同一个柜台后，儿子抱着红套娃，等他抬头。",
+      "en": "As a boy, Jakob waited for his father to close the shop ledger. Now his own son stands at the counter, holding a red doll."
     },
     "intro": {
-      "zh": "主角困在由记忆与欲望构成的边缘世界。玩家穿过锈蚀的房屋、木桩防线和金色迷宫，寻找四个套娃，拼回被忽略的家庭记忆，最终打开出口。",
-      "en": "A protagonist is trapped in a limbo shaped by memory and desire. Players explore rusted rooms, wooden defenses, and a golden maze, collecting four nesting dolls to reconstruct neglected family memories and open the exit."
+      "zh": "初版《边缘世界》里，四个套娃散落在锈蚀的旧屋、木桩防线和金色迷宫之间。我们把找回的套娃一个个摆在门上，让玩家一眼就知道还缺几个。下面是当时的关卡和试玩记录。",
+      "en": "In the original Limbo, we scattered four dolls across rusted rooms, wooden defenses and a golden maze. Each doll took a place on the gate so you could see how many were still missing. These are the levels and playtest notes from that build."
     },
     "hero": "assets/projects/limbo-doll-embrace-clean.png",
     "heroCaption": {
@@ -627,15 +627,15 @@ window.PROJECT_DETAILS = [
       {
         "url": "https://limbohu.creght.site/",
         "label": {
-          "zh": "打开项目网站",
-          "en": "Open project website"
+          "zh": "初版项目网站",
+          "en": "Original project site"
         }
       },
       {
         "url": "https://github.com/siempre-2004/Limbo",
         "label": {
-          "zh": "查看源代码",
-          "en": "Source code"
+          "zh": "初版 C# 脚本",
+          "en": "Original C# scripts"
         }
       }
     ],
@@ -708,8 +708,8 @@ window.PROJECT_DETAILS = [
     "download": {
       "url": "https://zhehan-hu.itch.io/limbo",
       "label": {
-        "zh": "下载试玩 · itch.io",
-        "en": "Download · itch.io"
+        "zh": "下载《晚祷》· Windows",
+        "en": "Get Vespers for Windows"
       }
     }
   },
