@@ -19,7 +19,11 @@
     .hero-intro br { display: block; }
     html:lang(zh) #featured-games [lang="en"],
     html:not(:lang(zh)) #featured-games [lang="zh"] { display:none; }
-  .portfolio-pdf{display:inline-block;margin-top:16px;color:inherit;font:500 14px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px}
+  .portfolio-pdf{margin-top:18px;width:min(100%,430px);font:500 14px/1.5 var(--sans);scroll-margin-top:100px}
+.portfolio-pdf>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:4px 0}
+.portfolio-pdf small{display:block;font-size:12px;opacity:.78}
+.portfolio-pdf a{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 0;white-space:nowrap}
+@media(max-width:420px){.portfolio-pdf>div{gap:8px;font-size:13px}}
 html:lang(zh) .portfolio-pdf [lang=en],html:not(:lang(zh)) .portfolio-pdf [lang=zh]{display:none}
 </style>
 <link rel="stylesheet" href="./fox-guide.css?v=1">
@@ -605,7 +609,10 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
         <h1 id="hero-title" data-i18n="heroTitle">Zhehan Hu</h1>
         <p class="hero-intro" data-i18n="heroIntro">Of all the things I could lose, I most fear losing who I really am.<br>Power may slip away. Art can hold on to a part of us.</p>
         <div class="hero-actions"><a class="button dark" href="#work"><span data-i18n="discoverGames">Explore the games</span><span aria-hidden="true">↓</span></a><a class="open-lab" href="#game-lab"><span data-i18n="labLink">Playground</span> ↓</a><a class="open-mesh" href="./projects/mesh-editing.html"><span data-i18n="meshLink">Mesh editor</span> ↗</a></div>
-        <a class="portfolio-pdf" href="./Zhehan_Hu_Game_Design_Portfolio.pdf" download><span lang="en">Download game design portfolio</span><span lang="zh">下载游戏设计作品集（英文）</span> ↓ PDF · 9.5 MB</a>
+        <div id="portfolio-pdf" class="portfolio-pdf"><strong><span lang="en">Game design · PDF</span><span lang="zh">游戏设计作品集 · 英文 PDF</span></strong>
+<div role="group" aria-labelledby="edition-5"><span id="edition-5"><span lang="en">Full portfolio</span><span lang="zh">完整版</span> <small><span lang="en">5 projects</span><span lang="zh">5 个项目</span> · 9.5 MB</small></span><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" target="_blank" rel="noopener"><span lang="en">View</span><span lang="zh">在线查看</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" download><span lang="en">Download</span><span lang="zh">下载</span> ↓</a></div>
+<div role="group" aria-labelledby="edition-3"><span id="edition-3"><span lang="en">Short portfolio</span><span lang="zh">精简版</span> <small><span lang="en">3 projects</span><span lang="zh">3 个项目</span> · 2.6 MB</small></span><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" target="_blank" rel="noopener"><span lang="en">View</span><span lang="zh">在线查看</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" download><span lang="en">Download</span><span lang="zh">下载</span> ↓</a></div>
+</div>
       </div>
 
       <figure class="level-view">
