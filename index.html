@@ -19,14 +19,7 @@
     .hero-intro br { display: block; }
     html:lang(zh) #featured-games [lang="en"],
     html:not(:lang(zh)) #featured-games [lang="zh"] { display:none; }
-  .portfolio-pdf{margin-top:18px;width:min(100%,430px);font:500 14px/1.5 var(--sans);scroll-margin-top:100px}
-.portfolio-pdf>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:4px 0}
-.portfolio-pdf small{display:block;font-size:12px;opacity:.78}
-.portfolio-pdf a[download]{font-size:12px;opacity:.78;text-decoration:none}
-.portfolio-pdf a[download]:hover{opacity:1;text-decoration:underline}
-.portfolio-pdf a{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:12px 0;white-space:nowrap}
-@media(max-width:420px){.portfolio-pdf>div{gap:8px;font-size:13px}}
-html:lang(zh) .portfolio-pdf [lang=en],html:not(:lang(zh)) .portfolio-pdf [lang=zh]{display:none}
+
 </style>
 <link rel="stylesheet" href="./fox-guide.css?v=1">
 <link rel="stylesheet" href="./work-signals.css?v=corridor-notes">
@@ -525,7 +518,20 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
 }
 </style><link rel="stylesheet" href="./playground.css?v=44b3ff47ce"><link rel="stylesheet" href="./curve-editor.css?v=18e55293e3">
 <link rel="stylesheet" href="./game-reels.css?v=73bb7bbd14">
-</head>
+<style>
+#pdf-toggle{font:inherit;background:none;color:inherit;border:0;padding:12px 0;white-space:nowrap;cursor:pointer}
+#pdf-toggle:after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg);margin-left:7px}
+#portfolio-pdf{position:fixed;inset:auto;margin:0;padding:3px 10px;width:174px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 32px #0002;font:13px var(--sans)}
+#portfolio-pdf>div{display:flex;align-items:center}
+#portfolio-pdf>div+div{border-top:1px solid var(--line)}
+#portfolio-pdf a{display:flex;align-items:center;min-height:44px;flex:1;padding-left:6px}
+#portfolio-pdf a[download]{flex:0 0 44px;justify-content:center;padding:0;font-size:17px}
+#portfolio-pdf a:hover,#pdf-toggle:hover{opacity:.65}
+html:lang(zh) .pdf-ui [lang=en],html:not(:lang(zh)) .pdf-ui [lang=zh]{display:none}
+@media(max-width:1000px){.header.wrap nav{gap:12px}.header.wrap .brand-name{display:none}}
+@media(max-width:640px){.header.wrap nav{gap:7px}.header.wrap nav>a:first-child{display:none}}
+@media(max-width:400px){.header.wrap nav{gap:4px}#pdf-toggle{font-size:11px}.header.wrap .contact-nav{padding:7px}}
+</style></head>
 <body>
   <canvas id="ambient" class="ambient-layer" aria-hidden="true"></canvas>
   <a class="skip" href="#work" data-i18n="skip">Skip to selected work</a>
@@ -534,6 +540,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
     <nav aria-label="Main navigation">
       <a href="#work" data-i18n="navWork">Selected work</a>
       <a href="#about" data-i18n="navAbout">About</a>
+      <button type="button" class="pdf-ui" id="pdf-toggle" popovertarget="portfolio-pdf"><span lang="en">Portfolio</span><span lang="zh">作品集</span></button>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色模式" title="切换到浅色模式" aria-pressed="true"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.7 8.7 0 0 1 10.8 3.5a8.7 8.7 0 1 0 9.7 9.7Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
       <button class="language" id="language" type="button" aria-label="切换至中文">中文</button>
       <a class="contact-nav" href="#contact"><span data-i18n="navContact">Let's talk</span><span aria-hidden="true">↗</span></a>
@@ -611,10 +618,7 @@ body:has(#motion-toggle[aria-pressed=true]) .music-band .score-phrase g{animatio
         <h1 id="hero-title" data-i18n="heroTitle">Zhehan Hu</h1>
         <p class="hero-intro" data-i18n="heroIntro">Of all the things I could lose, I most fear losing who I really am.<br>Power may slip away. Art can hold on to a part of us.</p>
         <div class="hero-actions"><a class="button dark" href="#work"><span data-i18n="discoverGames">Explore the games</span><span aria-hidden="true">↓</span></a><a class="open-lab" href="#game-lab"><span data-i18n="labLink">Playground</span> ↓</a></div>
-        <div id="portfolio-pdf" class="portfolio-pdf"><strong><span lang="en">Game design · PDF</span><span lang="zh">游戏设计作品集 · 英文 PDF</span></strong>
-<div role="group" aria-labelledby="edition-5"><span id="edition-5"><span lang="en">Full portfolio</span><span lang="zh">完整版</span> <small><span lang="en">5 projects</span><span lang="zh">5 个项目</span> · 9.5 MB</small></span><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" target="_blank" rel="noopener"><span lang="en">View online</span><span lang="zh">在线查看</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" download><span lang="en">Download</span><span lang="zh">下载</span> ↓</a></div>
-<div role="group" aria-labelledby="edition-3"><span id="edition-3"><span lang="en">Short portfolio</span><span lang="zh">精简版</span> <small><span lang="en">3 projects</span><span lang="zh">3 个项目</span> · 2.6 MB</small></span><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" target="_blank" rel="noopener"><span lang="en">View online</span><span lang="zh">在线查看</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" download><span lang="en">Download</span><span lang="zh">下载</span> ↓</a></div>
-</div>
+
       </div>
 
       <figure class="level-view">
@@ -892,5 +896,19 @@ if('IntersectionObserver' in window){
  new MutationObserver(deferArt).observe(root,{childList:true});deferArt()
  }
 }
-</script><script defer src="./way.js?v=turret1"></script></body>
+</script><script defer src="./way.js?v=turret1"></script><div class="pdf-ui" id="portfolio-pdf" popover><div><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" target="_blank" rel="noopener"><span lang="en">Full PDF</span><span lang="zh">完整版 PDF</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio.pdf" download title="Download Full PDF · 下载完整版" aria-label="Download Full PDF · 下载完整版">↓</a></div>
+<div><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" target="_blank" rel="noopener"><span lang="en">Short PDF</span><span lang="zh">精简版 PDF</span> ↗</a><a href="./Zhehan_Hu_Game_Design_Portfolio_Short.pdf" download title="Download Short PDF · 下载精简版" aria-label="Download Short PDF · 下载精简版">↓</a></div></div>
+<script>
+(()=>{
+ const menu=document.getElementById('portfolio-pdf'),button=document.getElementById('pdf-toggle');
+ function place(){
+ const b=button.getBoundingClientRect();
+ menu.style.left=Math.max(8,Math.min(innerWidth-210,b.left+b.width/2-88))+'px';
+ menu.style.top=Math.max(6,b.bottom+4)+'px';
+ }
+ menu.addEventListener('beforetoggle',place);
+ window.addEventListener('resize',place);
+ window.addEventListener('scroll',()=>{if(menu.matches(':popover-open'))menu.hidePopover()},{passive:true});
+})();
+</script></body>
 </html>
