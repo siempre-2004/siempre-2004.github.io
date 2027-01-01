@@ -76,9 +76,16 @@
     const stride=pose.thumbnail?2:1;
     const tris=(pose.thumbnail?thumbnail:M.faces).slice().sort((a,b)=>depth(b)-depth(a));
     const guide=edit.row*17;
+    const hero=pose.cutout && ctx.canvas?.id==="cg-hero-canvas";
     const wire=pose.wire!==false;
     for(const face of tris){
       const pts=face.map(i=>points[i]);
+      if(hero){
+        const u=face.reduce((sum,i)=>sum+i%17,0)/24-1;
+        const v=face.reduce((sum,i)=>sum+Math.floor(i/17),0)/24-1;
+        const edge=clamp((1-hypot(u,v))/.62);
+        ctx.globalAlpha=edge*edge*(3-2*edge);
+      }
       const fill=tint(face,edit.vertices,pose,edit.dz,pose.heat);
       line(ctx,pts,fill,1.1,true);ctx.fillStyle=fill;ctx.fill();
       if(wire){
@@ -89,19 +96,43 @@
       if(face[0]>=guide&&face[0]<guide+16&&face[1]-face[0]===stride)
         line(ctx,pts.slice(0,2),'#f6dcc0',size*2);
     }
+    if(hero)ctx.globalAlpha=1;
     // Fade the hero as one surface so shared triangle edges stay even.
     if(pose.cutout){
       ctx.save();
       ctx.globalCompositeOperation='destination-in';
-      ctx.fillStyle=ctx.canvas?.id==='cg-hero-canvas'?'rgba(0,0,0,.32)':'rgba(0,0,0,.72)';
+      ctx.fillStyle=hero?'rgba(0,0,0,.39)':'rgba(0,0,0,.72)';
       ctx.fillRect(0,0,w,h);
       ctx.restore();
     }
-    for(const i of M.perimeter)if(i%2===0)spot(ctx,points[i],1.65*size,edit.pinned?'#f3c088':'#e8ffe29c');
+    if(hero){
+      const t=performance.now()*.00048;
+      const bloom=([x,y],radius,rgba)=>{
+        const g=ctx.createRadialGradient(x,y,0,x,y,radius);
+        g.addColorStop(0,rgba);g.addColorStop(1,'rgba(106,210,193,0)');
+        ctx.fillStyle=g;ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
+      };
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      for(let j=3;j<15;j+=2){
+        const row=points.slice(j*17,j*17+17);
+        const peak=8+4*sin(t+j*.32);
+        const k=Math.floor(peak),f=peak-k;
+        bloom(row[k].map((x,i)=>x*(1-f)+row[k+1][i]*f),h*.22,'rgba(96,198,177,.075)');
+        const thread=row.slice(2,15).map(([x,y],i)=>[x,y+size*(14+6*sin(t+i*.4+j*.25))]);
+        line(ctx,thread,'rgba(147,224,211,.115)',size*.9);
+      }
+      bloom(points[guide+8],h*.27,'rgba(236,166,89,.085)');
+      ctx.restore();
+    }else for(const i of M.perimeter)if(i%2===0)spot(ctx,points[i],1.65*size,edit.pinned?'#f3c088':'#e8ffe29c');
     const trace=points.slice(guide,guide+17);
     const handles=edit.target.map((val,i)=>{
       const [x,y,z]=M.grid[guide+i];return loc([x,y,z+val]);
     });
+    if(hero){
+      ctx.save();ctx.shadowColor='rgba(255,179,84,.8)';ctx.shadowBlur=14*size;
+      line(ctx,trace,'rgba(255,183,93,.52)',4*size);ctx.restore();
+    }
     ctx.save();ctx.setLineDash([3,5]);
     line(ctx,handles,'#fbedd5',1.45*size);ctx.restore();
     line(ctx,trace,'#652e18',4.1*size);
@@ -109,6 +140,7 @@
     for(let i=0;i<17;i++){
       const p=handles[i],hot=i===pose.hot;
       const r=size*(hot?8:i===8?6:i%4===0?4.7:2);
+      if(hero&&!hot&&i%4!==0)continue;
       if(i%4===0||hot){spot(ctx,p,r+1.6*size,'#4e331f');spot(ctx,p,r,'#ffae5d');}
       spot(ctx,p,r*.57,'#fff6d8');
     }
